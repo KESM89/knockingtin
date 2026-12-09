@@ -84,7 +84,7 @@ So I would not just look at the headline number and call it a day. I would look 
 
 **What I take from it:** if backlog is building and the mix looks favorable to more traditional commercial work, that is encouraging. If backlog is concentrated in narrower specialty channels, I would be more careful about assuming it all turns into work for shops like mine.
 
-**Where to find it:** [ir.aaon.com](https://ir.aaon.com)
+**Where to find it:** [AAON investor relations](https://investors.theaaongroup.com/overview/default.aspx)
 
 ---
 
@@ -128,7 +128,7 @@ I would focus less on the headline and more on what management says about labor,
 
 **What I take from it:** EMCOR is less about predicting jobs and more about reading the temperature of the broader MEP environment.
 
-**Where to find it:** [ir.emcorgroup.com](https://ir.emcorgroup.com)
+**Where to find it:** [EMCOR investor relations](https://emcorgroup.com/investor-relations)
 
 ---
 
@@ -196,9 +196,9 @@ Still, if a few public companies are telling you what they are seeing before it 
 ## Further reading
 
 - [Watsco investor relations](https://investors.watsco.com)
-- [AAON investor relations](https://ir.aaon.com)
+- [AAON investor relations](https://investors.theaaongroup.com/overview/default.aspx)
 - [Comfort Systems USA investor relations](https://investors.comfortsystemsusa.com)
-- [EMCOR investor relations](https://ir.emcorgroup.com)
+- [EMCOR investor relations](https://emcorgroup.com/investor-relations)
 - [Duct sizing calculator](/tools/duct-sizing/) — Equal friction method, ASHRAE/SMACNA compliant
 
 ---

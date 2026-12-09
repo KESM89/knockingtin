@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Transition Request Form
-description: "Mobile-friendly transition request form for field techs. Enter dimensions and get a real-time 2D orthographic drawing. Submit to K&E Sheet Metal."
+description: "Mobile-friendly transition request form for field techs. Enter dimensions, preview the drawing, and email K&E Sheet Metal for a quote."
 ---
 
 <style>
@@ -356,7 +356,7 @@ description: "Mobile-friendly transition request form for field techs. Enter dim
   <div class="calc-hero-inner">
     <div class="section-label">Field Tech Tool</div>
     <h1>Transition Request Form</h1>
-    <p>Enter dimensions to get a live front and side view drawing. Submit the completed form and K&E Sheet Metal will confirm your order within one business day.</p>
+    <p>Enter your measurements for a live front and side drawing. Open a prefilled email, then hit Send in your email app to request a quote from K&amp;E Sheet Metal.</p>
     <div class="calc-badges">
       <span class="calc-badge">Live 2D Drawing</span>
       <span class="calc-badge">Front &amp; Side View</span>
@@ -563,8 +563,8 @@ description: "Mobile-friendly transition request form for field techs. Enter dim
 
     <!-- Buttons -->
     <div class="panel-buttons">
-      <button class="submit-btn" onclick="submitOrder()">Submit Order to K&amp;E →</button>
-      <button class="secondary-btn" onclick="printOrder()">Print Order</button>
+      <button class="submit-btn" onclick="openQuoteEmail()">Open Quote Email</button>
+      <button class="secondary-btn" onclick="printOrder()">Print Request</button>
       <button class="secondary-btn" onclick="resetForm()">Reset</button>
     </div>
 
@@ -587,7 +587,7 @@ description: "Mobile-friendly transition request form for field techs. Enter dim
     <!-- Material Requirements -->
     <div class="material-card">
       <div class="card-header">
-        <span class="card-title">Material Requirements</span>
+        <span class="card-title">Estimated Material &amp; Connectors</span>
       </div>
       <div class="material-grid">
         <div class="material-item">
@@ -612,18 +612,18 @@ description: "Mobile-friendly transition request form for field techs. Enter dim
     <!-- Order Summary -->
     <div class="summary-card">
       <div class="card-header">
-        <span class="card-title">Order Summary</span>
+        <span class="card-title">Request Summary</span>
       </div>
       <div class="summary-body" id="summary-body">
         <div class="summary-row"><span class="s-label">Status</span><span class="s-value" style="color:var(--text-muted);">Enter dimensions to populate</span></div>
       </div>
     </div>
 
-    <!-- Confirmation -->
     <div class="confirmation" id="confirmation">
-      <h3>Order Submitted ✓</h3>
-      <p>Your transition request has been sent to K&amp;E Sheet Metal. We'll confirm your order and lead time within one business day.</p>
-      <p style="margin-top:12px;"><a href="https://kesheetmetal.com" style="color:var(--brass);">Visit K&amp;E Sheet Metal →</a></p>
+      <h3>Quote email prepared</h3>
+      <p role="status">Nothing has been sent yet. Hit Send in your email app. If it didn’t open, copy the request below into a new email to <a href="mailto:kesheetmetal@gmail.com" style="color:var(--brass);">kesheetmetal@gmail.com</a>.</p>
+      <label for="quote-copy">Copyable request</label>
+      <textarea id="quote-copy" rows="8" readonly style="width:100%;margin-top:8px;"></textarea>
     </div>
 
   </div>
@@ -956,7 +956,7 @@ function gapAnnotation(gap, side) {
 }
 
 // ─── SUBMIT ──────────────────────────────────────────────────
-function submitOrder() {
+function openQuoteEmail() {
   const name = document.getElementById('tech-name').value.trim();
   const bw   = document.getElementById('bottom-width').value;
   const bh   = document.getElementById('bottom-height').value;
@@ -964,8 +964,23 @@ function submitOrder() {
   const th   = document.getElementById('top-height').value;
   const len  = document.getElementById('length').value;
 
-  if (!name)                        { alert('Please enter your name.'); return; }
-  if (!bw || !bh || !tw || !th || !len) { alert('Please enter all dimensions.'); return; }
+  document.getElementById('confirmation').style.display = 'none';
+  if (!name) { alert('Please enter your name.'); return; }
+  if (![bw, bh, tw, th, len].every(v => Number.isFinite(Number(v)) && Number(v) > 0)) {
+    alert('Enter a number greater than zero for each opening dimension and the height.');
+    return;
+  }
+  const quantity = Number(document.getElementById('quantity').value);
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    alert('Enter a whole-number quantity of 1 or more.');
+    return;
+  }
+  const emailField = document.getElementById('tech-email');
+  if (emailField.value.trim() && !emailField.checkValidity()) {
+    alert('Enter a valid email address, or leave it blank to use your sending address.');
+    return;
+  }
+  calculate();
 
   const company  = document.getElementById('tech-company').value;
   const email    = document.getElementById('tech-email').value;
@@ -999,7 +1014,7 @@ function submitOrder() {
     + `Conn 1 Type: ${botConn}\n`
     + `Conn 2 Type: ${topConn}\n`
     + `Quantity: ${qty}\n\n`
-    + `--- MATERIAL ---\n`
+    + `--- ESTIMATED MATERIAL (NOT A CUT LIST) ---\n`
     + `Sq Ft: ${sqft}\n`
     + `Weight: ${weight}\n`
     + `Slip Cleats: ${slip}\n`
@@ -1007,15 +1022,16 @@ function submitOrder() {
     + `--- NOTES ---\n${notes || 'None'}`;
 
   const subject = encodeURIComponent(`Transition Request — ${name} — ${bw}x${bh} to ${tw}x${th}`);
-  window.location.href = `mailto:orders@kesheetmetal.com?subject=${subject}&body=${encodeURIComponent(body)}`;
-
+  document.getElementById('quote-copy').value = body;
   document.getElementById('confirmation').style.display = 'block';
   document.getElementById('confirmation').scrollIntoView({ behavior: 'smooth' });
+  window.location.href = `mailto:kesheetmetal@gmail.com?subject=${subject}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 }
 
 function printOrder() { window.print(); }
 
 function resetForm() {
+  document.getElementById('quote-copy').value = '';
   ['tech-name','tech-company','tech-email','bottom-width','bottom-height',
    'top-width','top-height','length','notes'].forEach(id => {
     document.getElementById(id).value = '';
