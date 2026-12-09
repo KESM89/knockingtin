@@ -86,4 +86,4 @@ Clean information in, clean fitting out, and the job keeps moving.
 
 ---
 
-*K & E Sheet Metal has a [mobile-friendly transition request form](https://kesheetmetal.com) with a real-time 2D drawing that updates as you enter dimensions. Worth saving if you order these in the field.*
+*K & E Sheet Metal has a [mobile-friendly transition request form](/tools/transition-request/) with a real-time 2D drawing that updates as you enter dimensions. Worth saving if you order these in the field.*

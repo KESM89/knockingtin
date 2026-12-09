@@ -556,7 +556,7 @@ function nearestStandardRound(d) {
   for (let s of ROUND_SIZES) {
     if (s >= d) return s;
   }
-  return ROUND_SIZES[ROUND_SIZES.length - 1];
+  return null;
 }
 
 // Velocity in round duct (FPM)
@@ -642,6 +642,15 @@ function calculate() {
   // Calculate
   const dExact   = roundDuctDiameter(cfm, hf);
   const dStd     = nearestStandardRound(dExact);
+  if (dStd === null) {
+    const max = ROUND_SIZES[ROUND_SIZES.length - 1];
+    document.getElementById('results-panel').innerHTML = `
+      <div class="results-empty" role="status">
+        <p><strong>Outside this calculator’s size range.</strong></p>
+        <p>The calculated round diameter is ${dExact.toFixed(2)}″. The largest listed size is ${max}″, so no size is recommended at the chosen friction rate.</p>
+      </div>`;
+    return;
+  }
   const vel      = roundVelocity(cfm, dStd);
   const actFric  = actualFriction(cfm, dStd);
   const vStatus  = velStatus(vel, apptype);
@@ -761,6 +770,6 @@ function resetCalc() {
 
 // Allow Enter key to trigger calculate
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') calculate();
+  if (e.key === 'Enter' && ['cfm', 'friction'].includes(e.target.id)) calculate();
 });
 </script>
