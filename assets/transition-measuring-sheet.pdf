@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4000 >>
+<< /Length 4252 >>
 stream
 0.12 g 0.12 G 0.7 w
 BT /B 11 Tf 1 0 0 1 42 750 Tm (KNOCKING TIN  /  K & E SHEET METAL) Tj ET
@@ -83,14 +83,17 @@ BT /R 10 Tf 1 0 0 1 42 292 Tm (Height including top overlap \(if needed\)) Tj ET
 286 290 m 407 290 l S
 42 280 m 570 280 l S
 BT /B 12 Tf 1 0 0 1 42 264 Tm (3. Compare the four edges from the same viewpoint.) Tj ET
-BT /R 10 Tf 1 0 0 1 42 248 Tm (For each side, write how far the existing duct edge is inside or outside) Tj ET
-BT /R 10 Tf 1 0 0 1 42 235 Tm (the new unit opening edge. Write 0 if the edges line up.) Tj ET
+BT /R 10 Tf 1 0 0 1 42 248 Tm (For each side, say which edge is inside or outside the other and by how much.) Tj ET
+BT /R 10 Tf 1 0 0 1 42 235 Tm (Write 0 if the edges line up.) Tj ET
 BT /B 9 Tf 1 0 0 1 42 219 Tm (Example \(W x D\): New unit 20 x 18; existing duct 22 x 19; clear gap 7 in.) Tj ET
-BT /R 9 Tf 1 0 0 1 42 206 Tm (Existing duct vs. new unit: L 1-3/4 outside; R 1/4 outside; F 2 outside; B 1 inside.) Tj ET
-BT /B 10 Tf 1 0 0 1 42 189 Tm (Left) Tj ET
-42 173 m 287 173 l S
-BT /B 10 Tf 1 0 0 1 316 189 Tm (Right) Tj ET
-316 173 m 570 173 l S
+BT /R 9 Tf 1 0 0 1 42 207 Tm (Example: Left side, existing duct is 1 3/4 in. outside the new unit.) Tj ET
+BT /R 9 Tf 1 0 0 1 318 207 Tm (Right side, existing duct is 1/4 in. outside the new unit.) Tj ET
+BT /R 9 Tf 1 0 0 1 42 195 Tm (On the front, the new unit is inside the existing duct 2 in.) Tj ET
+BT /R 9 Tf 1 0 0 1 318 195 Tm (At the back, existing duct is 1 in. inside the new unit.) Tj ET
+BT /B 10 Tf 1 0 0 1 42 179 Tm (Left) Tj ET
+42 165 m 287 165 l S
+BT /B 10 Tf 1 0 0 1 316 179 Tm (Right) Tj ET
+316 165 m 570 165 l S
 BT /B 10 Tf 1 0 0 1 42 153 Tm (Front) Tj ET
 42 137 m 287 137 l S
 BT /B 10 Tf 1 0 0 1 316 153 Tm (Back) Tj ET
@@ -117,9 +120,9 @@ xref
 0000000249 00000 n 
 0000000319 00000 n 
 0000000394 00000 n 
-0000004445 00000 n 
+0000004697 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4543
+4795
 %%EOF
