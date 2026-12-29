@@ -1,0 +1,216 @@
+---
+layout: default
+title: Plenum Spec Finder
+description: "Furnace supply and return opening sizes by brand and model number: Armstrong, Carrier, Coleman, GE, Goodman, Heil, Lennox, Navien and Rheem, each linked to the maker's sheet."
+---
+
+<style>
+.psf-hero { padding: 56px 24px 40px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.psf-in { max-width: 980px; margin: 0 auto; }
+.psf-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 60px); letter-spacing: 0.02em; line-height: 1; margin: 12px 0 16px; }
+.psf-hero p { font-family: 'Lora', serif; font-size: 16px; color: #a39d93; line-height: 1.65; max-width: 640px; }
+.psf-body { padding: 32px 24px 72px; }
+
+.psf-search label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.psf-search input { width: 100%; background: var(--surface); border: 1px solid #4a4e54; border-radius: 4px; color: var(--text); font: 500 18px 'DM Sans', sans-serif; padding: 14px 16px; }
+.psf-search input::placeholder { color: #8f8a81; }
+.psf-search input:focus-visible, .psf-chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.psf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.psf-chip { background: transparent; border: 1px solid #4a4e54; border-radius: 4px; color: var(--text); font: 500 14px 'DM Sans', sans-serif; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.psf-chip:hover { border-color: var(--brass); }
+.psf-chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #0e0d0b; }
+.psf-status { font-size: 14px; color: #a39d93; margin: 20px 0 0; min-height: 21px; line-height: 1.5; }
+
+.psf-key { display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: center; margin: 24px 0 8px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.psf-key svg { width: 100%; height: auto; display: block; }
+.psf-key dl { display: grid; gap: 10px; font-size: 14px; line-height: 1.5; }
+.psf-key dt { font-weight: 500; color: var(--text); }
+.psf-key dd { color: #a39d93; margin: 0; }
+
+.psf-brand > h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 0.02em; margin: 40px 0 12px; }
+.psf-series { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); margin-bottom: 16px; overflow: hidden; }
+.psf-series header { all: unset; display: block; padding: 16px 20px 12px; }
+.psf-series h3 { font-size: 18px; font-weight: 500; }
+.psf-series header p { font-size: 14px; color: #a39d93; margin-top: 2px; line-height: 1.5; }
+.psf-series table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.psf-series th, .psf-series td { text-align: left; padding: 11px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+.psf-series th:first-child, .psf-series td:first-child { padding-left: 20px; }
+.psf-series thead th { font-size: 13px; font-weight: 500; color: #a39d93; }
+.psf-series tbody th { font-weight: 400; color: #c9c3b8; width: 30%; line-height: 1.55; }
+.psf-supply { font-weight: 500; color: #e2ad55; }
+.psf-none { color: #8f8a81; font-size: 14px; }
+.psf-series tr.is-hit { background: #2b2618; }
+.psf-src { padding: 12px 20px 14px; border-top: 1px solid var(--border); font-size: 13px; color: #a39d93; line-height: 1.6; }
+.psf-src a, .psf-foot a { color: #6fb0d6; text-decoration: underline; text-underline-offset: 2px; }
+.psf-foot { margin-top: 40px; font-size: 15px; line-height: 1.65; color: #c9c3b8; max-width: 680px; }
+.psf-foot h2 { font-family: 'Lora', serif; font-size: 20px; margin-bottom: 8px; color: var(--text); }
+.psf-foot p + p { margin-top: 12px; }
+.psf-body [hidden] { display: none !important; }
+
+@media (max-width: 700px) {
+  .psf-hero { padding: 36px 16px 28px; }
+  .psf-body { padding: 24px 16px 56px; }
+  .psf-key { grid-template-columns: 1fr; padding: 16px; }
+  .psf-key svg { max-width: 260px; margin: 0 auto; }
+  .psf-series thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .psf-series table, .psf-series tbody, .psf-series tr, .psf-series td, .psf-series tbody th { display: block; width: auto; }
+  .psf-series tr { border-top: 1px solid var(--border); padding: 12px 16px; }
+  .psf-series td, .psf-series tbody th, .psf-series td:first-child, .psf-series th:first-child { border: 0; padding: 3px 0; }
+  .psf-series tbody th { padding-bottom: 6px; }
+  .psf-series td { display: flex; justify-content: space-between; gap: 16px; }
+  .psf-series td::before { content: attr(data-label); color: #a39d93; font-size: 14px; font-weight: 400; }
+  .psf-series header, .psf-src { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+
+<div class="psf-hero">
+  <div class="psf-in">
+    <div class="section-label">Free Tool</div>
+    <h1>Plenum Spec Finder</h1>
+    <p>Type the model number off the furnace nameplate and get the supply and return opening sizes. Every number comes from the maker's own sheet, and the sheet is linked under it.</p>
+  </div>
+</div>
+
+<div class="psf-body">
+  <div class="psf-in">
+
+    <div class="psf-search" id="psf-search" hidden>
+      <label for="psf-q">Model number</label>
+      <input id="psf-q" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GM9S960803BN" />
+      <div class="psf-chips" role="group" aria-label="Brand">
+        <button type="button" class="psf-chip" data-brand="" aria-pressed="true">All brands</button>
+        {% for b in site.data.furnaces %}<button type="button" class="psf-chip" data-brand="{{ b.brand }}" aria-pressed="false">{{ b.brand }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="psf-status" id="psf-status" role="status"></p>
+
+    <div class="psf-key" id="psf-key">
+      <svg viewBox="0 0 250 190" role="img" aria-label="Upflow furnace seen from the front corner: supply opening on top, bottom return underneath, side return low on the side" fill="none" stroke="#a39d93" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M40 62 L110 62 L110 172 L40 172 Z M110 62 L170 32 L170 142 L110 172 M40 62 L100 32 L170 32"/>
+        <path d="M59 57 L113 57 L158 35 L104 35 Z" stroke="#e2ad55" stroke-width="2.5"/>
+        <path d="M119 128 L162 106 L162 139 L119 161 Z" stroke="#6fb0d6" stroke-dasharray="4 3"/>
+        <path d="M40 118 L110 118"/>
+        <g fill="#ede8df" stroke="none" font-family="DM Sans, sans-serif" font-size="12"><text x="104" y="20" text-anchor="middle">Supply</text><text x="178" y="112">Side</text><text x="178" y="126">return</text><text x="75" y="187" text-anchor="middle">Bottom return</text><text x="75" y="95" text-anchor="middle">Front</text></g>
+      </svg>
+      <dl>
+        <div><dt>Supply and bottom return</dt><dd>Side to side, then front to back, in inches.</dd></div>
+        <div><dt>Side return</dt><dd>Front to back, then height. This is the cutout the maker marks on the cabinet.</dd></div>
+        <div><dt>These are furnace openings, not finished plenum sizes</dt><dd>Allow for your own flange or connection. If there's a coil on the furnace, fit the plenum to the coil.</dd></div>
+      </dl>
+    </div>
+
+    <div id="psf-results">
+    {% for b in site.data.furnaces %}
+    <section class="psf-brand" data-brand="{{ b.brand }}" style="padding:0;border:0">
+      <h2>{{ b.brand }}</h2>
+      {% for s in b.series %}
+      {% assign key = s.key | default: s.name %}
+      <article class="psf-series" data-key="{{ key }}" data-also="{{ s.also }}">
+        <header>
+          <h3>{{ b.brand }} {{ s.name }}{% if s.also %} and {{ s.also }}{% endif %}</h3>
+          <p>{{ s.about }}.</p>
+        </header>
+        <table>
+          <thead><tr><th scope="col">Model sizes</th><th scope="col">Cabinet width</th><th scope="col">Supply opening</th><th scope="col">{% if s.down %}Top return{% else %}Bottom return{% endif %}</th><th scope="col">Side return</th></tr></thead>
+          <tbody>
+          {% for g in s.sizes %}
+            <tr data-models="{{ g.models | join: '|' }}"{% if g.match %} data-match="{{ g.match | escape }}"{% endif %}>
+              <th scope="row">{{ g.models | join: ', ' }}</th>
+              <td data-label="Cabinet width">{{ g.width }}"</td>
+              <td data-label="Supply opening"><span class="psf-supply">{{ g.supply | replace: ' x ', '" × ' }}"</span></td>
+              <td data-label="{% if s.down %}Top return{% else %}Bottom return{% endif %}">{% if g.bottom %}{{ g.bottom | replace: ' x ', '" × ' }}"{% else %}<span class="psf-none">{% if s.note %}Measure it{% else %}Not listed{% endif %}</span>{% endif %}</td>
+              <td data-label="Side return">{% if s.side %}{{ s.side | replace: ' x ', '" × ' }}"{% else %}<span class="psf-none">Not listed</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <div class="psf-src">{% if s.note %}{{ s.note }}<br>{% endif %}Source: <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.doc }}</a>{% if s.url2 %} and <a href="{{ s.url2 }}" target="_blank" rel="noopener">{{ s.doc2 }}</a>{% endif %}</div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+    </div>
+
+    <div class="psf-foot">
+      <h2>Before you cut metal</h2>
+      <p>Makers change cabinets without changing the name on the front. Check the model number against the nameplate and put a tape on the opening.</p>
+      <p>Going from one of these to a different size trunk? <a href="/tools/transition-request/">Draw the transition</a> and send it to the shop for a price.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('psf-q');
+  var status = document.getElementById('psf-status');
+  var chips = [].slice.call(document.querySelectorAll('.psf-chip'));
+  var sections = [].slice.call(document.querySelectorAll('.psf-brand'));
+  var key = document.getElementById('psf-key');
+  var results = document.getElementById('psf-results');
+  var brand = '';
+  document.getElementById('psf-search').hidden = false;
+
+  function clean(s) { return (s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+  function rowHit(row, keys, q) {
+    if (row.dataset.match && new RegExp(row.dataset.match).test(q)) return true;
+    var models = row.dataset.models.split('|').map(clean);
+    return keys.some(function (k) {
+      return models.some(function (m) {
+        var full = k + m;
+        return full.indexOf(q) === 0 || q.indexOf(full) === 0;
+      });
+    });
+  }
+
+  function run() {
+    var q = clean(input.value);
+    var exact = [], family = [];
+    sections.forEach(function (sec) {
+      var inBrand = !brand || sec.dataset.brand === brand;
+      [].forEach.call(sec.querySelectorAll('.psf-series'), function (art) {
+        var keys = [clean(art.dataset.key)];
+        if (art.dataset.also) keys.push(clean(art.dataset.also));
+        var rows = [].slice.call(art.querySelectorAll('tbody tr'));
+        var hits = q && inBrand ? rows.filter(function (r) { return rowHit(r, keys, q); }) : [];
+        rows.forEach(function (r) { r.classList.remove('is-hit'); r.hidden = false; });
+        art.hidden = !inBrand || !!q;
+        if (hits.length) exact.push({ art: art, rows: rows, hits: hits });
+        else if (q && inBrand && keys.some(function (k) { return q.indexOf(k) === 0; })) family.push(art);
+      });
+    });
+
+    if (!q) {
+      status.textContent = '';
+    } else if (exact.length) {
+      var n = 0;
+      exact.forEach(function (e) {
+        e.art.hidden = false;
+        n += e.hits.length;
+        e.rows.forEach(function (r) { r.hidden = e.hits.indexOf(r) < 0; });
+      });
+      if (n === 1) exact[0].hits[0].classList.add('is-hit');
+      status.textContent = n === 1 ? 'Found it.' : n + ' cabinet sizes match. Keep typing to narrow it down.';
+    } else if (family.length) {
+      family.forEach(function (a) { a.hidden = false; });
+      status.textContent = "That exact size isn't on the sheet. Here's the rest of that series. Measure the cabinet width before you go by it.";
+    } else {
+      status.textContent = "That model isn't in here yet. Measure the opening, or check the maker's sheet.";
+    }
+    sections.forEach(function (sec) { sec.hidden = !sec.querySelector('.psf-series:not([hidden])'); });
+    // Answers first: once someone searches or picks a brand, the key drops below the results.
+    if (q || brand) results.after(key); else results.before(key);
+    key.hidden = !!q && !exact.length && !family.length;
+  }
+
+  input.addEventListener('input', run);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      brand = c.dataset.brand;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      run();
+    });
+  });
+})();
+</script>

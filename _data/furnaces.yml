@@ -1,0 +1,308 @@
+# Furnace opening sizes for /tools/plenum-spec-finder/
+# Every number comes off the maker's own sheet linked in "url". Leave a value out if the sheet
+# doesn't give it. The page then says "Not on sheet".
+#   width  = cabinet width
+#   supply = supply opening, side to side x front to back
+#   bottom = bottom return opening (top return on downflow units), side to side x front to back
+#   side   = side return cutout, front to back x height
+#   match  = optional pattern, only for makers whose nameplate has extra letters in the middle
+
+- brand: Armstrong
+  series:
+    - name: A96UH1E
+      about: 96%, upflow / horizontal
+      doc: "Armstrong Air manual 508297-01, page 2"
+      url: "https://s7d2.scene7.com/is/content/AlliedAirEnterprises/1%20-%20Document%20Updates/RESI_GASFURNACES_A96UH1E-UPFLOW_INSTALLATIONMANUAL.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['030-08', '045-12', '070-12'], match: '^A96UH1E(030|045|070)' }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-16', '110-20'], match: '^A96UH1E(090|110)' }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-20'], match: '^A96UH1E135' }
+    - name: A97MV
+      about: 97%, upflow / horizontal
+      doc: "Armstrong Air manual 507028-05, page 2"
+      url: "https://s7d2.scene7.com/is/content/AlliedAirEnterprises/1%20-%20Document%20Updates/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUAL.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['070-B12'], match: '^A97MV070' }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-C12', '090-C16', '090-C20', '110-C20'], match: '^A97MV(090|110)' }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-D20'], match: '^A97MV135' }
+    - name: A802V
+      about: 80%, upflow / horizontal
+      doc: "Armstrong Air manual 508249-01, page 2"
+      url: "https://s7d2.scene7.com/is/content/AlliedAirEnterprises/1%20-%20Document%20Updates/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUAL.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['070-12'], match: '^A802V070' }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090-12', '090-16'], match: '^A802V090[A-Z]?1[26]' }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-20', '110-20'], match: '^A802V(090[A-Z]?20|110)' }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-20'], match: '^A802V135' }
+
+- brand: Carrier
+  series:
+    - name: 59SC6A
+      about: 96%, multi-position
+      doc: "Carrier product data 59SC6A-05PD, page 2"
+      url: "https://www.shareddocs.com/hvac/docs/1009/Public/03/59SC6A-05PD.pdf"
+      side: '22 x 14-13/16'
+      sizes:
+        - { width: '14-3/16', supply: '12-1/2 x 19-1/8', bottom: '12-9/16 x 21-5/8', models: ['026M14', '040M14', '060M14'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19-1/8', bottom: '16 x 21-5/8', models: ['040M17', '060M17', '080M17'] }
+        - { width: '21', supply: '19-3/8 x 19-1/8', bottom: '19-1/2 x 21-5/8', models: ['080M21', '100M21'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19-1/8', bottom: '23 x 21-5/8', models: ['120M24', '140M24'] }
+    - name: 59TP6C
+      about: 96% two-stage, multi-position
+      doc: "Carrier product data 59TP6C-04PD, page 2"
+      url: "https://www.shareddocs.com/hvac/docs/1009/Public/02/59TP6C-04PD.pdf"
+      side: '22 x 14-13/16'
+      sizes:
+        - { width: '14-3/16', supply: '12-1/2 x 19-1/8', bottom: '12-9/16 x 21-5/8', models: ['040V14', '060V14'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19-1/8', bottom: '16 x 21-5/8', models: ['040V17', '060V17', '080V17'] }
+        - { width: '21', supply: '19-3/8 x 19-1/8', bottom: '19-1/2 x 21-5/8', models: ['080V21', '100V21'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19-1/8', bottom: '23 x 21-5/8', models: ['120V24'] }
+    - name: 58SC0A
+      also: 58SC1A
+      about: 80%, multi-position
+      doc: "Carrier product data 58SC0A-05PD, page 10"
+      url: "https://www.shareddocs.com/hvac/docs/1009/Public/04/58SC0A-05PD.pdf"
+      side: '22-1/16 x 14-7/8'
+      sizes:
+        - { width: '14-3/16', supply: '12-9/16 x 19', bottom: '12-11/16 x 21-5/8', models: ['045E14', '070E14'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19', bottom: '16 x 21-5/8', models: ['045E17', '070E17', '090E17'] }
+        - { width: '21', supply: '19-3/8 x 19', bottom: '19-1/2 x 21-5/8', models: ['070E21', '090E21', '110E21'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19', bottom: '23 x 21-5/8', models: ['090E24', '110E24', '135E24'] }
+
+- brand: Coleman
+  series:
+    - name: TM9V
+      about: High-efficiency two-stage variable speed, multi-position
+      doc: "Johnson Controls manual 5402851-UIM-A-0917, page 9"
+      url: "https://www.yorknow.com/pub/media/documentation/TM9V_Install.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 20', bottom: '13-3/8 x 24-1/4', models: ['040A10'] }
+        - { width: '17-1/2', supply: '16-3/8 x 20', bottom: '16-3/8 x 24-1/4', models: ['060B12', '080B12'] }
+        - { width: '21', supply: '19-7/8 x 20', bottom: '19-7/8 x 24-1/4', models: ['080C16', '100C16', '100C20'] }
+        - { width: '24-1/2', supply: '23-3/8 x 20', bottom: '23-3/8 x 24-1/4', models: ['120D20'] }
+    - name: TM9E
+      about: High-efficiency single stage, multi-position
+      doc: "Johnson Controls manual 1083163-UIM-H-0817, page 9"
+      url: "https://www.yorknow.com/pub/media/documentation/TM9E_Install.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 20', bottom: '13-3/8 x 24-1/4', models: ['040A10'] }
+        - { width: '17-1/2', supply: '16-3/8 x 20', bottom: '16-3/8 x 24-1/4', models: ['060B12', '080B12'] }
+        - { width: '21', supply: '19-7/8 x 20', bottom: '19-7/8 x 24-1/4', models: ['080C16', '100C16', '100C20'] }
+        - { width: '24-1/2', supply: '23-3/8 x 20', bottom: '23-3/8 x 24-1/4', models: ['120D20'] }
+    - name: TM8Y
+      about: 80% two-stage, multi-position
+      doc: "Johnson Controls manual 5052632-UIM-D-0217, pages 8 and 9"
+      url: "https://www.yorknow.com/pub/media/documentation/TM8Y_Install.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 20', bottom: '13-3/8 x 24-1/4', models: ['060A12'] }
+        - { width: '17-1/2', supply: '16-3/8 x 20', bottom: '16-3/8 x 24-1/4', models: ['080B12'] }
+        - { width: '21', supply: '19-7/8 x 20', bottom: '19-7/8 x 24-1/4', models: ['080C16', '100C16', '100C20', '120C20'] }
+
+- brand: GE
+  series:
+    - name: NF96U
+      about: 96%, upflow / horizontal
+      doc: "GE product specifications 31-5000705, page 7"
+      url: "https://products-salsify.geappliances.com/image/upload/s--4OgWQnZd--/hirycshwkwnpm7yu7ha0.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-3/8 x 19-1/2', bottom: '16 x 23-1/2', models: ['045V3B', '070V3B', '045S3B', '070S3B'] }
+        - { width: '21', supply: '19-7/8 x 19-1/2', bottom: '19-1/2 x 23-1/2', models: ['090V3C', '090V5C', '110V5C', '090S4C', '110S5C'] }
+        - { width: '24-1/2', supply: '23-3/8 x 19-1/2', bottom: '23 x 23-1/2', models: ['135V5D'] }
+      doc2: "31-5000706, pages 7 and 8 (S models)"
+      url2: "https://surpluscityliquidators.com/cdn/shop/files/NF96D045S3B-SPECSHEET-222660.pdf"
+    - name: NF96D
+      about: 96%, downflow. Supply is on the bottom, return on top
+      down: true
+      doc: "GE product specifications 31-5000705, page 7"
+      url: "https://products-salsify.geappliances.com/image/upload/s--4OgWQnZd--/hirycshwkwnpm7yu7ha0.pdf"
+      sizes:
+        - { width: '17-1/2', supply: '16 x 20-1/8', bottom: '16-3/8 x 19-1/2', models: ['070V4B', '045S3B', '070S4B'] }
+        - { width: '21', supply: '19-1/2 x 20-1/8', bottom: '19-7/8 x 19-1/2', models: ['090V5C', '110V5C', '090S4C'] }
+      doc2: "31-5000706, pages 7 and 8 (S models)"
+      url2: "https://surpluscityliquidators.com/cdn/shop/files/NF96D045S3B-SPECSHEET-222660.pdf"
+    - name: NF97DV
+      about: 97%, downflow. Supply is on the bottom, return on top
+      down: true
+      doc: "GE manual 31-5000800, page 2"
+      url: "https://products-salsify.geappliances.com/image/upload/s--vKv3gePG--/beowxherkqkhexz7og6j.pdf"
+      sizes:
+        - { width: '17-1/2', supply: '16 x 19-1/4', bottom: '16-3/8 x 19-7/16', models: ['070-4B'], match: '^NF97DV?070' }
+        - { width: '21', supply: '19-1/2 x 19-1/4', bottom: '19-7/8 x 19-7/16', models: ['090-5C', '110-5C'], match: '^NF97DV?(090|110)' }
+    - name: NF80U
+      about: 80% two-stage, upflow / horizontal
+      doc: "GE product specifications 31-5000689, page 7"
+      url: "https://surpluscityliquidators.com/cdn/shop/files/NF80D090T4B-SPECSHEET-222799.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['045T3A', '070T3A'] }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090T4B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['110T5C'] }
+
+- brand: Goodman
+  series:
+    - name: GM9S96
+      about: 96%, upflow / horizontal
+      doc: "Goodman spec sheet SS-GM9S96/GC9S96, page 5"
+      url: "https://cdn.shopify.com/s/files/1/0794/3104/1346/files/GM9S96_GC9S96_Spec_Sheet.pdf"
+      side: '23 x 14'
+      note: "Bottom return left out on purpose. The width printed on this sheet doesn't look right against its own drawing, so measure it."
+      sizes:
+        - { width: '14', supply: '12-1/2 x 19-1/2', models: ['0403AN'] }
+        - { width: '17-1/2', supply: '16 x 19-1/2', models: ['0603BN', '0803BN'] }
+        - { width: '21', supply: '19-1/2 x 19-1/2', models: ['0804CN', '0805CN', '1005CN'] }
+        - { width: '24-1/2', supply: '23 x 19-1/2', models: ['1205DN'] }
+    - name: GCVC96
+      about: 96% two-stage, downflow / horizontal. Supply is on the bottom, return on top
+      down: true
+      doc: "Goodman spec sheet SS-GCVC96, page 4"
+      url: "https://cdn.shopify.com/s/files/1/0725/3550/7222/files/GCVC96-Specifications.pdf"
+      side: '23 x 14'
+      note: "Supply size is with the flanges folded."
+      sizes:
+        - { width: '17-1/2', supply: '16 x 20-1/8', bottom: '14-5/8 x 18-1/4', models: ['0403BN', '0603BN'] }
+        - { width: '21', supply: '19-1/2 x 20-1/8', bottom: '18-1/8 x 18-1/4', models: ['0804CN', '1005CN'] }
+        - { width: '24-1/2', supply: '23 x 20-1/8', bottom: '21-5/8 x 18-1/4', models: ['1205DN'] }
+    - name: GM9S80
+      about: 80%, upflow / horizontal
+      doc: "Goodman spec sheet SS-GM9S80/GC9S80, page 5"
+      url: "https://cdn.shopify.com/s/files/1/0794/3104/1346/files/GM9S80_GC9S80_Spec_Sheet.pdf"
+      side: '23 x 15'
+      sizes:
+        - { width: '14', supply: '12-1/2 x 19-1/2', models: ['0403A', '0603A'] }
+        - { width: '17-1/2', supply: '16 x 19-1/2', models: ['0603B', '0604B', '0803B', '0804B'] }
+        - { width: '21', supply: '19-1/2 x 19-1/2', models: ['0804C', '0805C', '1005C'] }
+        - { width: '24-1/2', supply: '23 x 19-1/2', models: ['1205D'] }
+
+- brand: Heil
+  series:
+    - name: N96MSN
+      about: 96%, multi-position
+      doc: "ICP manual N96MSN-03SI, page 3"
+      url: "https://www.shareddocs.com/hvac/docs/1011/Public/0F/N96MSN-03SI.pdf"
+      side: '22 x 14-13/16'
+      sizes:
+        - { width: '14-3/16', supply: '12-1/2 x 19-1/8', bottom: '12-9/16 x 21-5/8', models: ['0261410', '0401410', '0601412'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19-1/8', bottom: '16 x 21-5/8', models: ['0401712', '0601716', '0801716'] }
+        - { width: '21', supply: '19-3/8 x 19-1/8', bottom: '19-1/2 x 21-5/8', models: ['0802120', '1002120', '1002122'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19-1/8', bottom: '23 x 21-5/8', models: ['1202422', '1402422'] }
+    - name: N80ESN
+      also: N80ESL
+      about: 80%, multi-position
+      doc: "Heil product specifications 441 11 3401 00, page 6"
+      url: "https://www.shareddocs.com/hvac/docs/1011/Public/03/44111340100.pdf"
+      side: '22-1/16 x 14-7/8'
+      sizes:
+        - { width: '14-3/16', supply: '12-9/16 x 19', bottom: '12-11/16 x 21-5/8', models: ['0451412', '0701412'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19', bottom: '16 x 21-5/8', models: ['0451712', '0701712', '0701716', '0901714'] }
+        - { width: '21', supply: '19-3/8 x 19', bottom: '19-1/2 x 21-5/8', models: ['0702116', '0902116', '0902120', '1102120'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19', bottom: '23 x 21-5/8', models: ['0902420', '1102420', '1352420', '1552420'] }
+    - name: G80CTL
+      about: 80% two-stage, multi-position
+      doc: "Heil product specifications 441 11 3500 02, page 3"
+      url: "https://www.shareddocs.com/hvac/docs/1011/Public/09/44111350002.pdf"
+      side: '22-1/16 x 14-7/8'
+      sizes:
+        - { width: '14-3/16', supply: '12-9/16 x 19', bottom: '12-11/16 x 21-5/8', models: ['0701412'] }
+        - { width: '17-1/2', supply: '15-7/8 x 19', bottom: '16 x 21-5/8', models: ['0451712', '0701716', '0901716'] }
+        - { width: '21', supply: '19-3/8 x 19', bottom: '19-1/2 x 21-5/8', models: ['0702120', '0902120', '1102120'] }
+        - { width: '24-1/2', supply: '22-7/8 x 19', bottom: '23 x 21-5/8', models: ['1352422'] }
+
+- brand: Lennox
+  series:
+    - name: ML196UH
+      about: 96%, upflow / horizontal
+      doc: "Lennox ML196UHE product specifications (July 2026), pages 17 and 18"
+      url: "https://www.lennox.com/dA/2225b192c678217a3856f68e1c5cad98/file1/ehb_ml196uhe_2607.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['030XE36B', '045XE36B', '070XE36B', '070XE48B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090XE36C', '090XE48C', '090XE60C', '110XE60C'] }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135XE60D'] }
+    - name: EL196UH
+      about: 96%, upflow / horizontal
+      doc: "Lennox EL196UHE product specifications 210855, page 18"
+      url: "https://www.lennox.com/dA/21625060b13d4e5a1bfb0a23f09f0811/file1/ehb_el196uhe_2607.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['030XE36B', '045XE36B', '070XE36B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090XE48C', '110XE60C'] }
+    - name: ML180UH
+      about: 80%, upflow / horizontal
+      doc: "Lennox ML180UHE(K) product specifications, page 14"
+      url: "https://www.lennox.com/dA/2dec5d0086/ehb_ml180uhe_k_2604.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['045E36A', '070E36A'] }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['070E36B', '090E48B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090E60C', '110E60C'] }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135E60D'] }
+    - name: EL280UH
+      about: 80%, upflow / horizontal
+      doc: "Lennox EL280UHE(K) product specifications, page 14"
+      url: "https://www.lennox.com/dA/f6952749e2/ehb_el280uhe_k_2610.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['045E36A', '070E36A'] }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090E36B', '090E48B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['110E48C', '110E60C'] }
+    - name: SL280UH
+      about: 80% two-stage variable speed, upflow / horizontal
+      doc: "Lennox SL280UHV(K) product specifications, page 15"
+      url: "https://www.lennox.com/dA/913a11a433/ehb_sl280uhv_k_2610.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['070V36A'] }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090V36B', '090V48B'] }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090V60C', '110V60C'] }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135V60D'] }
+
+- brand: Navien
+  series:
+    - name: NPF700 upflow
+      key: NPF700
+      about: 97% hydro-furnace, upflow
+      doc: "Navien NPF700 technical data sheet, pages 7 and 8"
+      url: "https://www.navieninc.com/downloads/npf700-technical-data-sheet-en"
+      side: '21.5 x 15'
+      note: "Navien gives these in decimals."
+      sizes:
+        - { width: '17.5', supply: '15.9 x 18', bottom: '13.8 x 21.3', models: ['060U3BH', '080U3BH'] }
+        - { width: '21', supply: '19.5 x 18', bottom: '17.3 x 21.3', models: ['100U5CH'] }
+    - name: NPF700 downflow
+      key: NPF700
+      about: 97% hydro-furnace, downflow. Supply is on the bottom, return on top
+      down: true
+      doc: "Navien NPF700 technical data sheet, pages 7 and 8"
+      url: "https://www.navieninc.com/downloads/npf700-technical-data-sheet-en"
+      note: "Navien gives these in decimals."
+      sizes:
+        - { width: '17.5', supply: '15.9 x 18', bottom: '15.9 x 18', models: ['060D3BH', '080D3BH'] }
+        - { width: '21', supply: '19.5 x 18', bottom: '19.5 x 18', models: ['100D5CH'] }
+
+- brand: Rheem
+  series:
+    - name: R96T
+      about: 96% two-stage, multi-position
+      doc: "Rheem spec sheet G11-553, page 6"
+      url: "https://files.myrheem.com/reports/MyRheemV5/ProductDocuments/f4c46465-2b78-4ce1-ab56-494f18048d30.pdf"
+      side: '23 x 14'
+      sizes:
+        - { width: '17-1/2', supply: '16-17/64 x 19-27/32', bottom: '16-13/64 x 19-25/32', models: ['040', '060', '070'], match: '^R96T[A-Z]?(040|060|070($|[0-9]{1,2}$|[0-9]{2}17))' }
+        - { width: '21', supply: '19-49/64 x 19-27/32', bottom: '19-45/64 x 19-25/32', models: ['070 (wide)', '085', '100'], match: '^R96T[A-Z]?(085|100|070($|[0-9]{1,2}$|[0-9]{2}21))' }
+        - { width: '24-1/2', supply: '23-17/64 x 19-27/32', bottom: '23-13/64 x 19-25/32', models: ['115'], match: '^R96T[A-Z]?115' }
+    - name: R801T
+      about: 80%, upflow / horizontal
+      doc: "Rheem spec sheet G11-544, page 6"
+      url: "https://files.myrheem.com/webpartners/ProductDocuments/2078DA6C-F3D2-41EE-B527-130A14660B1D.pdf"
+      sizes:
+        - { width: '14', supply: '12-27/32 x 19-15/16', bottom: '11-1/2 x 23-17/32', models: ['050'], match: '^R801T[A-Z]?050' }
+        - { width: '17-1/2', supply: '16-11/32 x 19-15/16', bottom: '15 x 23-17/32', models: ['075417'], match: '^R801T[A-Z]?075($|4$|41$|417)' }
+        - { width: '21', supply: '19-27/32 x 19-15/16', bottom: '18-1/2 x 23-17/32', models: ['075421', '100'], match: '^R801T[A-Z]?(100|075($|4$|42))' }
+        - { width: '24-1/2', supply: '23-11/32 x 19-15/16', bottom: '22 x 23-17/32', models: ['125'], match: '^R801T[A-Z]?125' }
