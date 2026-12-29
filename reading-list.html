@@ -268,6 +268,77 @@ permalink: /reading-list/
   color: var(--rl-text);
   font-style: italic;
 }
+/* ── Start here path ── */
+.rl-start {
+  background: var(--rl-surface-2);
+  border: 1px solid var(--rl-brass-dim);
+  border-radius: var(--rl-radius);
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 3rem;
+}
+.rl-start__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--rl-text);
+  margin: 0 0 0.6rem;
+}
+.rl-start ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--rl-text-muted);
+}
+.rl-start a { color: var(--rl-brass-light); }
+
+/* ── Kevin's line ── */
+.rl-book__mine {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--rl-text);
+  border-left: 2px solid var(--rl-brass);
+  padding-left: 0.8rem;
+  margin: 0 0 1.25rem;
+}
+.rl-book__mine::before {
+  content: "Kevin: ";
+  font-family: 'Rajdhani', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--rl-brass);
+}
+
+/* ── Cover (shows only once an image exists in /assets/images/books/) ── */
+.rl-book__cover {
+  width: 84px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--rl-border);
+  margin-bottom: 0.9rem;
+}
+
+/* ── Buy links ── */
+.rl-book__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.rl-book__alt {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rl-text-muted);
+}
+.rl-book__alt:hover { color: var(--rl-brass-light); }
 </style>
 
 <div class="rl-wrap">
@@ -285,10 +356,18 @@ permalink: /reading-list/
   <div class="rl-disclosure">
     <span class="rl-disclosure__icon">&#9432;</span>
     <span>
-      <strong>Affiliate disclosure:</strong> Links on this page go to Amazon and include my affiliate tag.
+      <strong>Affiliate disclosure:</strong> Book links on this page go to Amazon and include my affiliate tag. Used-copy links go to AbeBooks.
       If you buy through them, I earn a small commission at no extra cost to you.
       I only list books I'd actually recommend to someone new to the trade — or someone who's been in it for years.
     </span>
+  </div>
+
+  <div class="rl-start">
+    <h2 class="rl-start__title">New to the trade? Start with these two.</h2>
+    <ol>
+      <li><a href="#smacna-duct">SMACNA HVAC Duct Construction Standards</a>: the rulebook for what you build.</li>
+      <li><a href="#audel-hvac">Audel HVAC Fundamentals, Volume 3</a>: how the air moves through what you build, in plain language.</li>
+    </ol>
   </div>
 
   <!-- SECTION 1: Standards & Codes -->
@@ -299,8 +378,9 @@ permalink: /reading-list/
     </div>
     <div class="rl-books">
 
-      <div class="rl-book rl-book--featured">
+      <div id="smacna-duct" class="rl-book rl-book--featured">
         <span class="rl-book__badge">&#9733; Start Here</span>
+        <img class="rl-book__cover" src="{{ '/assets/images/books/smacna-duct-4th.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">SMACNA HVAC Duct Construction Standards — Metal and Flexible, 4th Edition</h3>
         <p class="rl-book__author">Sheet Metal and Air Conditioning Contractors' National Association</p>
         <p class="rl-book__desc">
@@ -309,13 +389,17 @@ permalink: /reading-list/
           look for it. <strong>Engineers spec to it, inspectors reference it, and fabricators get held to it.</strong>
           Don't let someone else in the room be the one who has a copy.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=SMACNA+HVAC+Duct+Construction+Standards+4th+Edition&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">When a gauge or a reinforcement spacing gets questioned, this is the book that settles it. Buy it before anything else on this list.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/dp/1617211265?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
           View on Amazon
         </a>
+        </div>
       </div>
 
-      <div class="rl-book">
+      <div id="ashrae-fundamentals" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/ashrae-fundamentals-2025.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">ASHRAE Handbook — Fundamentals</h3>
         <p class="rl-book__author">ASHRAE</p>
         <p class="rl-book__desc">
@@ -324,13 +408,17 @@ permalink: /reading-list/
           <strong>The Fundamentals volume is the one most applicable to fabrication and design work</strong> —
           the others (HVAC Systems, Refrigeration, Applications) are more for the mechanical engineer side.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=ASHRAE+Handbook+Fundamentals&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Not one you read cover to cover. It&#39;s the one you open when you need to know why the air does what it does, not just how to build the box it moves through.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/s?k=2025+ASHRAE+Handbook+Fundamentals&amp;tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
-          View on Amazon
+          Search on Amazon
         </a>
+        </div>
       </div>
 
-      <div class="rl-book">
+      <div id="smacna-architectural" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/smacna-architectural-7th.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">SMACNA Architectural Sheet Metal Manual, 7th Edition</h3>
         <p class="rl-book__author">Sheet Metal and Air Conditioning Contractors' National Association</p>
         <p class="rl-book__desc">
@@ -339,10 +427,13 @@ permalink: /reading-list/
           this is the reference that settles arguments</strong> — especially around drainage slopes and expansion
           joint spacing.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=SMACNA+Architectural+Sheet+Metal+Manual+7th+Edition&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Duct is my bread and butter, but when a job calls for flashing or a coping, I want the detail to come from here and not from a guess.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/dp/1617210005?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
           View on Amazon
         </a>
+        </div>
       </div>
 
     </div>
@@ -356,7 +447,8 @@ permalink: /reading-list/
     </div>
     <div class="rl-books">
 
-      <div class="rl-book">
+      <div id="anderson" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/anderson-pattern-layouts.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">Sheet Metal Pattern Layouts</h3>
         <p class="rl-book__author">Edwin P. Anderson</p>
         <p class="rl-book__desc">
@@ -367,28 +459,39 @@ permalink: /reading-list/
           matters more than any shortcut table once you're trying to figure out something
           you've never made before.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=Sheet+Metal+Pattern+Layouts+Anderson&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Plasma software will lay out a fitting for you. This book teaches you why the pattern looks the way it does, so you can tell when the software is wrong.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.abebooks.com/book-search/title/sheet-metal-pattern-layouts/author/anderson/" target="_blank" rel="nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
-          Search on Amazon
+          Find a Used Copy
         </a>
+        <a class="rl-book__alt" href="https://www.amazon.com/s?k=Sheet+Metal+Pattern+Layouts+Anderson&amp;tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">Check Amazon</a>
+        </div>
       </div>
 
-      <div class="rl-book">
+      <div id="audel-hvac" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/audel-hvac-vol3.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">Audel HVAC Fundamentals (3-Volume Set)</h3>
         <p class="rl-book__author">James E. Brumbaugh</p>
         <p class="rl-book__desc">
           A workhorse reference set that covers air distribution, heating systems, and cooling equipment
           in plain language. Not glamorous. <strong>The kind of book you buy for a helper who's sharp
           and wants to understand the system, not just the task.</strong>
-          Volume 1 on air distribution is the most directly useful for sheet metal work.
+          Volume 3, on air conditioning and distribution systems, is the most directly useful for sheet metal work.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=Audel+HVAC+Fundamentals+Brumbaugh&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Knowing the system your fittings go into makes you a better fabricator than just knowing how to run a Pittsburgh.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/dp/0764542087?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
-          View on Amazon
+          Volume 3 on Amazon
         </a>
+        <a class="rl-book__alt" href="https://www.amazon.com/dp/0764542060?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">Vol. 1</a>
+        <a class="rl-book__alt" href="https://www.amazon.com/dp/0764542079?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">Vol. 2</a>
+        </div>
       </div>
 
-      <div class="rl-book">
+      <div id="santi" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/santi-sheet-metal.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">Sheet Metal (Drafting Technology)</h3>
         <p class="rl-book__author">Leo J. Santi</p>
         <p class="rl-book__desc">
@@ -397,10 +500,13 @@ permalink: /reading-list/
           <strong>written for someone who was going to go stand at a brake and make something,</strong>
           not just read about it. Availability varies; check used listings.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=Sheet+Metal+Santi+drafting+technology&tag=kraymo-20" target="_blank" rel="noopener">
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/s?k=Sheet+Metal+Santi+drafting+technology&amp;tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
           Search on Amazon
         </a>
+        <a class="rl-book__alt" href="https://www.abebooks.com/book-search/title/sheet-metal/author/santi/" target="_blank" rel="nofollow noopener">Find a Used Copy</a>
+        </div>
       </div>
 
     </div>
@@ -414,7 +520,8 @@ permalink: /reading-list/
     </div>
     <div class="rl-books">
 
-      <div class="rl-book">
+      <div id="markup-profit" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/markup-profit-revisited.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">Markup &amp; Profit: A Contractor's Guide, Revisited</h3>
         <p class="rl-book__author">Michael Stone</p>
         <p class="rl-book__desc">
@@ -423,13 +530,17 @@ permalink: /reading-list/
           and a reasonable profit margin. <strong>Not HVAC-specific, but the math is universal
           and most people in the trades are undercharging</strong> in ways this book makes obvious.
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=Markup+Profit+Contractor+Guide+Michael+Stone&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Being busy and making money aren&#39;t the same thing in a shop. This book shows you the difference before your accountant does.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/dp/1572182717?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
           View on Amazon
         </a>
+        </div>
       </div>
 
-      <div class="rl-book">
+      <div id="emyth-contractor" class="rl-book">
+        <img class="rl-book__cover" src="{{ '/assets/images/books/e-myth-contractor.jpg' | relative_url }}" alt="" style="display:none" onload="this.style.display=''" onerror="this.remove()">
         <h3 class="rl-book__title">The E-Myth Contractor</h3>
         <p class="rl-book__author">Michael E. Gerber</p>
         <p class="rl-book__desc">
@@ -438,10 +549,13 @@ permalink: /reading-list/
           running a trade business — is one most shop owners figure out the hard way.
           <strong>Better to read it before you hire your first employee.</strong>
         </p>
-        <a class="rl-book__cta" href="https://www.amazon.com/s?k=E-Myth+Contractor+Gerber&tag=kraymo-20" target="_blank" rel="noopener">
+        <p class="rl-book__mine">Bending metal is the part of the job most of us are already good at. This one is about everything else it takes to run a shop.</p>
+        <div class="rl-book__buy">
+        <a class="rl-book__cta" href="https://www.amazon.com/dp/0060938463?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8H19M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0m8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></svg>
           View on Amazon
         </a>
+        </div>
       </div>
 
     </div>
