@@ -18,25 +18,27 @@
         - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['030-08', '045-12', '070-12'], match: '^A96UH1E(030|045|070)' }
         - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-16', '110-20'], match: '^A96UH1E(090|110)' }
         - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-20'], match: '^A96UH1E135' }
-    - name: A97MV
+    - name: A97USMV
+      also: A97MV
       about: 97%, upflow / horizontal
       doc: "Armstrong Air manual 507028-05, page 2"
       url: "https://s7d2.scene7.com/is/content/AlliedAirEnterprises/1%20-%20Document%20Updates/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUAL.pdf"
       side: '23 x 14'
       sizes:
-        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['070-B12'], match: '^A97MV070' }
-        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-C12', '090-C16', '090-C20', '110-C20'], match: '^A97MV(090|110)' }
-        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-D20'], match: '^A97MV135' }
-    - name: A802V
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['070B12'], match: '^A97(US)?MV070' }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090C12', '090C16', '090C20', '110C20'], match: '^A97(US)?MV(090|110)' }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135D20'], match: '^A97(US)?MV135' }
+    - name: A80US2V
+      also: A802V
       about: 80%, upflow / horizontal
       doc: "Armstrong Air manual 508249-01, page 2"
       url: "https://s7d2.scene7.com/is/content/AlliedAirEnterprises/1%20-%20Document%20Updates/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUAL.pdf"
       side: '23 x 14'
       sizes:
-        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['070-12'], match: '^A802V070' }
-        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090-12', '090-16'], match: '^A802V090[A-Z]?1[26]' }
-        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090-20', '110-20'], match: '^A802V(090[A-Z]?20|110)' }
-        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135-20'], match: '^A802V135' }
+        - { width: '14-1/2', supply: '13-3/8 x 19-7/16', bottom: '13 x 23-1/2', models: ['070A12'], match: '^A80(US)?2V070' }
+        - { width: '17-1/2', supply: '16-3/8 x 19-7/16', bottom: '16 x 23-1/2', models: ['090B12', '090B16'], match: '^A80(US)?2V090[A-Z]?1[26]' }
+        - { width: '21', supply: '19-7/8 x 19-7/16', bottom: '19-1/2 x 23-1/2', models: ['090C20', '110C20'], match: '^A80(US)?2V(090[A-Z]?20|110)' }
+        - { width: '24-1/2', supply: '23-3/8 x 19-7/16', bottom: '23 x 23-1/2', models: ['135D20'], match: '^A80(US)?2V135' }
 
 - brand: Carrier
   series:
