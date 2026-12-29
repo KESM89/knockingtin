@@ -6,6 +6,9 @@
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+  <link rel="icon" href="{{ '/assets/images/logo/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="icon" href="{{ '/assets/images/logo/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="{{ '/assets/images/logo/apple-touch-icon.png' | relative_url }}" />
   {% seo %}
 </head>
 <body>
@@ -13,12 +16,7 @@
 <header>
   <div class="nav-inner">
     <a href="{{ '/' | relative_url }}" class="wordmark">
-      <svg class="wordmark-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="28" height="28" rx="3" fill="#1c1e21"/>
-        <path d="M5 21 L5 10 L10 14 L14 8 L18 14 L23 10 L23 21" stroke="#c8912a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <line x1="5" y1="21" x2="23" y2="21" stroke="#c8912a" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      KNOCKING <span>TIN</span>
+      <img src="{{ '/assets/images/logo/knocking-tin-on-dark.svg' | relative_url }}" alt="Knocking Tin" width="161" height="26" />
     </a>
     <nav>
       <a href="{{ '/blog/' | relative_url }}">Blog</a>
@@ -66,7 +64,7 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
-      <a href="{{ '/' | relative_url }}" class="footer-wordmark">KNOCKING <span>TIN</span></a>
+      <a href="{{ '/' | relative_url }}" class="footer-wordmark"><img src="{{ '/assets/images/logo/knocking-tin-on-dark.svg' | relative_url }}" alt="Knocking Tin" width="124" height="20" /></a>
       <div class="footer-tagline">HVAC fabrication knowledge, from the shop floor.</div>
     </div>
     <div class="footer-links">
