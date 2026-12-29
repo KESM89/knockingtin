@@ -20,6 +20,8 @@ Say the new unit opening is **20″ × 18″**, the existing duct is **22″ × 
 - Front: Existing duct is **2″ outside** the new unit.
 - Back: Existing duct is **1″ inside** the new unit.
 
+[![Drawing of this offset transition, 20 by 18 inches up to 22 by 19 inches, with the offset on each side](/assets/images/drawings/tr-05-offset-transition.jpg){: style="display:block;width:100%;height:auto"}](/assets/images/drawings/tr-05-offset-transition.jpg)
+
 Here’s the shop check: left plus right should account for the **2″** difference in width. Front minus back should account for the **1″** difference in depth. If the numbers don’t add up, measure again before you leave.
 
 Tell us how each end connects, too. A flange and a slip-and-drive joint aren’t the same. Give us the measurements as taken and tell us exactly where you put the tape.
