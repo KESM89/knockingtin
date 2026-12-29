@@ -2,6 +2,7 @@ title: Knocking Tin
 tagline: "HVAC fabrication knowledge, from the shop floor."
 description: "Trade knowledge written by someone who actually works it. Ductwork fabrication, sheet metal, and the real-world craft of HVAC."
 url: "https://knockingtin.com"
+logo: /assets/images/logo/apple-touch-icon.png
 baseurl: ""
 
 author:
@@ -17,6 +18,14 @@ permalink: /blog/:year/:month/:day/:title/
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Default share image for pages and posts that don't set their own image:
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/drawings/pl-01-plenum-with-cap-1000.jpg
 
 # Exclude from build
 exclude:

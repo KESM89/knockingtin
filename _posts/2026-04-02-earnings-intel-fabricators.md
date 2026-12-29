@@ -199,6 +199,7 @@ Still, if a few public companies are telling you what they are seeing before it 
 - [AAON investor relations](https://investors.theaaongroup.com/overview/default.aspx)
 - [Comfort Systems USA investor relations](https://investors.comfortsystemsusa.com)
 - [EMCOR investor relations](https://emcorgroup.com/investor-relations)
+- [What the numbers on your sheet metal mean](/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/) — gauge, G90 and coil stock
 - [Duct sizing calculator](/tools/duct-sizing/) — Equal friction method, ASHRAE/SMACNA compliant
 
 ---
