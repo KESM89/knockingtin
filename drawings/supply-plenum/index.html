@@ -1,0 +1,230 @@
+---
+layout: default
+title: "How a Supply Plenum Is Built, Step by Step"
+description: "Animated 3D drawing of a 20x16x24 furnace supply plenum being built: Pittsburgh seam, 1/4 inch male, hem flange, middle bend, closing the halves and snapping in the cap."
+permalink: /drawings/supply-plenum/
+---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600;800&family=Lora&display=swap">
+<style>
+.kt-dr{--dr-bg:#141517;--dr-ink:#f0ede6;--dr-soft:#b3aea4;--dr-line:#34363b;--dr-panel:#1d1f22;--dr-gold:#c8912a;background:var(--dr-bg);color:var(--dr-ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;max-width:1400px;margin:0 auto;padding:24px 16px 48px;box-sizing:border-box}
+.kt-dr *{box-sizing:border-box;min-width:0}
+.kt-dr .dr-back{color:var(--dr-gold);font-size:14px;text-decoration:none}
+.kt-dr h1{font:400 clamp(34px,5vw,56px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:8px 0 6px;color:var(--dr-ink)}
+.kt-dr .dr-intro{font:17px/1.6 Lora,serif;color:var(--dr-soft);max-width:72ch;margin:0 0 18px}
+.kt-dr .dr-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--dr-line)}
+.kt-dr .dr-stage{position:relative;height:min(68vh,620px);min-height:340px;background:linear-gradient(#2a2d31,#15171a)}
+.kt-dr .dr-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y!important}
+.kt-dr .dr-tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;font-weight:600;font-size:14px;border-left:3px solid var(--dr-gold)}
+.kt-dr .dr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--dr-panel);border-bottom:1px solid var(--dr-line)}
+.kt-dr button{font:600 15px "DM Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--dr-line);background:var(--dr-bg);color:var(--dr-ink);cursor:pointer}
+.kt-dr button[aria-pressed=true]{border-color:var(--dr-gold);box-shadow:inset 0 -3px 0 var(--dr-gold)}
+.kt-dr button:focus-visible,.kt-dr input:focus-visible,.kt-dr a:focus-visible{outline:3px solid var(--dr-gold);outline-offset:2px}
+.kt-dr input[type=range]{flex:1 1 160px;accent-color:var(--dr-gold);min-height:44px}
+.kt-dr .dr-side{padding:16px 18px;border-left:1px solid var(--dr-line)}
+.kt-dr .dr-side h2{font:400 28px/1.1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 4px;color:var(--dr-ink)}
+.kt-dr .dr-sub{color:var(--dr-soft);margin:0 0 12px}
+.kt-dr ol{padding-left:1.3em;margin:0 0 14px;list-style:decimal}
+.kt-dr li{margin:0 0 8px}
+.kt-dr li.now{font-weight:600}
+.kt-dr li.now::marker{color:var(--dr-gold)}
+.kt-dr .dr-note{font-size:14px;color:var(--dr-soft);border-top:1px solid var(--dr-line);padding-top:10px;margin:0 0 8px}
+.kt-dr .dr-warn{font-size:14px;border-left:3px solid var(--dr-gold);padding:6px 10px;background:var(--dr-panel);margin:0 0 10px}
+.kt-dr .dr-num{display:inline-block;min-width:1.4em;color:var(--dr-gold);font-weight:800}
+.kt-dr .dr-more{margin:20px 0 0;color:var(--dr-soft)}
+.kt-dr .dr-more a{color:var(--dr-gold)}
+@media(max-width:900px){.kt-dr .dr-main{grid-template-columns:minmax(0,1fr)}.kt-dr .dr-side{border-left:0;border-top:1px solid var(--dr-line)}}
+</style>
+<div class="kt-dr">
+<a class="dr-back" href="/drawings/">All drawings</a>
+<h1>How a supply plenum is built</h1>
+<p class="dr-intro">A 20x16x24 supply plenum made from two matching L-shaped halves. Each half gets a 1" Pittsburgh on one edge and a 1/4" male on the other, then the two lock together and a cap snaps in. Pick a step to watch it, and drag the drawing to turn it.</p>
+<div class="dr-bar" role="toolbar" aria-label="Step">
+<button id="dr-b0"><span class="dr-num">1</span>Pittsburgh</button>
+<button id="dr-b1"><span class="dr-num">2</span>1/4" male</button>
+<button id="dr-b2"><span class="dr-num">3</span>Hem flange</button>
+<button id="dr-b3"><span class="dr-num">4</span>Middle L</button>
+<button id="dr-b4"><span class="dr-num">5</span>Close and hammer</button>
+<button id="dr-b5"><span class="dr-num">6</span>Snap the cap</button>
+</div>
+<div class="dr-main">
+<div>
+<div id="dr-stage" class="dr-stage"><div id="dr-tag" class="dr-tag">Pittsburgh machine</div></div>
+<div class="dr-bar">
+<button id="dr-play">Pause</button>
+<button id="dr-restart">Start over</button>
+<input id="dr-prog" type="range" min="0" max="1000" value="0" aria-label="Progress">
+</div>
+</div>
+<div class="dr-side">
+<h2 id="dr-t"></h2>
+<p class="dr-sub" id="dr-s"></p>
+<ol id="dr-steps"></ol>
+<p class="dr-warn" id="dr-w"></p>
+<p class="dr-note">Blanks are 37-1/4" x 25-1/2" for this size. The highlighted color marks the edge being worked. Machines and the Pittsburgh pocket are simplified.</p>
+</div>
+</div>
+<p class="dr-more">See the bends on a curved fitting in <a href="/drawings/quarter-inch-male/">Turning a 1/4" male</a>, or read <a href="/blog/2026/03/12/pittsburgh-seam/">Why the Pittsburgh Seam Is Still King</a>.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const T=0.06, BL=37.25, BH=25.5, W=20, D=16, H=24, MALE=0.25, LIP=0.375, D2R=Math.PI/180;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const seg=(p,a,b)=>ease((p-a)/(b-a));
+const stage=document.getElementById('dr-stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,0.1,800);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.enableZoom=false;
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,0.9));const sun=new THREE.DirectionalLight(0xffffff,0.8);sun.position.set(20,40,30);scene.add(sun);
+const M=(c,me,ro,ds)=>new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro,side:ds?THREE.DoubleSide:THREE.FrontSide});
+const galv=M(0xc3c8ce,0.55,0.42,true), gold=M(0xc8912a,0.4,0.45,true), mach=M(0x50565e,0.4,0.5), machB=M(0x3d5a73,0.35,0.55), steel=M(0xd9dde2,0.9,0.25), dark=M(0x2b2f35,0.3,0.6), wood=M(0xa98a62,0,0.9), red=M(0xb3261e,0.2,0.6);
+function box(x,y,z,mat,px=0,py=0,pz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),mat);m.position.set(px,py,pz);return m}
+function cyl(r,l,mat){return new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,32),mat)}
+function grp(...k){const g=new THREE.Group();k.forEach(x=>g.add(x));return g}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(800,800),M(0x3a3d42,0,1));floor.rotation.x=-Math.PI/2;scene.add(floor);
+
+// A press brake, bend line along z at x=0, bed top at y=0. Apron swings the work up.
+function makeBrake(len,zc){const g=new THREE.Group();
+ g.add(box(10,6,len,machB,5,-3-T/2,zc));
+ const leaf=box(5,1.6,len,machB,2.7,T/2+0.8,zc);g.add(leaf);
+ g.add(box(1.2,0.5,len,steel,0.6,T/2+0.25,zc));
+ [-1,1].forEach(s=>g.add(box(3,44,5,machB,4,-12,zc+s*(len/2+2.5))));
+ const piv=new THREE.Group();piv.position.set(0,-T/2,zc);g.add(piv);
+ piv.add(box(5,1.2,len,mach,-2.6,-0.6,0));
+ [-1,1].forEach(s=>{const h=box(0.8,0.8,10,steel,-4.5,-0.6,s*(len/2+5));piv.add(h);piv.add(box(0.8,10,0.8,steel,-4.5,-5.6,s*(len/2+10)))});
+ g.userData={piv,leaf};return g}
+
+const scenes=[];
+// 1. Pittsburgh machine
+(function(){const g=new THREE.Group();
+ g.add(box(BL+8,1,60,wood,-4,-T/2-0.52,0));
+ const work=new THREE.Group();g.add(work);
+ work.add(box(BL,T,BH,galv,0,0,0));
+ const strip=box(1,0.32,1,gold,BL/2-0.5,0.16,0);work.add(strip);
+ // roll former beside the edge
+ const mx=BL/2+3.2;
+ g.add(box(5,7,22,machB,mx,-2.8,0));g.add(box(9,26,18,machB,mx+1,-19,0));g.add(box(4,5,8,dark,mx+4,-6,6));
+ const rolls=[];[-7,-3.5,0,3.5,7].forEach((z,i)=>{[1,-1].forEach(s=>{const r=cyl(0.95,1.2+i*0.12,steel);r.rotation.z=Math.PI/2;r.position.set(BL/2-0.3,s*(1.0+T/2),z);g.add(r);rolls.push(r)})});
+ g.add(box(5.5,1,24,dark,BL/2+1.8,2.2,0));
+ scenes.push({g,tag:'Pittsburgh machine',t:'Run the Pittsburgh ',s:'Short side\'s free edge. Do both L blanks.',
+  w:'Keep fingers and gloves clear of the rolls. Feed it by the flat of the sheet.',floorY:-32,dur:14,
+  cam:[[BL/2-20,20,-34],[BL/2-1,0,0]],
+  steps:['Pick the Pittsburgh edge. That is the edge that runs through the machine.','Lay the blank flat on the table with that edge against the guide.','Start the leading end into the first rolls and let the machine pull it.','Keep the edge tight to the guide the whole run, so the pocket forms straight.','Check the pocket is open and clean, with about a 3/8" lip, end to end.'],
+  update(p){const z0=-7-BH/2-2+p*(BH+18);work.position.z=z0;const lead=BH/2+z0,len=clamp(lead+7,0,BH)*clamp(1);strip.scale.z=Math.max(0.001,len);strip.position.z=BH/2-len/2;strip.visible=len>0.01;rolls.forEach((r,i)=>r.rotation.x=p*40*(i%2?-1:1))}})})();
+
+// 2. Brake: 1/4" male up 90 
+(function(){const g=new THREE.Group();const b=makeBrake(BH+10,0);g.add(b);
+ g.add(box(BL,T,BH,galv,BL/2,0,0));
+ g.add(box(1,0.32,BH,gold,BL-0.5,0.16,0));
+ const male=box(MALE,T,BH,gold,-MALE/2,T/2,0);b.userData.piv.add(male);
+ scenes.push({g,tag:'Brake',t:'Bend the 1/4" male ',s:'Long side\'s free edge, the other end from the Pittsburgh.',
+  w:'Hands off the sheet near the bend line while the apron comes up.',floorY:-34,dur:9,
+  cam:[[-12,10,22],[0,0,4]],
+  steps:['Go to the edge opposite the Pittsburgh. Slide it under the clamp.','Set it so 1/4" sticks past the bend line, square along its length.','Clamp it down.','Swing the apron up to 90°. The male turns up, the same way the pocket opens.','Check it: 1/4" tall and a full 90° end to end.'],
+  update(p){const a=seg(p,0.25,0.75)*90;b.userData.piv.rotation.z=-a*D2R;b.userData.leaf.position.y=T/2+0.8+(1-seg(p,0.1,0.22))*1.2+seg(p,0.85,0.95)*1.2}})})();
+
+// 3. Brake: hem then flange 
+(function(){const g=new THREE.Group();const b=makeBrake(BL-0.5,0.25);g.add(b);
+ const work=new THREE.Group();g.add(work);
+ work.add(box(BH,T,BL,galv,BH/2,0,0));
+ // already done: male (now pointing down, blank flipped) and the Pittsburgh strip
+ work.add(box(BH,MALE,T,galv,BH/2,-MALE/2,-BL/2));work.add(box(BH,0.3,1,galv,BH/2,-0.15,BL/2-0.5));
+ const fp=new THREE.Group();work.add(fp);
+ fp.add(box(1,T,BL,gold,-0.5,0,0));
+ const hp=new THREE.Group();hp.position.set(-0.5,0,0);fp.add(hp);
+ hp.add(box(0.5,T,BL,gold,-0.25,0,0));
+ scenes.push({g,tag:'Brake',t:'Bend the hem flange ',s:'Bottom edge. Do it before the middle L.',
+  w:'Keep hands out from under the clamp while it closes the hem.',floorY:-34,dur:15,
+  cam:[[-14,12,30],[0,0,12]],
+  steps:['Turn the blank over, male down, and slide the bottom edge under the clamp.','Set 1/2" past the bend line and fold it as far as the apron goes.','Close the hem flat under the clamp.','Pull it out so 1" sticks past the bend line, hem and all.','Swing the apron to 90°. The flange turns out, away from the male.'],
+  update(p){const h=seg(p,0.08,0.35),fl=seg(p,0.48,0.56),f=seg(p,0.62,0.9);
+   work.position.x=0.5-0.5*fl+0.0;fp.position.set(0,0,0);
+   hp.rotation.z=-(h*150+seg(p,0.36,0.45)*30)*D2R;hp.position.y=seg(p,0.36,0.45)*T;
+   const apr=p<0.46?h*135*(1-seg(p,0.38,0.46)):f*90;b.userData.piv.rotation.z=-apr*D2R;
+   fp.rotation.z=-f*90*D2R;b.userData.leaf.position.y=T/2+0.8+(1-seg(p,0.02,0.07))*1.2+seg(p,0.44,0.48)*1.8-seg(p,0.56,0.6)*1.8}})})();
+
+// 4. Brake: the middle L
+(function(){const g=new THREE.Group();
+ // work at the end of the brake so the hem flange hangs off the end
+ const b=makeBrake(40,-BH/2+21.2);g.add(b);
+ const cheekL=W+MALE, sideL=BL-cheekL;
+ g.add(box(cheekL,T,BH,galv,cheekL/2,0,0));
+ g.add(box(T,MALE,BH,galv,cheekL,MALE/2,0));
+ g.add(box(cheekL-0.875,1,T,galv,cheekL/2+0.0625,-0.5,-BH/2));
+ const piv=new THREE.Group();g.add(piv);
+ piv.add(box(sideL,T,BH,gold,-sideL/2,0,0));
+ piv.add(box(1,0.3,BH,gold,-sideL+0.5,0.15,0));
+ piv.add(box(sideL-1.5,1,T,gold,-(sideL-0.5)/2,-0.5,-BH/2));
+ scenes.push({g,tag:'Brake',t:'Bend the middle L',s:'One 90° bend splits the blank into the cheek and the side.',
+  w:'The side swings up fast at the end. Stand clear of it.',floorY:-34,dur:11,
+  cam:[[-30,22,-34],[0,6,0]],
+  steps:['Mark the bend line 20" in from the outside of the male.','Lay the blank male side up, at the end of the brake, so the hem flange hangs off the end.','Line the mark up with the clamp edge and clamp it.','Swing the apron to 90°. The male and pocket end up inside, the flange outside.','Square it. Bend the second blank the same way.'],
+  update(p){piv.rotation.z=-seg(p,0.35,0.8)*90*D2R;b.userData.piv.rotation.z=-seg(p,0.35,0.8)*90*D2R;b.userData.leaf.position.y=T/2+0.8+(1-seg(p,0.2,0.3))*1.2+seg(p,0.88,0.96)*1.2}})})();
+
+// a finished L half standing up (plenum axes: y up, cheek at z=-D/2, side at x=+W/2)
+function makeL(lips){const g=new THREE.Group();
+ g.add(box(W,H,T,galv,0,H/2,-D/2));g.add(box(T,H,D,galv,W/2,H/2,0));
+ g.add(box(W-LIP,T,1,galv,-LIP/2,0,-D/2-0.5));g.add(box(1,T,D,galv,W/2+0.5,0,0));
+ // cross break lines
+ const cb=M(0x9aa1a9,0.5,0.5);
+ [[1,1],[1,-1]].forEach(([a,s])=>{const l=Math.hypot(W,H);const m=box(l*0.92,0.08,0.02,cb,0,H/2,-D/2-T);m.rotation.z=s*Math.atan2(H,W);g.add(m);const l2=Math.hypot(D,H);const m2=box(0.02,0.08,l2*0.92,cb,W/2+T,H/2,0);m2.rotation.x=-s*Math.atan2(H,D);g.add(m2)});
+ // Pittsburgh lip at the side's free end, standing out until it's hammered
+ const n=16,segs=[];for(let i=0;i<n;i++){const pv=new THREE.Group();pv.position.set(W/2,H*(i+0.5)/n,D/2+T);pv.add(box(T,H/n+0.01,LIP,gold,0,0,LIP/2+0.02));g.add(pv);segs.push(pv)}
+ g.userData.segs=segs;return g}
+function setLip(L,frac){L.userData.segs.forEach((pv,i)=>{const y=(i+0.5)/L.userData.segs.length;pv.rotation.y=-90*D2R*clamp((frac-y)*8+0.5)})}
+
+// 5. Close the halves and hammer the lips
+(function(){const g=new THREE.Group();
+ g.add(box(36,1,30,wood,0,-0.5,0));
+ [[-16,-13],[16,-13],[-16,13],[16,13]].forEach(([x,z])=>g.add(box(2,33,2,dark,x,-17.5,z)));
+ const a=makeL(),bh=makeL();bh.rotation.y=Math.PI;g.add(a);const bw=new THREE.Group();bw.add(bh);g.add(bw);
+ const ham=grp(cyl(0.7,4,M(0x2b2f35,0.4,0.5)),box(1.2,3,1.2,red,0,-1.5,1.4));const tip=cyl(0.25,1.2,steel);tip.position.y=-2.6;ham.add(tip);ham.rotation.x=-0.5;g.add(ham);
+ scenes.push({g,tag:'Bench',t:'Close the halves and hammer',s:'Two halves, two Pittsburgh corners.',
+  w:'Wear hearing and eye protection with the air hammer. Keep your other hand off the corner.',floorY:-34,dur:18,
+  cam:[[38,30,44],[0,12,0]],
+  steps:['Stand one half up, hem flange down, inside facing you.','Turn the other half end for end and hold it over the first.','Start both males into the pockets at the top, one at each corner.','Slide it down until the hem flanges line up. Tap the corners if it binds.','Run the air hammer up each corner, laying the lip tight over the male panel.','Check both diagonals across the top match.'],
+  update(p){bw.position.y=(1-seg(p,0.05,0.35))*(H+2);const f1=clamp((p-0.42)/0.26),f2=clamp((p-0.7)/0.26);setLip(a,f1*1.1);setLip(bh,f2*1.1);
+   ham.visible=p>0.4&&p<0.97;if(p<0.69){ham.position.set(W/2+0.8,1+f1*(H-2)+3,D/2+1.6);ham.rotation.set(-0.5,0,0.3)}else{ham.position.set(-W/2-0.8,1+f2*(H-2)+3,-D/2-1.6);ham.rotation.set(0.5,0,-0.3)}}})})();
+
+// 6. Snap the cap in
+(function(){const g=new THREE.Group();
+ g.add(box(36,1,30,wood,0,-0.5,0));
+ [[-16,-13],[16,-13],[-16,13],[16,13]].forEach(([x,z])=>g.add(box(2,33,2,dark,x,-17.5,z)));
+ const a=makeL(),bh=makeL();bh.rotation.y=Math.PI;setLip(a,2);setLip(bh,2);g.add(a);g.add(bh);
+ const cap=new THREE.Group();g.add(cap);
+ const iw=W-2*T,id=D-2*T,nt=0.875,drop=0.5,out=0.375;
+ cap.add(box(iw-0.1,T,id-0.1,gold,0,0,0));
+ [[iw-2*nt,0,-id/2+T],[iw-2*nt,0,id/2-T]].forEach(([l,x,z])=>{cap.add(box(l,drop,T,gold,x,drop/2,z));cap.add(box(l,T,0.16,gold,x,drop,z+Math.sign(z)*0.05));cap.add(box(l,out,T,gold,x,drop-out/2,z+Math.sign(z)*(T*2+0.04)))});
+ [[-iw/2+T],[iw/2-T]].forEach(([x])=>{cap.add(box(T,drop,id-2*nt,gold,x,drop/2,0));cap.add(box(0.16,T,id-2*nt,gold,x+Math.sign(x)*0.05,drop,0));cap.add(box(T,out,id-2*nt,gold,x+Math.sign(x)*(T*2+0.04),drop-out/2,0))});
+ scenes.push({g,tag:'Bench',t:'Snap the cap in',s:'The snap cap sits 1/2" down inside the top.',
+  w:'Cap edges are sharp. Press on the flat, not the channel.',floorY:-34,dur:8,
+  cam:[[26,36,34],[0,H-2,0]],
+  steps:['Hold the cap over the top, channel edges down.','Line its notched corners up with the Pittsburgh corners.','Set it in and press each edge until the channel snaps over the wall.','Check it sits 1/2" down all the way round.'],
+  update(p){cap.position.y=H-drop+(1-seg(p,0.15,0.7))*10-Math.sin(seg(p,0.7,0.8)*Math.PI)*0.15}})})();
+
+scenes.forEach(S=>{scene.add(S.g);S.g.visible=false});
+let cur=0,prog=0,playing=true,last=performance.now();
+function update(){const S=scenes[cur];S.update(prog);document.getElementById('dr-prog').value=Math.round(prog*1000);
+ const n=S.steps.length,k=prog>=1?n-1:Math.min(n-1,Math.floor(prog*n));
+ [...document.querySelectorAll('#dr-steps li')].forEach((li,i)=>li.className=i===k?'now':'')}
+function setScene(k){scenes[cur].g.visible=false;cur=k;prog=0;playing=!reduce;const S=scenes[k];S.g.visible=true;floor.position.y=S.floorY;
+ document.getElementById('dr-play').textContent=playing?'Pause':'Play';
+ document.getElementById('dr-t').textContent=S.t;document.getElementById('dr-s').textContent=S.s;document.getElementById('dr-w').textContent=S.w;document.getElementById('dr-tag').textContent=S.tag;
+ document.getElementById('dr-steps').innerHTML=S.steps.map(x=>'<li>'+x+'</li>').join('');
+ scenes.forEach((_,i)=>document.getElementById('dr-b'+i).setAttribute('aria-pressed',i===k));
+ cam.position.set(...S.cam[0]);ctl.target.set(...S.cam[1]);ctl.update();if(reduce)prog=0.5}
+scenes.forEach((_,i)=>document.getElementById('dr-b'+i).onclick=()=>setScene(i));
+document.getElementById('dr-play').onclick=e=>{if(prog>=1)prog=0;playing=!playing;e.target.textContent=playing?'Pause':'Play'};
+document.getElementById('dr-restart').onclick=()=>{prog=0;playing=true;document.getElementById('dr-play').textContent='Pause'};
+document.getElementById('dr-prog').oninput=e=>{prog=e.target.value/1000;playing=false;document.getElementById('dr-play').textContent='Play'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();
+setScene(0);
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){prog+=dt/scenes[cur].dur;if(prog>=1){prog=1;playing=false;document.getElementById('dr-play').textContent='Play'}}update();ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
