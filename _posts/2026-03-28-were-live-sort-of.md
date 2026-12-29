@@ -31,9 +31,9 @@ More than you'd think if you only looked at the homepage.
 
 The site runs on Jekyll through GitHub Pages and it's tied to its own domain. That's a pretty good setup for what I want. No hosting bill, no bloated system to fight with, no messing around in a clunky CMS. I write a post, push the file, and the site updates.
 
-There are already a couple real articles up. One is about Pittsburgh seams and when they actually make sense. The other is about how field techs can order transitions without wasting a fabricator's time. Not filler. Not fluff. Just things I know people in this trade actually need.
+There are already a couple real articles up. One is about [Pittsburgh seams](/blog/2026/03/12/pittsburgh-seam/) and when they actually make sense. The other is about how field techs can [order transitions](/blog/2026/02/28/how-to-order-a-transition/) without wasting a fabricator's time. Not filler. Not fluff. Just things I know people in this trade actually need.
 
-There's also a tools section in the works. Some of the tools already exist over at K & E Sheet Metal, which is the shop behind this site. Things like a slip and drive calculator, a duct sizing tool, and a transition request form with drawings that update as you fill it out. Getting those tied in here is part of the next round.
+There's also a [tools section](/tools/) in the works. Some of the tools already exist over at K & E Sheet Metal, which is the shop behind this site. Things like a slip and drive calculator, a duct sizing tool, and a transition request form with drawings that update as you fill it out. Getting those tied in here is part of the next round.
 
 The email list still needs to be set up right. That's coming.
 

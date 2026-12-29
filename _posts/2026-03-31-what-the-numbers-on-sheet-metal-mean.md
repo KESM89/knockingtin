@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/drawings/sd-03-slip-and-drive-section-1000.jpg
 title: "What the Numbers on Your Sheet Metal Mean — And Why We Use G90"
 description: "Gauge, G90, coating weight, coil stock — the sheet metal language most guys hear on jobs without anyone ever really explaining what it means."
 category: Materials & Standards
@@ -36,7 +37,7 @@ On paper, the jump from 26 to 24 gauge does not look like much.
 
 In your hands, it does.
 
-Twenty-four holds shape better. It dents less. It stays truer. Seams feel better. Large pieces behave better. On a trunk line, plenum, or anything with some size to it, that difference matters fast.
+Twenty-four holds shape better. It dents less. It stays truer. [Seams](/blog/2026/03/12/pittsburgh-seam/) feel better. Large pieces behave better. On a trunk line, plenum, or anything with some size to it, that difference matters fast.
 
 SMACNA tables get more specific and lay out minimum gauges by duct size, pressure class, and application. That matters. But even without getting deep into tables, the basic idea is simple: as the duct gets bigger or the job gets tougher, the metal needs to get heavier.
 
@@ -74,7 +75,7 @@ A lot of ductwork does not live in that kind of perfect world.
 
 At **K & E Sheet Metal**, we default to G90 because we would rather build it right than shave a few dollars off material most people are not thinking about closely anyway.
 
-When somebody calls in a furnace transition, a return box, or a plenum, they are usually focused on size, fit, and getting the job moving. They are not always thinking about whether that piece is going into a damp basement, a humid mechanical room, an attic that sweats in summer, or some other space that is harder on metal than people expect.
+When somebody calls in a [furnace transition](/blog/2026/12/09/how-to-measure-an-offset-furnace-transition/), a return box, or a plenum, they are usually focused on size, fit, and getting the job moving. They are not always thinking about whether that piece is going into a damp basement, a humid mechanical room, an attic that sweats in summer, or some other space that is harder on metal than people expect.
 
 If we default to the cheaper option, we are making that decision for them.
 

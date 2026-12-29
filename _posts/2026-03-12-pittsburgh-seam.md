@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/drawings/pl-02-plenum-broken-down-1000.jpg
 title: "Why the Pittsburgh Seam Is Still King — And When It Isn't"
 description: "After years of running a shop, I've rolled a lot of Pittsburgh seams. Here's when it's the right call, when it's overkill, and what the alternatives actually look like in the real world."
 category: Fabrication Fundamentals
@@ -25,11 +26,11 @@ The reason it's everywhere is simple: it's fast. A Pittsburgh lock former runs d
 
 ## When the Pittsburgh Is the Right Call
 
-Residential and light commercial work. That's the sweet spot. If you're fabricating trunk lines, branches, and transitions for a standard forced-air system, Pittsburgh seams will serve you fine for the life of the installation.
+Residential and light commercial work. That's the sweet spot. If you're fabricating trunk lines, branches, and [transitions](/blog/2026/02/28/how-to-order-a-transition/) for a standard forced-air system, Pittsburgh seams will serve you fine for the life of the installation.
 
 The seam handles positive and negative pressure well in the pressure classes it's typically used for — SMACNA pressure class 1 and 2 covers the vast majority of residential work. The mechanical lock holds, the geometry is consistent, and if you're sealing with mastic anyway (and you should be), any minor air leakage at the seam is handled.
 
-It's also forgiving to produce. A slight variance in gauge doesn't kill the joint the way it might with a snap lock. Newer fabricators can learn it quickly.
+It's also forgiving to produce. A slight variance in [gauge](/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/) doesn't kill the joint the way it might with a snap lock. Newer fabricators can learn it quickly.
 
 ## When It Isn't the Right Call
 
@@ -45,7 +46,7 @@ There's also an aesthetic consideration on exposed ductwork in commercial or ind
 
 **Button punch snap lock** adds a series of mechanical dimples along the seam for additional holding strength. You see this on higher-gauge material.
 
-**Standing drive slip** (sometimes called a drive cleat seam) is used on the transverse joints — the connections between duct sections — not the longitudinal seam. Worth distinguishing if you're new to the terminology.
+**Standing drive slip** (sometimes called a [drive cleat seam](/drawings/#slip-and-drive)) is used on the transverse joints — the connections between duct sections — not the longitudinal seam. Worth distinguishing if you're new to the terminology.
 
 **Welded seams** are for high-pressure, corrosive environments, or specialty applications. Stainless kitchen exhaust, fume hood ductwork, that kind of thing. Completely different fabrication process and cost tier.
 

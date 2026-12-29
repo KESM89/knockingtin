@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/drawings/tr-02-furnace-transition-1000.jpg
 title: "How to Order a Transition Without Wasting Your Fabricator's Time"
 description: "The measurements every field tech needs before picking up the phone — and the one that still gets missed all the time."
 category: Field Tech Guide
@@ -45,13 +46,13 @@ This is the one that gets missed all the time. A transition can be dead center, 
 
 **5. The connection type.** How does each end connect?
 
-Slip and drive? Raw? Flanged? What gauge? The shop cannot finish the fitting correctly if it does not know how the piece is supposed to tie in.
+[Slip and drive](/drawings/#slip-and-drive)? Raw? Flanged? What gauge? The shop cannot finish the fitting correctly if it does not know how the piece is supposed to tie in.
 
 ## The One That Gets Missed Most
 
 Offset is the one that causes the most trouble.
 
-A tech will have both end sizes. He will have the length. He will know what kind of connection he wants. But what he actually needs is an offset transition, and what gets ordered is a centered one. Those are not the same fitting. You cannot treat them like they are.
+A tech will have both end sizes. He will have the length. He will know what kind of connection he wants. But what he actually needs is an [offset transition](/blog/2026/12/09/how-to-measure-an-offset-furnace-transition/), and what gets ordered is a centered one. Those are not the same fitting. You cannot treat them like they are.
 
 That is where callbacks happen. That is where time gets wasted.
 
