@@ -44,7 +44,7 @@ There's also an aesthetic consideration on exposed ductwork in commercial or ind
 
 **Snap lock** is the other common option for round duct. It's faster to close than a Pittsburgh — you push the edges together and they lock. Less robust under high pressure, but fine for round low-pressure applications.
 
-**Button punch snap lock** adds a series of mechanical dimples along the seam for additional holding strength. You see this on higher-gauge material.
+**[Button punch snap lock](/glossary/#button-punch-snap-lock)** is the rectangular version. Dimples along one edge catch in the pocket on the other, so there is nothing to hammer over. You see it on smaller, lower-pressure duct.
 
 **Standing drive slip** (sometimes called a [drive cleat seam](/drawings/#slip-and-drive)) is used on the transverse joints — the connections between duct sections — not the longitudinal seam. Worth distinguishing if you're new to the terminology.
 
