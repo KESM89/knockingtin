@@ -4,6 +4,7 @@ image: /assets/images/posts/shop-hand-tools.jpg
 title: "Sheet Metal Hand Tools: What Goes in a Starter Bag"
 description: "Eight hand tools, one pick for each job, from a sheet metal shop owner. Buy it right the first time."
 category: Tools & Gear
+date: 2026-12-29
 read_time: 4
 featured: false
 tags: [hand tools, snips, hammers, field techs]
