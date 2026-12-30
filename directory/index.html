@@ -71,9 +71,10 @@ permalink: /directory/
 
 {% comment %} The listings live in _data/directory.yml. Add new ones there, not here. {% endcomment %}
 {% assign all = site.data.directory | sort_natural: "name" %}
-{% assign featured = all | where: "featured", true %}
-{% assign regular = all | where_exp: "b", "b.featured != true" %}
-{% assign listings = featured | concat: regular %}
+{% assign owner = all | where: "owner", true %}
+{% assign featured = all | where: "featured", true | where_exp: "b", "b.owner != true" %}
+{% assign regular = all | where_exp: "b", "b.featured != true" | where_exp: "b", "b.owner != true" %}
+{% assign listings = owner | concat: featured | concat: regular %}
 {% assign state_list = "" %}{% assign trade_list = "" %}
 {% for b in all %}{% for s in b.states %}{% assign state_list = state_list | append: s | append: "," %}{% endfor %}{% for t in b.trades %}{% assign trade_list = trade_list | append: t | append: "," %}{% endfor %}{% endfor %}
 {% assign states = state_list | split: "," | uniq | sort %}
@@ -124,10 +125,10 @@ permalink: /directory/
 {% for b in listings %}
   {% case b.type %}{% when "distributor" %}{% assign label = "Distributor" %}{% when "supplier" %}{% assign label = "Metal supplier" %}{% when "fabricator" %}{% assign label = "Fabricator" %}{% else %}{% assign label = b.type | capitalize %}{% endcase %}
   {% assign others = "" %}{% for s in b.states %}{% if s != b.state %}{% if others == "" %}{% assign others = s %}{% else %}{% assign others = others | append: ", " | append: s %}{% endif %}{% endif %}{% endfor %}
-  <article class="dr-card{% if b.featured %} dr-card--featured{% endif %}" data-type="{{ b.type }}" data-states="{{ b.states | join: ' ' }}" data-trades="{{ b.trades | join: '|' }}">
+  <article class="dr-card{% if b.featured or b.owner %} dr-card--featured{% endif %}" data-type="{{ b.type }}" data-states="{{ b.states | join: ' ' }}" data-trades="{{ b.trades | join: '|' }}">
     <div class="dr-card__top">
       <h2 class="dr-card__name"><a href="{{ b.website }}" target="_blank" rel="noopener nofollow">{{ b.name | escape }}</a></h2>
-      <span class="dr-type">{% if b.featured %}Featured &middot; {% endif %}{{ label }}</span>
+      <span class="dr-type">{% if b.owner %}The shop behind Knocking Tin &middot; {% elsif b.featured %}Featured &middot; {% endif %}{{ label }}</span>
     </div>
     <div class="dr-card__where">{{ b.city | escape }}, {{ b.state }}{% if others != "" %} <span>&middot; also in {{ others }}</span>{% endif %}</div>
     <p class="dr-card__carries">{{ b.carries | escape }}</p>

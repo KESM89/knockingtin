@@ -11,6 +11,7 @@
 #   carries  = one plain sentence on what they sell or make
 #   checked  = the day the listing was checked on their own site
 #   featured = true puts it at the top with a brass edge. Leave out for a free listing.
+#   owner    = true marks the shop behind Knocking Tin. It shows first.
 
 # ── Distributors ──────────────────────────────────────────────
 
@@ -347,6 +348,17 @@
   website: "https://www.jwdanforth.com/"
   carries: "Mechanical contractor with its own sheet metal shops building spiral, rectangular and heavy-gauge duct."
   checked: 2026-12-30
+
+- name: "K & E Sheet Metal"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Queensbury"
+  state: NY
+  states: [NY]
+  website: "https://kesheetmetal.com/"
+  carries: "Custom HVAC ductwork, transitions, plenums and fittings, plus sheet metal fabrication and CNC plasma cutting, around Glens Falls."
+  checked: 2026-12-30
+  owner: true
 
 - name: "MKT Metal Manufacturing"
   type: fabricator
