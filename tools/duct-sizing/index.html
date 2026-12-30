@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Duct Sizing Calculator
-description: "Size rectangular and round ductwork using the equal friction method at 0.1\" WG per 100 ft. SMACNA, ASHRAE, and Manual D compliant."
+description: "Size rectangular and round ductwork using the equal friction method, with velocity checks against Manual D limits for residential work."
 ---
 
 <style>
@@ -445,11 +445,10 @@ description: "Size rectangular and round ductwork using the equal friction metho
   <div class="calc-hero-inner">
     <div class="section-label">Free Tool</div>
     <h1>Duct Sizing Calculator</h1>
-    <p>Size round and rectangular ductwork using the equal friction method at 0.1" WG per 100 ft. Results include equivalent rectangular sizes at 8", 10", and 12" heights with velocity checks.</p>
+    <p>Size round and rectangular ductwork using the equal friction method. Set your own friction rate or start at 0.1" WG per 100 ft. Results include rectangular sizes at 8", 10", and 12" heights with velocity checks.</p>
     <div class="calc-badges">
-      <span class="calc-badge">SMACNA Compliant</span>
-      <span class="calc-badge">ASHRAE Fundamentals</span>
-      <span class="calc-badge">Manual D</span>
+      <span class="calc-badge">ASHRAE Friction Data</span>
+      <span class="calc-badge">Manual D Velocity Limits</span>
       <span class="calc-badge">Equal Friction Method</span>
     </div>
   </div>
@@ -476,7 +475,7 @@ description: "Size rectangular and round ductwork using the equal friction metho
         <input type="number" id="friction" value="0.10" min="0.05" max="0.20" step="0.01" />
         <span class="unit-label">in WG/100ft</span>
       </div>
-      <span class="field-hint">SMACNA/Manual D standard: 0.08–0.10 residential, 0.10 commercial</span>
+      <span class="field-hint">0.10 is a common starting point. For a Manual D design, use available static pressure × 100 ÷ total effective length.</span>
     </div>
 
     <div class="field-group">
@@ -487,7 +486,7 @@ description: "Size rectangular and round ductwork using the equal friction metho
         <option value="commercial">Commercial (Supply)</option>
         <option value="com-return">Commercial (Return)</option>
       </select>
-      <span class="field-hint">Used to evaluate velocity against SMACNA limits</span>
+      <span class="field-hint">Sets the velocity limits the result is checked against</span>
     </div>
 
     <hr class="divider-line" />
@@ -512,11 +511,13 @@ description: "Size rectangular and round ductwork using the equal friction metho
   <div class="compliance-box">
     <h3>Standards &amp; Method</h3>
     <ul>
-      <li><strong>Equal Friction Method</strong> — duct sized so friction loss is constant per unit length throughout the system. Design friction rate 0.1" WG per 100 ft per SMACNA and ASHRAE Fundamentals.</li>
-      <li><strong>Round diameter</strong> — calculated using ASHRAE Fundamentals formula: Hf = 0.109 × Q¹·⁹ / D⁵·⁰², solved for D. Result rounded up to nearest standard size.</li>
-      <li><strong>Rectangular equivalents</strong> — calculated using ASHRAE hydraulic diameter equivalence: De = 1.30 × (a×b)⁰·⁶²⁵ / (a+b)⁰·²⁵. Width rounded up to nearest even inch.</li>
-      <li><strong>Velocity limits (SMACNA/Manual D)</strong> — Residential supply: 600–900 FPM main, 400–700 FPM branch. Commercial supply: 1,000–1,500 FPM main, 600–1,000 FPM branch. Return air: 10–20% lower than supply.</li>
-      <li><strong>Standard sizes</strong> — round duct in 1" increments 4"–24", then 26", 28", 30". Rectangular widths rounded to nearest even inch.</li>
+      <li><strong>Equal Friction Method</strong> — duct sized so friction loss per 100 ft stays the same through the system. 0.1" WG per 100 ft is a common starting point, not a fixed standard. Manual D works the rate out for each job: available static pressure × 100 ÷ total effective length.</li>
+      <li><strong>Round diameter</strong> — Hf = 0.109 × Q¹·⁹ / D⁵·⁰², solved for D. This formula tracks the ASHRAE friction chart for galvanized duct and standard air. Result rounded up to the next listed size.</li>
+      <li><strong>Rectangular sizes</strong> — ASHRAE circular equivalent: De = 1.30 × (a×b)⁰·⁶²⁵ / (a+b)⁰·²⁵, worked from the exact round diameter. Width rounded up to the next even inch, 4" minimum.</li>
+      <li><strong>Residential velocity limits</strong> — Manual D maximums: 900 FPM supply, 700 FPM return. Results over 700 supply or 600 return are marked elevated.</li>
+      <li><strong>Commercial velocity limits</strong> — typical low-pressure design values: up to 1,500 FPM supply and 1,200 FPM return, with maximums of 2,000 and 1,500. Those are for mains. Branches and quiet rooms need less, so check the job spec.</li>
+      <li><strong>Round sizes</strong> — 1" steps from 4" to 20", then 2" steps to 30".</li>
+      <li><strong>Metal duct only</strong> — flex duct has more friction, so size it from the manufacturer's chart. Fittings are not included.</li>
     </ul>
   </div>
 </div>
@@ -526,12 +527,12 @@ description: "Size rectangular and round ductwork using the equal friction metho
 const ROUND_SIZES = [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,24,26,28,30];
 const RECT_HEIGHTS = [8, 10, 12];
 
-// Velocity limits by application (FPM) [min_ok, max_ok, max_warn]
+// Velocity limits by application (FPM). Residential 'warn' values are the Manual D maximums.
 const VEL_LIMITS = {
-  'residential':  { min: 400,  ok: 900,  warn: 1100 },
-  'res-return':   { min: 300,  ok: 700,  warn: 900  },
+  'residential':  { min: 400,  ok: 700,  warn: 900  },
+  'res-return':   { min: 300,  ok: 600,  warn: 700  },
   'commercial':   { min: 600,  ok: 1500, warn: 2000 },
-  'com-return':   { min: 400,  ok: 1200, warn: 1600 },
+  'com-return':   { min: 400,  ok: 1200, warn: 1500 },
 };
 
 const APP_LABELS = {
@@ -543,7 +544,7 @@ const APP_LABELS = {
 
 // ─── CORE CALCULATIONS ──────────────────────────────────────
 
-// ASHRAE formula: Hf = 0.109 × Q^1.9 / D^5.02
+// Curve fit to the ASHRAE friction chart (galvanized, standard air): Hf = 0.109 × Q^1.9 / D^5.02
 // Solve for D given Hf and Q
 function roundDuctDiameter(cfm, hf) {
   // D = (0.109 * Q^1.9 / hf) ^ (1/5.02)
@@ -561,7 +562,6 @@ function nearestStandardRound(d) {
 
 // Velocity in round duct (FPM)
 function roundVelocity(cfm, diam) {
-  const area = Math.PI * Math.pow(diam / 24, 2); // sq ft (diam in inches → /12 for radius → /2)
   // area = π * (d/2)² in sq inches / 144 for sq ft
   const areaSqFt = Math.PI * Math.pow(diam / 2, 2) / 144;
   return cfm / areaSqFt;
@@ -570,18 +570,10 @@ function roundVelocity(cfm, diam) {
 // Rectangular equivalent width given height and equivalent round diameter
 // De = 1.30 * (a*b)^0.625 / (a+b)^0.25  →  solve for a given b and De
 function rectWidth(De, b) {
-  // Bisection method
-  let lo = 1, hi = 200, mid, val;
-  for (let i = 0; i < 100; i++) {
-    mid = (lo + hi) / 2;
-    val = 1.30 * Math.pow(mid * b, 0.625) / Math.pow(mid + b, 0.25);
-    if (val < De) lo = mid;
-    else hi = mid;
-    if (hi - lo < 0.001) break;
-  }
-  // Round up to nearest even inch (standard sheet metal sizes)
-  const w = Math.ceil(mid);
-  return w % 2 === 0 ? w : w + 1;
+  // Smallest even width whose equivalent diameter is at least De
+  let w = 4;
+  while (w < 400 && 1.30 * Math.pow(w * b, 0.625) / Math.pow(w + b, 0.25) < De) w += 2;
+  return w;
 }
 
 // Velocity in rectangular duct (FPM)
@@ -607,7 +599,7 @@ function velLabel(vel, apptype) {
   const lim = VEL_LIMITS[apptype];
   if (vel > lim.warn) return '⚠ Too High';
   if (vel > lim.ok)   return '△ Elevated';
-  if (vel < lim.min)  return '△ Low';
+  if (vel < lim.min)  return '✓ OK (low)';
   return '✓ OK';
 }
 
@@ -638,6 +630,10 @@ function calculate() {
     alert('Please enter a valid friction rate.');
     return;
   }
+  if (hf > 0.5) {
+    alert('That friction rate is too high for duct sizing. Typical rates are 0.05 to 0.20.');
+    return;
+  }
 
   // Calculate
   const dExact   = roundDuctDiameter(cfm, hf);
@@ -663,12 +659,17 @@ function calculate() {
 
   // Rectangular equivalents
   const rectResults = RECT_HEIGHTS.map(h => {
-    const w   = rectWidth(dStd, h);
+    const w   = rectWidth(dExact, h);
     const rv  = rectVelocity(cfm, w, h);
     const rs  = velStatus(rv, apptype);
     const rl  = velLabel(rv, apptype);
-    return { h, w, vel: rv, status: rs, label: rl };
+    return { h, w, vel: rv, status: rs, label: rl, ratio: Math.max(w, h) / Math.min(w, h) };
   });
+
+  // If friction alone gives a duct that is over the max velocity, name the round size that fits
+  const dFast    = ROUND_SIZES.find(d => d >= dStd && roundVelocity(cfm, d) <= lim.warn);
+  const fastNote = vel <= lim.warn ? '' : `
+            <p style="font-size:13px;color:#d4823a;margin-top:16px;line-height:1.5;">Over the ${lim.warn.toLocaleString()} FPM maximum. ${dFast ? `Go up to ${dFast}" round to get under it.` : 'No listed round size gets under it, so split the airflow or use a larger duct.'}</p>`;
 
   // Build HTML
   const panel = document.getElementById('results-panel');
@@ -719,7 +720,7 @@ function calculate() {
                 <span>Recommended ≤ ${lim.ok.toLocaleString()}</span>
                 <span>Max ≤ ${lim.warn.toLocaleString()}</span>
               </div>
-            </div>
+            </div>${fastNote}
           </div>
         </div>
       </div>
@@ -728,8 +729,8 @@ function calculate() {
     <!-- RECTANGULAR EQUIVALENTS -->
     <div class="result-card">
       <div class="result-card-header">
-        <span class="result-card-title">Rectangular Equivalents</span>
-        <span style="font-size:11px;color:var(--text-muted);">ASHRAE Hydraulic Diameter Method</span>
+        <span class="result-card-title">Rectangular Sizes</span>
+        <span style="font-size:11px;color:var(--text-muted);">ASHRAE Circular Equivalent Method</span>
       </div>
       <div class="result-card-body">
         <div class="rect-grid">
@@ -738,11 +739,12 @@ function calculate() {
             <div class="rect-height-label">${r.h}" Height</div>
             <div class="rect-dims">${r.w}" × ${r.h}"<span> in</span></div>
             <div class="rect-velocity ${r.status}">${Math.round(r.vel).toLocaleString()} FPM &nbsp;${r.label}</div>
+            ${r.ratio > 4 ? `<div class="rect-velocity warn">△ ${r.ratio.toFixed(1)}:1 aspect ratio, over 4:1</div>` : ''}
           </div>`).join('')}
         </div>
         <p style="font-size:12px;color:var(--text-muted);margin-top:16px;line-height:1.6;">
-          Widths rounded up to nearest even inch. All three options are hydraulically equivalent to the ${dStd}" round duct. 
-          Choose based on available ceiling clearance and aspect ratio — SMACNA recommends aspect ratio ≤ 4:1 where possible.
+          Widths rounded up to nearest even inch. Each size carries the airflow at or below your friction rate.
+          Choose based on available ceiling clearance, velocity, and aspect ratio. Keep it at 4:1 or less where you can.
         </p>
       </div>
     </div>
