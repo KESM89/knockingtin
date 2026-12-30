@@ -17,7 +17,7 @@ For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwauke
 
 *The tool links go to Amazon. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.*
 
-![Sheet metal hand tools on a shop bench: tinner's hammer, long tinner snips, offset aviation snips, hand seamers, scribes, a combination square and a steel rule](/assets/images/posts/shop-hand-tools.jpg){: style="display:block;width:100%;height:auto"}
+![Sheet metal hand tools on a shop bench: body hammer, long tinner snips, offset aviation snips, hand seamers, scribes, a combination square and a steel rule](/assets/images/posts/shop-hand-tools.jpg){: style="display:block;width:100%;height:auto"}
 
 *Some of the hand tools on the bench at the shop.*
 
@@ -46,17 +46,17 @@ Whatever you buy, keep them for sheet metal. Cutting wire, nails, or screws nick
 **KEVIN TO FILL IN:** Which snips do you grab first, and which brand? Regular or offset? Two or three sentences in your words.
 </div>
 
-## A Tinner's Hammer
+## Hammers
 
 A setting hammer has a flat, square face on one end and a beveled pein on the other. The face knocks drives on and flattens edges. The pein gets down into a corner or along a flange where the face won't fit.
 
 - [Malco setting hammer, 18 oz, vinyl grip](https://www.amazon.com/dp/B00SRSQ2P4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: one-piece forged. It also comes with a [leather grip](https://www.amazon.com/dp/B001QTMZYS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
 - [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: a tinner's hammer with a slot built in for bending over the ends of drive cleats.
 
-The one in the photo has a round face and a long cross pein. Same idea: one end for flattening, the other for getting into a corner.
+The blue-handled one in the photo isn't a tinner's hammer. I'm pretty sure it's a **body hammer**, the kind made for auto body work. It has a round face and a long, thin pein, and I couldn't tell you the brand. The [Martin 153FG](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a similar style, with a round face, a chisel-shaped pein, and a fiberglass handle. It's not the same hammer as mine.
 
 <div class="tip" markdown="1">
-**KEVIN TO FILL IN:** What hammer do you use, and how long have you had it?
+**KEVIN TO FILL IN:** What do you reach for the body hammer for, and when do you want a tinner's hammer instead?
 </div>
 
 ## Hand Seamers and Tongs
