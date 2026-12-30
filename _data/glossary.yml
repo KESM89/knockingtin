@@ -233,8 +233,8 @@
   also: "offset per side"
   def: >-
     How far one edge of the top opening sits outside or inside the same edge of the bottom opening.
-    <strong>Our transition form takes one for each side: plus if the top duct sticks out, minus if
-    the bottom does.</strong>
+    <strong>Our transition form and measuring sheet ask for one on each side: how far the existing
+    duct is outside or inside the new unit.</strong>
   more: >-
     <a href="/tools/transition-request/">Transition request form</a>
 

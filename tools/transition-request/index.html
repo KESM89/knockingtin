@@ -1,1054 +1,431 @@
 ---
 layout: default
 title: Transition Request Form
-description: "Mobile-friendly transition request form for field techs. Enter dimensions, preview the drawing, and request a quote through K&E Sheet Metal’s protected form."
+description: "Order a duct transition from your phone. Asks for the same measurements as the printable measuring sheet, draws the piece as you type, and gets it ready to text to K&E Sheet Metal."
 ---
 
 <style>
-/* ─── PAGE HERO ──────────────────────────────────────────── */
-.calc-hero {
-  padding: 56px 24px 48px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+.tr{--mute:#a39d93;color-scheme:dark;max-width:1100px;margin:0 auto;padding:40px 24px 72px;font-size:16px;line-height:1.5;color:var(--text)}
+.tr [hidden]{display:none!important}
+.tr *{box-sizing:border-box;min-width:0}
+.tr a{color:var(--brass)}
+.tr h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(36px,5vw,60px);letter-spacing:.02em;line-height:1;margin:10px 0 14px}
+.tr h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1.1;margin:0 0 10px;color:var(--brass)}
+.tr .intro{border-bottom:1px solid var(--border);padding-bottom:26px;margin-bottom:28px}
+.tr .intro p{font-family:'Lora',serif;color:var(--mute);max-width:68ch;margin:0 0 10px}
+.tr .intro p b{color:var(--text)}
+.tr-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.tr-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px}
+.tr-form .blk+.blk{border-top:1px solid var(--border);margin-top:24px;padding-top:24px}
+.tr-draw{position:sticky;top:80px}
+.tr-send{margin-top:28px}
+.tr .fig{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 14px;font-family:'DM Sans',sans-serif}
+.tr .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.tr label.f{display:block;font-weight:500;font-size:15px}
+.tr input[type=text],.tr input[type=tel],.tr textarea{width:100%;font:16px 'DM Sans',sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text)}
+.tr label.f input,.tr label.f textarea{margin-top:5px}
+.tr textarea{min-height:80px;resize:vertical;display:block}
+.tr ::placeholder{color:#7d7870;opacity:1}
+.tr input:focus-visible,.tr textarea:focus-visible,.tr button:focus-visible,.tr a:focus-visible,.tr summary:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.tr input.bad{border-color:#d9705f}
+.tr .row{display:grid;grid-template-columns:28px 1fr 104px 22px;gap:10px;align-items:center;margin-bottom:12px}
+.tr .row .n{display:grid;place-items:center;width:26px;height:26px;border:1.6px solid var(--text);border-radius:50%;font-weight:700;font-size:14px}
+.tr .row label{font-weight:500;line-height:1.25}
+.tr .row small,.tr .hint{display:block;font-weight:400;font-size:13.5px;color:var(--mute);line-height:1.45}
+.tr .row em,.tr .off em{font-style:normal;color:var(--mute);font-size:14px}
+.tr .off{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:48px 88px 22px 1fr;gap:10px;align-items:center}
+.tr .off .side{font-weight:700}
+.tr .opts{display:flex;flex-wrap:wrap;gap:8px}
+.tr .opts label{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:4px;padding:8px 11px;min-height:44px;cursor:pointer;font-size:15px;background:var(--bg)}
+.tr .opts label:has(input:checked){border-color:var(--brass)}
+.tr .opts input{width:18px;height:18px;accent-color:#c8912a;flex:none;margin:0}
+.tr .off .opts{flex-wrap:nowrap;gap:6px}
+.tr .off .opts label{padding:8px;gap:6px;font-size:14px;flex:1;justify-content:center}
+.tr fieldset.pick{border:0;padding:0;margin:0 0 18px}
+.tr fieldset.pick legend{font-weight:500;padding:0;margin-bottom:7px}
+.tr .msg{border-left:3px solid var(--border);background:var(--bg);border-radius:4px;padding:10px 12px;font-size:14.5px;margin-top:12px;color:var(--mute)}
+.tr .msg.ok{border-color:#6aaa6e;color:var(--text)}
+.tr .msg.warn{border-color:#d9705f;color:var(--text)}
+.tr .msg div+div{margin-top:4px}
+.tr details{margin-top:4px;font-size:14.5px;color:var(--mute)}
+.tr summary{cursor:pointer;color:var(--text);padding:6px 0}
+.tr details ul{margin:6px 0 0;padding-left:20px}
+.tr details li{margin-bottom:6px}
+.tr details b{color:var(--text)}
+.tr canvas{display:block;width:100%}
+.tr .est{border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
+.tr pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:14px 0;color:var(--text)}
+.tr .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tr .btn{display:inline-flex;align-items:center;justify-content:center;font:500 15px 'DM Sans',sans-serif;min-height:46px;padding:0 18px;border-radius:4px;border:1px solid var(--brass);cursor:pointer;background:var(--brass);color:#0e0d0b;text-decoration:none}
+.tr .btn.plain{background:transparent;color:var(--text);border-color:#4e5157}
+.tr .send-note{margin:14px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.tr-cols{grid-template-columns:minmax(0,1fr)}.tr-draw{position:static}}
+@media(max-width:480px){
+  .tr{padding:28px 14px 56px}.tr-card{padding:18px 14px}
+  .tr .off{grid-template-columns:52px 1fr 22px;padding-bottom:12px}
+  .tr .off .opts{grid-column:1/-1}
 }
-.calc-hero-inner { max-width: 1100px; margin: 0 auto; }
-.calc-hero .section-label { margin-bottom: 12px; }
-.calc-hero h1 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(36px, 5vw, 60px);
-  letter-spacing: 0.02em;
-  line-height: 1;
-  color: var(--text);
-  margin-bottom: 16px;
-}
-.calc-hero p {
-  font-family: 'Lora', serif;
-  font-size: 16px;
-  color: var(--text-muted);
-  line-height: 1.65;
-  max-width: 620px;
-}
-.calc-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
-.calc-badge {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--steel);
-  border: 1px solid rgba(78,143,181,0.3);
-  border-radius: 2px;
-  padding: 3px 9px;
-}
-
-/* ─── MAIN LAYOUT ────────────────────────────────────────── */
-.form-body {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 24px 80px;
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
-/* ─── INPUT PANEL ────────────────────────────────────────── */
-.input-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  position: sticky;
-  top: 80px;
-}
-
-.panel-section {
-  padding: 24px 24px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.panel-section:last-child { border-bottom: none; }
-
-.panel-section-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  color: var(--brass);
-  margin-bottom: 16px;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-bottom: 14px;
-}
-.field-group:last-child { margin-bottom: 0; }
-
-.field-group label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.field-hint {
-  font-size: 11px;
-  color: var(--text-muted);
-  opacity: 0.65;
-  line-height: 1.4;
-}
-
-.field-group input,
-.field-group select {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  padding: 9px 12px;
-  outline: none;
-  transition: border-color 0.15s;
-}
-.field-group input:focus,
-.field-group select:focus { border-color: var(--brass); }
-.field-group select { cursor: pointer; }
-.field-group select option { background: var(--surface); }
-
-.dim-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.dim-grid input {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  padding: 9px 12px;
-  outline: none;
-  transition: border-color 0.15s;
-}
-.dim-grid input:focus { border-color: var(--brass); }
-.dim-col { display: flex; flex-direction: column; gap: 4px; }
-.dim-col-label { font-size: 10px; color: var(--text-muted); }
-
-/* Gap info box */
-.gap-info {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brass);
-  border-radius: 4px;
-  padding: 10px 12px;
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 14px;
-}
-.gap-info strong { color: var(--text); }
-
-/* ─── HELP SECTIONS ──────────────────────────────────────── */
-.help-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--steel);
-  padding: 0;
-  margin-bottom: 12px;
-  transition: color 0.15s;
-}
-.help-toggle:hover { color: var(--text); }
-.help-toggle .toggle-icon { font-size: 14px; transition: transform 0.2s; display: inline-block; }
-.help-toggle.open .toggle-icon { transform: rotate(90deg); }
-.help-panel {
-  display: none;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 16px;
-  margin-bottom: 16px;
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-.help-panel.visible { display: block; }
-.help-panel strong { color: var(--text); }
-.help-panel h4 { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.06em; color: var(--brass); margin-bottom: 8px; margin-top: 12px; }
-.help-panel h4:first-child { margin-top: 0; }
-.help-panel ul { list-style: none; padding: 0; margin: 6px 0 0 0; display: flex; flex-direction: column; gap: 5px; }
-.help-panel ul li { padding-left: 14px; position: relative; }
-.help-panel ul li::before { content: '—'; position: absolute; left: 0; color: var(--brass); opacity: 0.6; }
-.help-panel .help-example { background: var(--surface); border-radius: 4px; padding: 10px 12px; margin-top: 10px; font-size: 11px; border-left: 2px solid var(--brass); }
-.help-panel .help-example strong { color: var(--brass); }
-
-/* Buttons */
-.panel-buttons { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
-
-.submit-btn {
-  width: 100%;
-  background: var(--brass);
-  color: #0e0d0b;
-  border: none;
-  border-radius: 4px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 14px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-.submit-btn:hover { opacity: 0.88; }
-
-.secondary-btn {
-  width: 100%;
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 10px;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-.secondary-btn:hover { color: var(--text); border-color: var(--text-muted); }
-
-/* ─── RIGHT PANEL ────────────────────────────────────────── */
-.right-panel { display: flex; flex-direction: column; gap: 20px; }
-
-/* Drawing card */
-.drawing-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface2);
-}
-.card-title {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.canvas-wrap {
-  padding: 20px;
-  background: var(--bg);
-}
-#drawing-canvas {
-  width: 100%;
-  border-radius: 4px;
-  display: block;
-}
-
-/* Material card */
-.material-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.material-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-}
-.material-item {
-  padding: 16px 20px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.material-item:nth-child(2n) { border-right: none; }
-.material-item:nth-last-child(-n+2) { border-bottom: none; }
-.material-item .m-label {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-.material-item .m-value {
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-/* Summary card */
-.summary-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.summary-body { padding: 20px; display: flex; flex-direction: column; gap: 0; }
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-.summary-row:last-child { border-bottom: none; }
-.summary-row .s-label { color: var(--text-muted); }
-.summary-row .s-value { color: var(--text); font-weight: 500; }
-
-/* Confirmation */
-.confirmation {
-  display: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid #6aaa6e;
-  border-radius: 8px;
-  padding: 28px 24px;
-  text-align: center;
-}
-.confirmation h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 28px;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-.confirmation p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-
-/* ─── RESPONSIVE ─────────────────────────────────────────── */
-@media (max-width: 860px) {
-  .form-body { grid-template-columns: 1fr; }
-  .input-panel { position: static; }
-  .material-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 480px) {
-  .dim-grid { grid-template-columns: 1fr; }
-  .material-grid { grid-template-columns: 1fr; }
-  .material-item { border-right: none; }
+@media print{
+  body{background:#fff}
+  header,footer,.newsletter-band,.tr .intro p,.tr-form,.tr .btns,.tr .send-note,.tr .no-print{display:none!important}
+  .tr{padding:0;color:#000;color-scheme:light}.tr .intro{border:0;margin:0;padding:0}
+  .tr h1,.tr h2,.tr pre,.tr .msg,.tr .est{color:#000;background:#fff}
+  .tr h1{font-size:30px}
+  .tr-cols{display:block}.tr-draw{position:static}
+  .tr-card{background:#fff;border:0;padding:0}
+  .tr canvas{max-width:400px;margin:0 auto}
+  .tr-send{break-before:page}.tr .msg{padding:0 0 0 10px}
+  .tr pre{border-color:#999;font-size:12px}
 }
 </style>
 
-<!-- ═══ HERO ═════════════════════════════════════════════════ -->
-<div class="calc-hero">
-  <div class="calc-hero-inner">
-    <div class="section-label">Field Tech Tool</div>
-    <h1>Transition Request Form</h1>
-    <p>Enter your measurements for a live front and side drawing. Copy the details, then paste them into K&amp;E Sheet Metal’s quote form.</p>
-    <div class="calc-badges">
-      <span class="calc-badge">Live 2D Drawing</span>
-      <span class="calc-badge">Front &amp; Side View</span>
-      <span class="calc-badge">Edge Gap Support</span>
-      <span class="calc-badge">Mobile Friendly</span>
+<div class="tr">
+<div class="intro">
+  <div class="section-label">Field Tech Tool</div>
+  <h1>Transition Request Form</h1>
+  <p><b>Stand in front of the new unit</b> and keep that viewpoint for both openings. Measure inside edge to inside edge, not the outside of the cabinet. Write everything in inches. Fractions are fine: 1 3/4 or 1.75.</p>
+  <p>This asks for the same things, in the same order, as the <a href="/assets/transition-measuring-sheet.pdf">printable measuring sheet</a>. If you filled one out on the job, copy it straight across.</p>
+</div>
+
+<form id="tr-form" autocomplete="off">
+<div class="tr-cols">
+<div class="tr-card tr-form">
+
+  <div class="blk">
+    <h2>Your job</h2>
+    <div class="two">
+      <label class="f" for="who">Name / company<input type="text" id="who" autocomplete="name"></label>
+      <label class="f" for="phone">Phone<input type="tel" id="phone" autocomplete="tel"></label>
+      <label class="f" for="job">Job name or equipment model<input type="text" id="job"></label>
+      <label class="f" for="need-by">Need by<input type="text" id="need-by"></label>
     </div>
+  </div>
+
+  <div class="blk">
+    <h2>Sizes and gap</h2>
+    <svg class="fig" viewBox="0 0 347 268" role="img" aria-label="Transition with the new unit at the bottom and the existing duct at the top. 1 is the new unit width, 2 its depth, 3 the existing duct width, 4 its depth, and 5 the clear gap between them."><defs><marker id="arr1" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 1L10 5L0 9z" fill="#ede8df"/></marker></defs><polygon points="87.0,163.0 166.0,208.6 166.0,217.7 87.0,172.1" fill="#232629" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="166.0,208.6 245.0,163.0 245.0,172.1 166.0,217.7" fill="#1c1e21" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="62.3,107.1 166.0,167.0 166.0,208.6 87.0,163.0" fill="#232629" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="166.0,167.0 269.7,107.1 245.0,163.0 166.0,208.6" fill="#1c1e21" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="62.3,98.0 166.0,157.8 166.0,167.0 62.3,107.1" fill="#232629" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="166.0,157.8 269.7,98.0 269.7,107.1 166.0,167.0" fill="#1c1e21" stroke="#ede8df" stroke-width="1.6" stroke-linejoin="round"/><polygon points="62.3,98.0 166.0,157.8 269.7,98.0 166.0,38.1" fill="#2e3135" stroke="#ede8df" stroke-width="2.4" stroke-linejoin="round"/><polygon points="62.3,98.0 166.0,157.8 166.0,167.0 166.0,208.6 166.0,217.7 87.0,172.1 87.0,163.0 62.3,107.1" fill="none" stroke="#ede8df" stroke-width="2.4" stroke-linejoin="round"/><polygon points="166.0,157.8 269.7,98.0 269.7,107.1 245.0,163.0 245.0,172.1 166.0,217.7 166.0,208.6 166.0,167.0" fill="none" stroke="#ede8df" stroke-width="2.4" stroke-linejoin="round"/><line x1="85.4" y1="175.0" x2="74.0" y2="194.7" stroke="#a39d93" stroke-width="0.8"/><line x1="164.3" y1="220.6" x2="153.0" y2="240.3" stroke="#a39d93" stroke-width="0.8"/><line x1="76.0" y1="191.2" x2="155.0" y2="236.8" stroke="#ede8df" stroke-width="1.2" marker-start="url(#arr1)" marker-end="url(#arr1)"/><circle cx="115.5" cy="214.0" r="10" fill="#141517" stroke="#ede8df" stroke-width="1.6"/><text x="115.5" y="218.3" text-anchor="middle" font-size="12.5" fill="#ede8df" font-weight="700" >1</text><line x1="167.7" y1="220.6" x2="179.0" y2="240.3" stroke="#a39d93" stroke-width="0.8"/><line x1="246.6" y1="175.0" x2="258.0" y2="194.7" stroke="#a39d93" stroke-width="0.8"/><line x1="177.0" y1="236.8" x2="256.0" y2="191.2" stroke="#ede8df" stroke-width="1.2" marker-start="url(#arr1)" marker-end="url(#arr1)"/><circle cx="216.5" cy="214.0" r="10" fill="#141517" stroke="#ede8df" stroke-width="1.6"/><text x="216.5" y="218.3" text-anchor="middle" font-size="12.5" fill="#ede8df" font-weight="700" >2</text><line x1="167.7" y1="35.3" x2="179.0" y2="15.6" stroke="#a39d93" stroke-width="0.8"/><line x1="271.3" y1="95.1" x2="282.6" y2="75.4" stroke="#a39d93" stroke-width="0.8"/><line x1="177.0" y1="19.0" x2="280.7" y2="78.9" stroke="#ede8df" stroke-width="1.2" marker-start="url(#arr1)" marker-end="url(#arr1)"/><circle cx="228.8" cy="48.9" r="10" fill="#141517" stroke="#ede8df" stroke-width="1.6"/><text x="228.8" y="53.2" text-anchor="middle" font-size="12.5" fill="#ede8df" font-weight="700" >3</text><line x1="60.7" y1="95.1" x2="49.4" y2="75.4" stroke="#a39d93" stroke-width="0.8"/><line x1="164.3" y1="35.3" x2="153.0" y2="15.6" stroke="#a39d93" stroke-width="0.8"/><line x1="51.3" y1="78.9" x2="155.0" y2="19.0" stroke="#ede8df" stroke-width="1.2" marker-start="url(#arr1)" marker-end="url(#arr1)"/><circle cx="103.2" cy="48.9" r="10" fill="#141517" stroke="#ede8df" stroke-width="1.6"/><text x="103.2" y="53.2" text-anchor="middle" font-size="12.5" fill="#ede8df" font-weight="700" >4</text><line x1="274.7" y1="98.0" x2="306.7" y2="98.0" stroke="#a39d93" stroke-width="0.8"/><line x1="250.0" y1="172.1" x2="306.7" y2="172.1" stroke="#a39d93" stroke-width="0.8"/><line x1="299.7" y1="98.0" x2="299.7" y2="172.1" stroke="#ede8df" stroke-width="1.2" marker-start="url(#arr1)" marker-end="url(#arr1)"/><circle cx="299.7" cy="135.1" r="10" fill="#141517" stroke="#ede8df" stroke-width="1.6"/><text x="299.7" y="139.4" text-anchor="middle" font-size="12.5" fill="#ede8df" font-weight="700" >5</text><text transform="matrix(.866 .5 0 1 120.3 165.4)" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#ede8df">FRONT</text><text x="166.0" y="97.0" text-anchor="middle" font-size="10.5" fill="#ede8df" font-weight="700" >EXISTING DUCT</text><text x="166.0" y="110.0" text-anchor="middle" font-size="9.5" fill="#ede8df" font-weight="500" >(top)</text><text x="166.0" y="262.0" text-anchor="middle" font-size="10.5" fill="#ede8df" font-weight="700" >NEW UNIT <tspan font-weight="500" font-size="9.5">(bottom)</tspan></text></svg>
+    <div class="row"><span class="n">1</span><label for="m1">New unit width<small>left to right</small></label><input type="text" class="num" id="m1"><em>in.</em></div>
+    <div class="row"><span class="n">2</span><label for="m2">New unit depth<small>front to back</small></label><input type="text" class="num" id="m2"><em>in.</em></div>
+    <div class="row"><span class="n">3</span><label for="m3">Existing duct width<small>left to right</small></label><input type="text" class="num" id="m3"><em>in.</em></div>
+    <div class="row"><span class="n">4</span><label for="m4">Existing duct depth<small>front to back</small></label><input type="text" class="num" id="m4"><em>in.</em></div>
+    <div class="row"><span class="n">5</span><label for="m5">Clear gap<small>top of unit to bottom of existing metal</small></label><input type="text" class="num" id="m5"><em>in.</em></div>
+    <div class="row"><span class="n">6</span><label for="m6">Height with top overlap, if needed<small>S-lock at the top: clear gap + 1 in.</small></label><input type="text" class="num" id="m6"><em>in.</em></div>
+    <p class="hint"><b>S-lock example:</b> 7 in. + 1 in. = 8 in. to the top edge. If your measurement already includes that inch, don’t add it again. Allow for the bottom connection separately.</p>
+    <div class="msg warn" id="size-msg" role="status" hidden></div>
+  </div>
+
+  <div class="blk">
+    <h2>Offsets, looking down</h2>
+    <svg class="fig" viewBox="0 -14 347 268" role="img" aria-label="Looking down at both openings, with the front at the bottom where you stand. The solid outline is the existing duct and the dashed outline is the new unit. Each offset is the distance between their edges on that side."><defs><marker id="arr2" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 1L10 5L0 9z" fill="#ede8df"/></marker></defs><rect x="94" y="52" width="147.0" height="118.0" fill="#2e3135" stroke="#ede8df" stroke-width="2.4"/><rect x="112" y="42" width="120.0" height="108.0" fill="none" stroke="#ede8df" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="78" y1="96.0" x2="94" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="128" y1="96.0" x2="112" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="216.0" y1="96.0" x2="232.0" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="257.0" y1="96.0" x2="241.0" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="26" x2="172.0" y2="42" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="68" x2="172.0" y2="52" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="134.0" x2="172.0" y2="150.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="186.0" x2="172.0" y2="170.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><text x="72.0" y="100.0" text-anchor="end" font-size="12" fill="#ede8df" font-weight="700" >LEFT</text><text x="263.0" y="100.0" text-anchor="start" font-size="12" fill="#ede8df" font-weight="700" >RIGHT</text><text x="172.0" y="21.0" text-anchor="middle" font-size="12" fill="#ede8df" font-weight="700" >BACK</text><text x="172.0" y="201.0" text-anchor="middle" font-size="12" fill="#ede8df" font-weight="700" >FRONT: STAND HERE</text><line x1="261.0" y1="164.0" x2="281.0" y2="164.0" stroke="#ede8df" stroke-width="2.4"/><text x="286.0" y="168.0" text-anchor="start" font-size="9.5" fill="#ede8df" font-weight="500" >Existing duct</text><line x1="261.0" y1="180.0" x2="281.0" y2="180.0" stroke="#ede8df" stroke-width="1.5" stroke-dasharray="6 4"/><text x="286.0" y="184.0" text-anchor="start" font-size="9.5" fill="#ede8df" font-weight="500" >New unit</text></svg>
+    <p style="margin:0 0 12px;font-weight:500">On each side, the existing duct is this far outside or inside the new unit:</p>
+    <div class="off" role="group" aria-label="Left offset"><label class="side" for="oLeft">Left</label><input type="text" class="num" id="oLeft"><em>in.</em><div class="opts"><label><input type="radio" name="dLeft" value="outside">outside</label><label><input type="radio" name="dLeft" value="inside">inside</label><label><input type="radio" name="dLeft" value="even">even</label></div></div>
+    <div class="off" role="group" aria-label="Right offset"><label class="side" for="oRight">Right</label><input type="text" class="num" id="oRight"><em>in.</em><div class="opts"><label><input type="radio" name="dRight" value="outside">outside</label><label><input type="radio" name="dRight" value="inside">inside</label><label><input type="radio" name="dRight" value="even">even</label></div></div>
+    <div class="off" role="group" aria-label="Front offset"><label class="side" for="oFront">Front</label><input type="text" class="num" id="oFront"><em>in.</em><div class="opts"><label><input type="radio" name="dFront" value="outside">outside</label><label><input type="radio" name="dFront" value="inside">inside</label><label><input type="radio" name="dFront" value="even">even</label></div></div>
+    <div class="off" role="group" aria-label="Back offset"><label class="side" for="oBack">Back</label><input type="text" class="num" id="oBack"><em>in.</em><div class="opts"><label><input type="radio" name="dBack" value="outside">outside</label><label><input type="radio" name="dBack" value="inside">inside</label><label><input type="radio" name="dBack" value="even">even</label></div></div>
+    <p class="hint"><b>Example:</b> new unit 20 x 18, existing duct 22 x 19. Left 1 3/4 outside, right 1/4 outside, front 2 outside, back 1 inside.</p>
+    <div class="msg" id="off-msg" role="status"></div>
+  </div>
+
+  <div class="blk">
+    <h2>Connections and metal</h2>
+    <fieldset class="pick"><legend>Bottom, at the unit</legend><div class="opts"><label><input type="radio" name="bottom" value="Plenum bend">Plenum bend</label><label><input type="radio" name="bottom" value="1&quot; outside flange">1″ outside flange</label><label><input type="radio" name="bottom" value="1&quot; inside flange">1″ inside flange</label><label><input type="radio" name="bottom" value="S-lock">S-lock</label><label><input type="radio" name="bottom" value="Not sure">Not sure</label></div></fieldset>
+    <fieldset class="pick"><legend>Top, at the duct</legend><div class="opts"><label><input type="radio" name="top" value="Plenum bend">Plenum bend</label><label><input type="radio" name="top" value="1&quot; outside flange">1″ outside flange</label><label><input type="radio" name="top" value="1&quot; inside flange">1″ inside flange</label><label><input type="radio" name="top" value="S-lock">S-lock</label><label><input type="radio" name="top" value="Not sure">Not sure</label></div></fieldset>
+    <fieldset class="pick"><legend>Metal</legend><div class="opts"><label><input type="radio" name="metal" value="26 ga">26 ga</label><label><input type="radio" name="metal" value="24 ga">24 ga</label><label><input type="radio" name="metal" value="22 ga">22 ga</label><label><input type="radio" name="metal" value="20 ga">20 ga</label><label><input type="radio" name="metal" value="Aluminum .040">Aluminum .040</label><label><input type="radio" name="metal" value="Aluminum .050">Aluminum .050</label><label><input type="radio" name="metal" value="Not sure">Not sure</label></div></fieldset>
+    <details style="margin-bottom:18px"><summary>Connection types explained</summary>
+      <ul>
+        <li><b>Plenum bend:</b> a folded flange bent outward that sits over the furnace collar. Most common on the bottom.</li>
+        <li><b>1″ outside flange:</b> folds outward 1″. For when the transition has to sit outside the existing duct opening.</li>
+        <li><b>1″ inside flange:</b> folds inward 1″ and slides inside the existing duct opening.</li>
+        <li><b>S-lock:</b> a formed S-shaped strip on the two longer sides that the next duct slides into. Drive cleats lock the two shorter sides. Most common on the top.</li>
+      </ul>
+    </details>
+    <label class="f" for="qty" style="max-width:130px;margin-bottom:16px">Quantity<input type="text" id="qty" inputmode="numeric" value="1"></label>
+    <label class="f" for="notes">Notes <span class="hint" style="display:inline">(anything in the way, or anything unusual)</span><textarea id="notes"></textarea></label>
   </div>
 </div>
 
-<!-- ═══ FORM ══════════════════════════════════════════════════ -->
-<div class="form-body">
+<div class="tr-card tr-draw">
+  <h2>Your transition</h2>
+  <canvas id="tr-canvas" role="img" aria-label="Live drawing of your transition: front view, right side view and looking down"></canvas>
+  <div class="est" id="est"></div>
+</div>
+</div>
 
-  <!-- LEFT: INPUT PANEL -->
-  <div class="input-panel">
-
-    <!-- Connection 1 (Bottom) -->
-    <div class="panel-section">
-      <div class="panel-section-title">Connection 1 — Bottom Opening</div>
-      <button class="help-toggle" onclick="toggleHelp('help-conn1')" id="btn-help-conn1">
-        <span class="toggle-icon">▶</span> How to measure this opening
-      </button>
-      <div class="help-panel" id="help-conn1">
-        <h4>What is Connection 1?</h4>
-        Connection 1 is the <strong>bottom opening</strong> — typically the furnace collar or the existing duct opening you are connecting from. Stand in front of the unit facing it straight on.
-        <h4>Width (left to right)</h4>
-        Measure the opening from the <strong>left edge to the right edge</strong> as you face it. This is always your horizontal measurement.
-        <h4>Depth (front to back)</h4>
-        Measure from the <strong>front edge to the back edge</strong> going away from you. This is always your front-to-back measurement.
-        <div class="help-example">
-          <strong>Example:</strong> A 20×18 furnace collar — 20" is left-to-right (width), 18" is front-to-back (depth).
-        </div>
-      </div>
-      <div class="field-group">
-        <label>Dimensions</label>
-        <div class="dim-grid">
-          <div class="dim-col">
-            <input type="number" id="bottom-width" placeholder="Width" value="" oninput="calculate()" />
-            <span class="dim-col-label">Width — left to right</span>
-          </div>
-          <div class="dim-col">
-            <input type="number" id="bottom-height" placeholder="Depth" value="" oninput="calculate()" />
-            <span class="dim-col-label">Depth — front to back</span>
-          </div>
-        </div>
-      </div>
-      <div class="field-group">
-        <label>Connection Type</label>
-        <select id="bottom-connection" onchange="calculate()">
-          <option value="plenum-bend">Plenum Bend</option>
-          <option value="1in-outside-flange">1" Outside Flange</option>
-          <option value="1in-inside-flange">1" Inside Flange</option>
-          <option value="s-lock">S-Lock</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Connection 2 (Top) -->
-    <div class="panel-section">
-      <div class="panel-section-title">Connection 2 — Top Opening</div>
-      <button class="help-toggle" onclick="toggleHelp('help-conn2')" id="btn-help-conn2">
-        <span class="toggle-icon">▶</span> Connection types explained
-      </button>
-      <div class="help-panel" id="help-conn2">
-        <h4>What is Connection 2?</h4>
-        Connection 2 is the <strong>top opening</strong> — typically the existing duct you are connecting into. Measure it the same way as Connection 1: width left-to-right, depth front-to-back.
-        <h4>Connection Types</h4>
-        <ul>
-          <li><strong>Plenum Bend</strong> — a folded flange bent outward, sits over the furnace collar. Most common on the bottom connection.</li>
-          <li><strong>1" Outside Flange</strong> — flange folds outward 1". Used when the transition needs to sit outside the existing duct opening.</li>
-          <li><strong>1" Inside Flange</strong> — flange folds inward 1". Slides inside the existing duct opening.</li>
-          <li><strong>S-Lock</strong> — a formed S-shaped strip on the two longer sides that the next duct slides into. Drive cleats lock the two shorter sides. Standard duct-to-duct connection. Most common on the top connection.</li>
-          <li><strong>Capped</strong> — solid top, no opening. Used when the transition is a dead-end plenum or you are capping off a run.</li>
-        </ul>
-        <div class="help-example">
-          <strong>Not sure?</strong> Plenum Bend on bottom and S-Lock on top is the most common residential configuration.
-        </div>
-      </div>
-      <div class="field-group">
-        <label>Dimensions</label>
-        <div class="dim-grid">
-          <div class="dim-col">
-            <input type="number" id="top-width" placeholder="Width" value="" oninput="calculate()" />
-            <span class="dim-col-label">Width — left to right</span>
-          </div>
-          <div class="dim-col">
-            <input type="number" id="top-height" placeholder="Depth" value="" oninput="calculate()" />
-            <span class="dim-col-label">Depth — front to back</span>
-          </div>
-        </div>
-      </div>
-      <div class="field-group">
-        <label>Connection Type</label>
-        <select id="top-connection" onchange="calculate()">
-          <option value="plenum-bend">Plenum Bend</option>
-          <option value="1in-outside-flange">1" Outside Flange</option>
-          <option value="1in-inside-flange">1" Inside Flange</option>
-          <option value="s-lock" selected>S-Lock</option>
-          <option value="capped">Capped (Solid Top)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Height -->
-    <div class="panel-section">
-      <div class="panel-section-title">Height &amp; Edge Gaps</div>
-      <div class="field-group">
-        <label>Height (to connection point)</label>
-        <input type="number" id="length" placeholder="Height in inches" oninput="calculate()" />
-        <span class="field-hint">Vertical distance between connections</span>
-      </div>
-
-      <button class="help-toggle" onclick="toggleHelp('help-gaps')" id="btn-help-gaps">
-        <span class="toggle-icon">▶</span> What are edge gaps?
-      </button>
-      <div class="help-panel" id="help-gaps">
-        <h4>Edge Gaps — The Short Version</h4>
-        Edge gaps describe how the <strong>top duct is offset from the bottom opening</strong>. If both openings are the same size and perfectly centered, all gaps are 0. If the duct is bigger, smaller, or shifted, you need to tell us by how much and in which direction.
-        <h4>How to Measure</h4>
-        Stand facing the unit. Look at the left edge of the bottom opening and the left edge of the top duct directly above it.
-        <ul>
-          <li><strong>Positive number (+)</strong> — the top duct extends <em>beyond</em> the bottom opening on that side. Example: top duct hangs 2" to the left of the furnace → Left gap = +2</li>
-          <li><strong>Negative number (−)</strong> — the bottom opening extends <em>beyond</em> the top duct on that side. Example: furnace sticks out 2" past the duct on the right → Right gap = −2</li>
-          <li><strong>Zero (0)</strong> — edges are flush on that side.</li>
-        </ul>
-        <h4>The Auto-Calculate</h4>
-        Once you enter one side, the opposite side calculates automatically based on the size difference between the two openings. You can override it if your field measurement doesn't match.
-        <div class="help-example">
-          <strong>Example:</strong> 20" wide furnace, 18" wide duct centered on it — the duct is 2" narrower total, so 1" per side. Left gap = −1, Right gap = −1 (furnace sticks out 1" on each side).
-        </div>
-        <div class="help-example" style="margin-top:8px;">
-          <strong>Still not sure?</strong> Leave all gaps at 0 and add a note in the Notes field describing the offset in plain language. We will call you to confirm before cutting.
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label>Left / Right Edge Gaps</label>
-        <div class="dim-grid">
-          <div class="dim-col">
-            <input type="number" step="0.125" id="gap-left-input" placeholder="0" value="0" oninput="calculateOppositeGap('left')" />
-            <span class="dim-col-label">Left gap</span>
-          </div>
-          <div class="dim-col">
-            <input type="number" step="0.125" id="gap-right-input" placeholder="0" value="0" oninput="calculateOppositeGap('right')" />
-            <span class="dim-col-label">Right gap (auto)</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label>Front / Back Edge Gaps</label>
-        <div class="dim-grid">
-          <div class="dim-col">
-            <input type="number" step="0.125" id="gap-front-input" placeholder="0" value="0" oninput="calculateOppositeGap('front')" />
-            <span class="dim-col-label">Front gap</span>
-          </div>
-          <div class="dim-col">
-            <input type="number" step="0.125" id="gap-back-input" placeholder="0" value="0" oninput="calculateOppositeGap('back')" />
-            <span class="dim-col-label">Back gap (auto)</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Specs -->
-    <div class="panel-section">
-      <div class="panel-section-title">Specifications</div>
-      <div class="field-group">
-        <label>Material Gauge</label>
-        <select id="gauge" onchange="calculate()">
-          <option value="26 4X8 G90" selected>26 Gauge G90 (Residential)</option>
-          <option value="24 4x8 G90">24 Gauge G90 (Commercial)</option>
-          <option value="22 4x8 G90">22 Gauge G90 (Heavy Duty)</option>
-          <option value="20 4x8 G90">20 Gauge G90 (Industrial)</option>
-          <option value=".040 4x8 3003-H14 Aluminum">Aluminum .040 3003-H14</option>
-          <option value=".050 4x8 5052-H32 Aluminum">Aluminum .050 5052-H32</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label>Quantity</label>
-        <input type="number" id="quantity" value="1" min="1" oninput="calculate()" />
-      </div>
-      <div class="field-group">
-        <label>Notes</label>
-        <textarea id="notes" rows="3" placeholder="Job name, special instructions, delivery needs..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:9px 12px;outline:none;resize:vertical;"></textarea>
-      </div>
-    </div>
-
-    <!-- Buttons -->
-    <div class="panel-buttons">
-      <button class="submit-btn" onclick="prepareQuoteRequest()">Prepare Quote Request</button>
-      <button class="secondary-btn" onclick="printOrder()">Print Request</button>
-      <button class="secondary-btn" onclick="resetForm()">Reset</button>
-    </div>
-
+<div class="tr-card tr-send">
+  <h2>Send it for a quote</h2>
+  <div class="msg" id="need" role="status" style="margin-top:0"></div>
+  <pre id="out"></pre>
+  <div class="btns">
+    <a class="btn" id="sms" href="sms:+15182239822">Text it to K &amp; E</a>
+    <button type="button" class="btn plain" id="copy">Copy details</button>
+    <a class="btn plain" href="https://kesheetmetal.com/knocking-tin-quote" target="_blank" rel="noopener">Open the quote form ↗</a>
+    <button type="button" class="btn plain" id="print">Print</button>
+    <button type="button" class="btn plain" id="clear">Clear</button>
   </div>
-
-  <!-- RIGHT PANEL -->
-  <div class="right-panel">
-
-    <!-- Drawing -->
-    <div class="drawing-card">
-      <div class="card-header">
-        <span class="card-title">Live Drawing — Front &amp; Side View</span>
-        <span style="font-size:11px;color:var(--text-muted);" id="drawing-dims">Enter dimensions</span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="drawing-canvas" width="800" height="400"></canvas>
-      </div>
-    </div>
-
-    <!-- Material Requirements -->
-    <div class="material-card">
-      <div class="card-header">
-        <span class="card-title">Estimated Material &amp; Connectors</span>
-      </div>
-      <div class="material-grid">
-        <div class="material-item">
-          <div class="m-label">Square Feet</div>
-          <div class="m-value" id="material-sqft">—</div>
-        </div>
-        <div class="material-item">
-          <div class="m-label">Weight (lbs)</div>
-          <div class="m-value" id="material-weight">—</div>
-        </div>
-        <div class="material-item">
-          <div class="m-label">Slip Cleats</div>
-          <div class="m-value" id="slip-cleats">—</div>
-        </div>
-        <div class="material-item">
-          <div class="m-label">Drive Cleats</div>
-          <div class="m-value" id="drive-cleats">—</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Order Summary -->
-    <div class="summary-card">
-      <div class="card-header">
-        <span class="card-title">Request Summary</span>
-      </div>
-      <div class="summary-body" id="summary-body">
-        <div class="summary-row"><span class="s-label">Status</span><span class="s-value" style="color:var(--text-muted);">Enter dimensions to populate</span></div>
-      </div>
-    </div>
-
-    <div class="confirmation" id="confirmation">
-      <h3>Quote details ready</h3>
-      <p>Nothing has been sent yet. Copy these details, open the quote form, and paste them into <strong>Your Message</strong>. Then fill in your contact info and submit.</p>
-      <label for="quote-copy">Copyable request</label>
-      <textarea id="quote-copy" rows="8" readonly style="width:100%;margin-top:8px;"></textarea>
-      <div class="panel-buttons">
-        <button type="button" class="secondary-btn" onclick="copyQuoteDetails()">Copy Details</button>
-        <a href="https://kesheetmetal.com/knocking-tin-quote" target="_blank" rel="noopener" style="color:var(--brass);">Open Protected Quote Form ↗</a>
-      </div>
-      <p id="quote-copy-status" role="status"></p>
-    </div>
-
-  </div>
+  <div class="btns" id="conf" hidden style="margin-top:12px"><span>Clear everything on this form?</span><button type="button" class="btn" id="yes">Clear it</button><button type="button" class="btn plain" id="no">Keep it</button></div>
+  <p class="send-note" id="copied" role="status" hidden></p>
+  <p class="send-note">Nothing is sent until you send it. The text button opens a message to K &amp; E Sheet Metal at (518) 223-9822 with everything above filled in. You can also copy the details and paste them into <b>Your Message</b> on the quote form.</p>
+  <p class="send-note">Not sure where to measure? <a href="tel:+15182239822">Call (518) 223-9822</a>, or text us a photo of the job.</p>
+</div>
+</form>
 </div>
 
 <script>
-// ─── MATERIAL DATA ───────────────────────────────────────────
-const MATERIAL_DATA = {
-  '26 4X8 G90':                  { lbs_per_sqft: 0.906 },
-  '24 4x8 G90':                  { lbs_per_sqft: 1.156 },
-  '22 4x8 G90':                  { lbs_per_sqft: 1.406 },
-  '20 4x8 G90':                  { lbs_per_sqft: 1.656 },
-  '.040 4x8 3003-H14 Aluminum':  { lbs_per_sqft: 0.577 },
-  '.050 4x8 5052-H32 Aluminum':  { lbs_per_sqft: 0.729 },
-};
+{
+const $ = id => document.getElementById(id);
+const form = $('tr-form');
+const val = id => $(id).value.trim();
+const pick = name => form.querySelector(`input[name="${name}"]:checked`)?.value || '';
+const SIDES = ['Left', 'Right', 'Front', 'Back'];
+const TOL = 1 / 16 + 1e-6;
 
-// ─── CANVAS RESIZE ───────────────────────────────────────────
-function resizeCanvas() {
-  const canvas = document.getElementById('drawing-canvas');
-  const wrap   = canvas.parentElement;
-  const w      = wrap.clientWidth - 40;
-  canvas.style.width = '100%';
-  if (window.innerWidth <= 600) {
-    canvas.width  = Math.min(w, 600);
-    canvas.height = canvas.width * 1.6;
-  } else {
-    canvas.width  = Math.min(w, 800);
-    canvas.height = Math.round(canvas.width * 0.5);
-  }
-  calculate();
+// "1 3/4", "1-3/4", "1¾", "1.75", '3/4"' -> inches. Blank -> null, anything else -> NaN.
+function inch(s) {
+  s = String(s || '').replace(/[¼½¾⅛⅜⅝⅞]/g, c => ' ' + c.normalize('NFKD')).replace(/⁄/g, '/')
+    .replace(/["”“″]|''|\b(inches|inch|in)\b\.?/gi, '').trim();
+  if (!s) return null;
+  let m = s.match(/^(\d*\.?\d+|\d+\.)(?:[\s-]+(\d+)\s*\/\s*([1-9]\d*))?$/);
+  if (m && !(m[2] && m[1].includes('.'))) return +m[1] + (m[2] ? m[2] / m[3] : 0);
+  m = s.match(/^(\d+)\s*\/\s*([1-9]\d*)$/);
+  return m ? m[1] / m[2] : NaN;
 }
-window.addEventListener('load', resizeCanvas);
-window.addEventListener('resize', resizeCanvas);
+// Inches back to a tape reading, to the nearest 1/16; decimals that aren't sixteenths stay decimals.
+function tape(x) {
+  const s = Math.round(x * 16);
+  if (Math.abs(x * 16 - s) > .02) return +x.toFixed(3) + '"';
+  const w = Math.floor(s / 16);
+  let n = s % 16, d = 16;
+  while (n && n % 2 === 0) { n /= 2; d /= 2; }
+  return [w || !n ? w : '', n ? n + '/' + d : ''].filter(p => p !== '').join(' ') + '"';
+}
+const signed = x => Math.abs(x) < TOL ? 'even' : tape(Math.abs(x)) + (x > 0 ? ' outside' : ' inside');
 
-// ─── AUTO OPPOSITE GAP ───────────────────────────────────────
-function calculateOppositeGap(changed) {
-  const tw = parseFloat(document.getElementById('top-width').value)   || 0;
-  const th = parseFloat(document.getElementById('top-height').value)  || 0;
-  const bw = parseFloat(document.getElementById('bottom-width').value)  || 0;
-  const bh = parseFloat(document.getElementById('bottom-height').value) || 0;
-  if (!tw || !th || !bw || !bh) { calculate(); return; }
+const SIZE = { m1: '1 new unit width', m2: '2 new unit depth', m3: '3 existing duct width', m4: '4 existing duct depth', m5: '5 clear gap' };
+const LBS = { '26 ga': .906, '24 ga': 1.156, '22 ga': 1.406, '20 ga': 1.656, 'Aluminum .040': .577, 'Aluminum .050': .729 };
 
-  if (changed === 'left') {
-    const gl = parseFloat(document.getElementById('gap-left-input').value) || 0;
-    document.getElementById('gap-right-input').value = ((tw - bw) - gl).toFixed(3);
-  } else if (changed === 'right') {
-    const gr = parseFloat(document.getElementById('gap-right-input').value) || 0;
-    document.getElementById('gap-left-input').value  = ((tw - bw) - gr).toFixed(3);
-  } else if (changed === 'front') {
-    const gf = parseFloat(document.getElementById('gap-front-input').value) || 0;
-    document.getElementById('gap-back-input').value  = ((th - bh) - gf).toFixed(3);
-  } else if (changed === 'back') {
-    const gb = parseFloat(document.getElementById('gap-back-input').value) || 0;
-    document.getElementById('gap-front-input').value = ((th - bh) - gb).toFixed(3);
-  }
-  calculate();
+// One side's offset: outside is plus, inside is minus. v stays null until it is fully answered.
+function offset(side) {
+  const x = inch(val('o' + side)), dir = pick('d' + side);
+  if (Number.isNaN(x)) return { v: null, why: 'check the number' };
+  if (dir === 'even') return { v: 0 };
+  if (x == null) return { v: null, why: dir ? 'how far ' + dir + '?' : 'not filled in' };
+  if (x === 0) return { v: 0 };
+  return dir ? { v: dir === 'outside' ? x : -x } : { v: null, why: 'outside or inside?', amount: x };
 }
 
-// ─── MAIN CALCULATE ──────────────────────────────────────────
-function calculate() {
-  const bw  = parseFloat(document.getElementById('bottom-width').value)  || 0;
-  const bh  = parseFloat(document.getElementById('bottom-height').value) || 0;
-  const tw  = parseFloat(document.getElementById('top-width').value)     || 0;
-  const th  = parseFloat(document.getElementById('top-height').value)    || 0;
-  const len = parseFloat(document.getElementById('length').value)        || 0;
-  const qty = parseInt(document.getElementById('quantity').value)        || 1;
-  const gauge    = document.getElementById('gauge').value;
-  const topConn  = document.getElementById('top-connection').value;
-  const botConn  = document.getElementById('bottom-connection').value;
+function read() {
+  const d = { size: {}, off: {} };
+  for (const k of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) d.size[k] = inch(val(k));
+  for (const s of SIDES) d.off[s] = offset(s);
+  d.bottom = pick('bottom'); d.top = pick('top'); d.metal = pick('metal');
+  d.qty = /^\d+$/.test(val('qty')) && +val('qty') > 0 ? +val('qty') : null;
+  const has = k => d.size[k] > 0;
+  d.has = has;
+  d.height = has('m6') ? d.size.m6 : has('m5') ? d.size.m5 : null;
+  d.pairs = [['Left', 'Right', 'm3', 'm1', 3, 1], ['Front', 'Back', 'm4', 'm2', 4, 2]].map(([a, b, big, small, L, l]) => {
+    const p = { a, b, L, l, va: d.off[a].v, vb: d.off[b].v };
+    if (has(big) && has(small)) {
+      p.want = d.size[big] - d.size[small];
+      if (p.va != null && p.vb != null) p.ok = Math.abs(p.va + p.vb - p.want) <= TOL;
+    }
+    return p;
+  });
+  return d;
+}
 
-  const gapLeft  = parseFloat(document.getElementById('gap-left-input').value)  || 0;
-  const gapRight = parseFloat(document.getElementById('gap-right-input').value) || 0;
-  const gapFront = parseFloat(document.getElementById('gap-front-input').value) || 0;
-  const gapBack  = parseFloat(document.getElementById('gap-back-input').value)  || 0;
+const plus = x => Math.abs(x) < 1e-6 ? '0"' : (x > 0 ? '+' : '-') + tape(Math.abs(x));
+function lines(el, cls, arr) {
+  el.className = 'msg ' + cls;
+  el.replaceChildren(...arr.map(t => { const n = document.createElement('div'); n.textContent = t; return n; }));
+  el.hidden = !arr.length;
+}
 
-  const offsetH = (gapLeft - gapRight) / 2;
-  const offsetV = (gapFront - gapBack) / 2;
+function build() {
+  const d = read();
 
-  // Update drawing label
-  document.getElementById('drawing-dims').textContent =
-    (bw && bh && tw && th) ? `${bw}"×${bh}" → ${tw}"×${th}"` : 'Enter dimensions';
-
-  if (!bw || !bh || !tw || !th || !len) {
-    drawPlaceholder();
-    return;
+  for (const el of form.querySelectorAll('.num')) {
+    const bad = Number.isNaN(inch(el.value));
+    el.classList.toggle('bad', bad);
+    el.setAttribute('aria-invalid', bad);
   }
 
-  // Material
-  const topPerim = (tw + th) * 2;
-  const botPerim = (bw + bh) * 2;
-  const avgPerim = (topPerim + botPerim) / 2;
-  let sqft = (avgPerim * len / 144) * qty * 1.10 * 1.25;
-  const mat = MATERIAL_DATA[gauge] || { lbs_per_sqft: 1.0 };
-  let weight = sqft * mat.lbs_per_sqft;
+  const sm = [];
+  if (Object.values(d.size).some(Number.isNaN)) sm.push('Write sizes like 1 3/4 or 1.75, in inches.');
+  if (d.has('m5') && d.has('m6') && d.size.m6 < d.size.m5) sm.push('Line 6 should be more than line 5. It is the clear gap plus the overlap.');
+  lines($('size-msg'), 'warn', sm);
 
-  if (topConn === 'capped') {
-    const capSqft = (tw * th) / 144 * qty * 1.25;
-    sqft   += capSqft;
-    weight += capSqft * mat.lbs_per_sqft;
+  // Same check as the bottom of the sheet
+  const chk = [], bad = [];
+  for (const p of d.pairs) {
+    if (p.want == null) continue;
+    const name = `${p.a} + ${p.b}`, rule = `line ${p.L} minus line ${p.l}`;
+    if (p.ok) chk.push(`${name} = ${plus(p.va + p.vb)}, same as ${rule}. Good.`);
+    else if (p.ok === false) bad.push(`${name} = ${plus(p.va + p.vb)}, but ${rule} = ${plus(p.want)}. Measure again before you leave.`);
+    else if (p.va != null) chk.push(`${p.b} should come out ${signed(p.want - p.va)}. Measure it to be sure.`);
+    else if (p.vb != null) chk.push(`${p.a} should come out ${signed(p.want - p.vb)}. Measure it to be sure.`);
   }
+  const both = d.pairs.every(p => p.ok);
+  lines($('off-msg'), bad.length ? 'warn' : both ? 'ok' : '', bad.concat(chk).length ? bad.concat(chk)
+    : ['Check before you leave. Count outside as plus and inside as minus. Left + Right should equal line 3 minus line 1. Front + Back should equal line 4 minus line 2.']);
 
-  // Cleat calculation — only when S-Lock is selected
-  // S-Lock goes on the 2 longer sides, Drive cleats on the 2 shorter sides
-  let totalSlip = 0, totalDrive = 0;
+  const need = Object.keys(SIZE).filter(k => !d.has(k)).map(k => SIZE[k]);
+  if (Number.isNaN(d.size.m6)) need.push('line 6 (check the number)');
+  for (const s of SIDES) if (d.off[s].v == null) need.push(`${s.toLowerCase()} offset` + (d.off[s].why === 'not filled in' ? '' : ` (${d.off[s].why})`));
+  if (!d.bottom) need.push('bottom connection');
+  if (!d.top) need.push('top connection');
+  if (!d.metal) need.push('metal');
+  if (!d.qty) need.push('quantity');
+  if (!val('who')) need.push('your name');
+  if (!val('phone')) need.push('your phone');
+  const nl = [];
+  if (need.length) nl.push('Still needed: ' + need.join(', ') + '.');
+  if (bad.length) nl.push('The offsets don’t add up to the sizes. ' + bad.join(' '));
+  if (sm.length) nl.push(...sm);
+  lines($('need'), nl.length ? 'warn' : 'ok', nl.length ? nl : ['Everything the shop needs is filled in.']);
 
-  if (botConn === 's-lock') {
-    const botLong  = Math.max(bw, bh);
-    const botShort = Math.min(bw, bh);
-    totalSlip  += (botLong  * 2 / 12) * qty;
-    totalDrive += (botShort * 2 / 12) * qty;
-  }
-  if (topConn === 's-lock') {
-    const topLong  = Math.max(tw, th);
-    const topShort = Math.min(tw, th);
-    totalSlip  += (topLong  * 2 / 12) * qty;
-    totalDrive += (topShort * 2 / 12) * qty;
-  }
-
-  document.getElementById('material-sqft').textContent   = sqft.toFixed(2) + ' sq ft';
-  document.getElementById('material-weight').textContent = weight.toFixed(2) + ' lbs';
-  document.getElementById('slip-cleats').textContent     = totalSlip  > 0 ? totalSlip.toFixed(2)  + ' ft' : '—';
-  document.getElementById('drive-cleats').textContent    = totalDrive > 0 ? totalDrive.toFixed(2) + ' ft' : '—';
-
-  // Summary
-  const connMap = {
-    'plenum-bend': 'Plenum Bend',
-    '1in-outside-flange': '1" Outside Flange',
-    '1in-inside-flange': '1" Inside Flange',
-    's-lock': 'S-Lock',
-    'capped': 'Capped'
+  const size = k => d.size[k] == null ? '' : d.has(k) ? tape(d.size[k]) : val(k) + ' (check)';
+  const offText = s => {
+    const o = d.off[s];
+    return o.v != null ? signed0(o.v) : o.amount ? `${tape(o.amount)} (outside or inside?)` : o.why;
   };
-  document.getElementById('summary-body').innerHTML = `
-    <div class="summary-row"><span class="s-label">Conn 1 (Bottom)</span><span class="s-value">${bw}" W × ${bh}" D — ${connMap[botConn]}</span></div>
-    <div class="summary-row"><span class="s-label">Conn 2 (Top)</span><span class="s-value">${tw}" W × ${th}" D — ${connMap[topConn]}</span></div>
-    <div class="summary-row"><span class="s-label">Height</span><span class="s-value">${len}"</span></div>
-    <div class="summary-row"><span class="s-label">Edge Gaps</span><span class="s-value">L:${gapLeft}" R:${gapRight}" F:${gapFront}" B:${gapBack}"</span></div>
-    <div class="summary-row"><span class="s-label">Gauge</span><span class="s-value">${gauge}</span></div>
-    <div class="summary-row"><span class="s-label">Quantity</span><span class="s-value">${qty}</span></div>
-  `;
+  const est = estimate(d);
+  const L = ['TRANSITION REQUEST - K & E SHEET METAL',
+    'Name / company: ' + val('who'), 'Phone: ' + val('phone'),
+    'Job name or equipment model: ' + val('job'), 'Need by: ' + val('need-by'), '',
+    'SIZES AND GAP',
+    '1 New unit width (left to right): ' + size('m1'),
+    '2 New unit depth (front to back): ' + size('m2'),
+    '3 Existing duct width (left to right): ' + size('m3'),
+    '4 Existing duct depth (front to back): ' + size('m4'),
+    '5 Clear gap: ' + size('m5'),
+    '6 Height with top overlap: ' + (size('m6') || 'left blank'), '',
+    'OFFSETS (existing duct compared to new unit, facing the front)',
+    ...SIDES.map(s => `${s}: ${offText(s)}`),
+    ...(bad.length ? ['CHECK: ' + bad.map(b => b.replace(' Measure again before you leave.', '')).join(' ')] : both ? ['Offsets add up to the sizes.'] : []), '',
+    'CONNECTIONS AND METAL',
+    'Bottom, at the unit: ' + d.bottom, 'Top, at the duct: ' + d.top, 'Metal: ' + d.metal,
+    'Quantity: ' + (d.qty || (val('qty') ? val('qty') + ' (check)' : '')),
+    'Notes: ' + (val('notes') || 'none')];
+  if (est) L.push('', 'Estimate, not a cut list: ' + est);
+  const text = L.map(s => s.trimEnd()).join('\n');
+  $('out').textContent = text;
+  $('sms').href = 'sms:+15182239822?&body=' + encodeURIComponent(text);
+  $('est').textContent = est ? 'Estimated material, not a cut list: ' + est : 'Estimated material shows here once lines 1 to 5 are filled in.';
+  draw(d);
+}
+const signed0 = x => x === 0 ? 'even' : tape(Math.abs(x)) + (x > 0 ? ' outside' : ' inside');
 
-  // Draw
-  drawTransition(offsetH, offsetV, gapLeft, gapRight, gapFront, gapBack);
+// Rough material: average perimeter x height, plus waste and seams
+function estimate(d) {
+  if (!['m1', 'm2', 'm3', 'm4'].every(d.has) || !d.height || !d.qty) return '';
+  const { m1: bw, m2: bd, m3: tw, m4: td } = d.size, q = d.qty, lb = LBS[d.metal];
+  let sq = (bw + bd + tw + td) * d.height / 144 * q * 1.1 * 1.25;
+  let slip = 0, drive = 0;
+  for (const [c, w, dp] of [[d.bottom, bw, bd], [d.top, tw, td]]) if (c === 'S-lock') {
+    slip += Math.max(w, dp) * 2 / 12 * q; drive += Math.min(w, dp) * 2 / 12 * q;
+  }
+  return [sq.toFixed(1) + ' sq ft', lb && (sq * lb).toFixed(1) + ' lb', slip && slip.toFixed(1) + ' ft of slip', drive && drive.toFixed(1) + ' ft of drive'].filter(Boolean).join(', ') + '.';
 }
 
 // ─── DRAWING ─────────────────────────────────────────────────
-function drawPlaceholder() {
-  const canvas = document.getElementById('drawing-canvas');
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#4e5157';
-  ctx.font = '14px DM Sans, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('Enter dimensions to see drawing', canvas.width / 2, canvas.height / 2);
+const DARK = { ink: '#ede8df', edge: '#c8912a', wall: '#8b95a3', dim: '#6fb1d8', mute: '#a39d93', fill: '#232629', rule: '#2e3135' };
+const LIGHT = { ink: '#000', edge: '#000', wall: '#555', dim: '#000', mute: '#444', fill: '#eee', rule: '#bbb' };
+let C = DARK;
+
+// Where the existing duct's edges sit along one direction, measured from the new unit's first edge
+function span(d, p, small, big) {
+  const bot = d.size[small], top = d.size[big];
+  const a = p.va != null ? p.va : p.vb != null ? top - bot - p.vb : (top - bot) / 2;
+  return { bot, top, t0: -a, t1: top - a, given: p.va != null || p.vb != null, bad: p.ok === false };
 }
+const edgeText = (d, s) => { const o = d.off[s]; return o.v == null ? '' : signed0(o.v); };
 
-function drawTransition(offsetH, offsetV, gapLeft, gapRight, gapFront, gapBack) {
-  const canvas = document.getElementById('drawing-canvas');
-  const ctx    = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
+function draw(d) {
+  const cv = $('tr-canvas'), W = Math.max(cv.parentElement.clientWidth - (C === LIGHT ? 0 : 2 * parseFloat(getComputedStyle(cv.parentElement).paddingLeft)), 240);
+  const w = C === LIGHT ? 360 : W, ready = ['m1', 'm2', 'm3', 'm4'].every(d.has);
+  const vh = 215, th = 270, H = ready ? (d.height ? vh * 2 : 0) + th : 150, k = Math.max(window.devicePixelRatio || 1, 2);
+  cv.width = w * k; cv.height = H * k; cv.style.height = 'auto'; cv.style.aspectRatio = w + '/' + H;
+  const c = cv.getContext('2d');
+  c.scale(k, k); c.textBaseline = 'middle';
+  const text = (s, x, y, o = {}) => { c.fillStyle = o.c || C.ink; c.font = `${o.w || 500} ${o.s || 12}px 'DM Sans',sans-serif`; c.textAlign = o.a || 'center'; c.fillText(s, x, y); };
+  const line = (x1, y1, x2, y2, col, lw = 1.5, dash = []) => { c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]); };
+  const dim = (x1, y1, x2, y2) => {
+    line(x1, y1, x2, y2, C.dim, 1);
+    const v = x1 === x2;
+    for (const [x, y, s] of [[x1, y1, 1], [x2, y2, -1]]) { c.fillStyle = C.dim; c.beginPath(); c.moveTo(x, y); v ? (c.lineTo(x - 4, y + 6 * s), c.lineTo(x + 4, y + 6 * s)) : (c.lineTo(x + 6 * s, y - 4), c.lineTo(x + 6 * s, y + 4)); c.fill(); }
+  };
+  if (!ready) { text('Fill in lines 1 to 4', w / 2, 65, { s: 15, w: 700 }); text('and the drawing shows here.', w / 2, 88, { c: C.mute, s: 14 }); return; }
 
-  const bw  = parseFloat(document.getElementById('bottom-width').value)  || 0;
-  const bh  = parseFloat(document.getElementById('bottom-height').value) || 0;
-  const tw  = parseFloat(document.getElementById('top-width').value)     || 0;
-  const th  = parseFloat(document.getElementById('top-height').value)    || 0;
-  const len = parseFloat(document.getElementById('length').value)        || 0;
-  const topConn = document.getElementById('top-connection').value;
-  const botConn = document.getElementById('bottom-connection').value;
+  const X = span(d, d.pairs[0], 'm1', 'm3'), Y = span(d, d.pairs[1], 'm2', 'm4');
+  const note = s => s.bad ? 'offsets don’t add up' : s.given ? '' : 'offsets not filled in, shown centered';
+  const side = (s, x, y, a) => { text(s.toUpperCase(), x, y, { a, s: 11, w: 700 }); const t = edgeText(d, s), [n, dir] = t === 'even' ? ['even'] : [t.replace(/ (out|in)side/, ''), t.split(' ').pop()]; text(n, x, y + 15, { a, s: 12, c: C.dim }); if (dir) text(dir, x, y + 29, { a, s: 12, c: C.dim }); };
 
-  const isMobile = window.innerWidth <= 600;
-
-  if (isMobile) {
-    const vh = H / 2;
-    drawFrontView(ctx, 0, 0, W, vh, bw, tw, len, offsetH, gapLeft, gapRight, topConn, botConn);
-    ctx.strokeStyle = '#2e3135'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(20, vh); ctx.lineTo(W-20, vh); ctx.stroke();
-    drawSideView(ctx, 0, vh, W, vh, bh, th, len, offsetV, gapFront, gapBack, topConn, botConn);
-  } else {
-    const hw = W / 2;
-    drawFrontView(ctx, 0, 0, hw, H, bw, tw, len, offsetH, gapLeft, gapRight, topConn, botConn);
-    ctx.strokeStyle = '#2e3135'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(hw, 30); ctx.lineTo(hw, H-30); ctx.stroke();
-    drawSideView(ctx, hw, 0, hw, H, bh, th, len, offsetV, gapFront, gapBack, topConn, botConn);
+  function elevation(y0, title, s, a, b) {
+    const lo = Math.min(0, s.t0), hi = Math.max(s.bot, s.t1), k = Math.min((w - 190) / (hi - lo), 100 / d.height);
+    const x = v => w / 2 + 12 + (v - (lo + hi) / 2) * k, mid = y0 + 112, yt = mid - d.height * k / 2, yb = mid + d.height * k / 2;
+    text(title, w / 2, y0 + 12, { w: 700, s: 13 });
+    if (note(s)) text(note(s), w / 2, y0 + 28, { s: 11, c: C.mute });
+    c.fillStyle = C.fill; c.beginPath(); c.moveTo(x(s.t0), yt); c.lineTo(x(s.t1), yt); c.lineTo(x(s.bot), yb); c.lineTo(x(0), yb); c.closePath(); c.fill();
+    line(x(s.t0), yt, x(0), yb, C.wall); line(x(s.t1), yt, x(s.bot), yb, C.wall);
+    line(x(s.t0), yt, x(s.t1), yt, C.edge, 3); line(x(0), yb, x(s.bot), yb, C.edge, 3);
+    text('Existing duct ' + tape(s.top), (x(s.t0) + x(s.t1)) / 2, yt - 12, { c: C.dim });
+    text('New unit ' + tape(s.bot), (x(0) + x(s.bot)) / 2, yb + 14, { c: C.dim });
+    dim(12, yt, 12, yb);
+    c.save(); c.translate(26, mid); c.rotate(-Math.PI / 2); text(tape(d.height), 0, 0, { c: C.dim }); c.restore();
+    side(a, x(lo) - 10, mid - 14, 'right'); side(b, x(hi) + 10, mid - 14, 'left');
   }
-}
-
-function drawFrontView(ctx, x, y, w, h, bw, tw, len, offsetX, gapLeft, gapRight, topConn, botConn) {
-  const cx     = x + w / 2;
-  const topY   = y + h * 0.22;
-  const botY   = y + h * 0.78;
-  const maxW   = Math.max(bw, tw) + Math.abs(offsetX) * 2 + 10;
-  const scale  = Math.min((w * 0.65) / maxW, (h * 0.45) / len);
-
-  const tLeft  = cx - (tw * scale) / 2;
-  const tRight = cx + (tw * scale) / 2;
-  const bLeft  = cx - (bw * scale) / 2 + offsetX * scale;
-  const bRight = cx + (bw * scale) / 2 + offsetX * scale;
-
-  // Top rect (Conn 2)
-  ctx.fillStyle = topConn === 'capped' ? '#2e3e50' : topConn === 's-lock' ? '#233040' : '#1e2830';
-  ctx.fillRect(tLeft, topY - 8, tw * scale, 16);
-  ctx.strokeStyle = '#c8912a'; ctx.lineWidth = 2;
-  ctx.strokeRect(tLeft, topY - 8, tw * scale, 16);
-
-  // Bottom rect (Conn 1)
-  ctx.fillStyle = '#1c2535';
-  ctx.fillRect(bLeft, botY - 8, bw * scale, 16);
-  ctx.strokeStyle = '#c8912a'; ctx.lineWidth = 2;
-  ctx.strokeRect(bLeft, botY - 8, bw * scale, 16);
-
-  // Taper lines
-  ctx.strokeStyle = '#4e5a6a'; ctx.lineWidth = 1.5;
-  [[tLeft, topY-8, bLeft, botY-8],[tRight, topY-8, bRight, botY-8],
-   [tLeft, topY+8, bLeft, botY+8],[tRight, topY+8, bRight, botY+8]].forEach(([x1,y1,x2,y2]) => {
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  });
-
-  // Dims
-  ctx.strokeStyle = '#4e8fb5'; ctx.fillStyle = '#4e8fb5'; ctx.lineWidth = 1;
-  ctx.font = 'bold 11px DM Sans, sans-serif'; ctx.textAlign = 'center';
-  drawDimLine(ctx, tLeft, topY-20, tRight, topY-20);
-  ctx.fillText(`${tw}"`, cx, topY-28);
-  drawDimLine(ctx, bLeft, botY+22, bRight, botY+22);
-  ctx.fillText(`${bw}"`, bLeft+(bw*scale)/2, botY+36);
-
-  ctx.fillStyle = '#c8912a';
-  const hx = Math.min(tLeft, bLeft) - 36;
-  drawDimLine(ctx, hx, topY, hx, botY);
-  ctx.save(); ctx.translate(hx-12, (topY+botY)/2);
-  ctx.rotate(-Math.PI/2);
-  ctx.fillText(`${len}"`, 0, 4);
-  ctx.restore();
-
-  // Gap annotations
-  if (gapLeft !== 0 || gapRight !== 0) {
-    ctx.font = '9px DM Sans, sans-serif'; ctx.fillStyle = '#b84a3a';
-    ctx.textAlign = 'right';
-    ctx.fillText(gapAnnotation(gapLeft, 'L'), Math.min(tLeft,bLeft)-4, (topY+botY)/2+4);
-    ctx.textAlign = 'left';
-    ctx.fillText(gapAnnotation(gapRight, 'R'), Math.max(tRight,bRight)+4, (topY+botY)/2+4);
-    if (Math.abs(offsetX) > 0.01) {
-      ctx.strokeStyle = '#b84a3a'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
-      ctx.beginPath(); ctx.moveTo(cx, topY+8); ctx.lineTo(cx, botY-8); ctx.stroke();
-      ctx.setLineDash([]);
-    }
+  let y0 = 0;
+  if (d.height) {
+    elevation(0, 'FRONT', X, 'Left', 'Right');
+    line(0, vh - 4, w, vh - 4, C.rule, 1);
+    elevation(vh, 'RIGHT SIDE', Y, 'Front', 'Back');
+    line(0, 2 * vh - 4, w, 2 * vh - 4, C.rule, 1);
+    y0 = 2 * vh;
   }
-
-  // Labels
-  ctx.fillStyle = '#ede8df'; ctx.font = 'bold 12px DM Sans, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('FRONT VIEW', cx, y+16);
-  ctx.font = '9px DM Sans, sans-serif'; ctx.fillStyle = '#7d7870';
-  ctx.fillText('CONN 2 (Top)', cx, topY-40);
-  ctx.fillText('CONN 1 (Bottom)', bLeft+(bw*scale)/2, botY+50);
+  // Looking down: front at the bottom, like the sheet
+  const lx = Math.min(0, X.t0), hx = Math.max(X.bot, X.t1), ly = Math.min(0, Y.t0), hy = Math.max(Y.bot, Y.t1);
+  const s = Math.min((w - 160) / (hx - lx), 120 / (hy - ly)), px = v => w / 2 + (v - (lx + hx) / 2) * s, py = v => y0 + 132 - (v - (ly + hy) / 2) * s;
+  text('LOOKING DOWN', w / 2, y0 + 12, { w: 700, s: 13 });
+  const n = note(X) || note(Y);
+  if (n) text(n, w / 2, y0 + 28, { s: 11, c: C.mute });
+  c.fillStyle = C.fill; c.strokeStyle = C.edge; c.lineWidth = 2.5;
+  const box = [px(X.t0), py(Y.t1), (X.t1 - X.t0) * s, (Y.t1 - Y.t0) * s];
+  c.fillRect(...box); c.strokeRect(...box);
+  c.strokeStyle = C.ink; c.lineWidth = 1.5; c.setLineDash([6, 4]); c.strokeRect(px(0), py(Y.bot), X.bot * s, Y.bot * s); c.setLineDash([]);
+  side('Left', px(lx) - 10, y0 + 118, 'right'); side('Right', px(hx) + 10, y0 + 118, 'left');
+  const one = n => [n.toUpperCase(), edgeText(d, n)].filter(Boolean).join(' ');
+  text(one('Back'), w / 2, py(hy) - 13, { s: 12, w: 700 });
+  text(one('Front'), w / 2, py(ly) + 15, { s: 12, w: 700 });
+  const kx = w / 2 - 105, ky = y0 + 252;
+  line(kx, ky, kx + 22, ky, C.edge, 2.5); text('Existing duct', kx + 28, ky, { a: 'left', s: 11.5, c: C.mute });
+  line(kx + 125, ky, kx + 147, ky, C.ink, 1.5, [6, 4]); text('New unit', kx + 153, ky, { a: 'left', s: 11.5, c: C.mute });
 }
 
-function drawSideView(ctx, x, y, w, h, bh, th, len, offsetY, gapFront, gapBack, topConn, botConn) {
-  const cx    = x + w / 2;
-  const topY  = y + h * 0.22;
-  const botY  = y + h * 0.78;
-  const maxD  = Math.max(bh, th) + Math.abs(offsetY) * 2 + 10;
-  const scale = Math.min((w * 0.65) / maxD, (h * 0.45) / len);
-
-  const tLeft  = cx - (th * scale) / 2;
-  const tRight = cx + (th * scale) / 2;
-  const bLeft  = cx - (bh * scale) / 2 + offsetY * scale;
-  const bRight = cx + (bh * scale) / 2 + offsetY * scale;
-
-  ctx.fillStyle = topConn === 'capped' ? '#2e3e50' : '#1e2830';
-  ctx.fillRect(tLeft, topY-8, th*scale, 16);
-  ctx.strokeStyle = '#c8912a'; ctx.lineWidth = 2;
-  ctx.strokeRect(tLeft, topY-8, th*scale, 16);
-
-  ctx.fillStyle = '#1c2535';
-  ctx.fillRect(bLeft, botY-8, bh*scale, 16);
-  ctx.strokeStyle = '#c8912a'; ctx.lineWidth = 2;
-  ctx.strokeRect(bLeft, botY-8, bh*scale, 16);
-
-  ctx.strokeStyle = '#4e5a6a'; ctx.lineWidth = 1.5;
-  [[tLeft, topY-8, bLeft, botY-8],[tRight, topY-8, bRight, botY-8],
-   [tLeft, topY+8, bLeft, botY+8],[tRight, topY+8, bRight, botY+8]].forEach(([x1,y1,x2,y2]) => {
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  });
-
-  ctx.strokeStyle = '#4e8fb5'; ctx.fillStyle = '#4e8fb5'; ctx.lineWidth = 1;
-  ctx.font = 'bold 11px DM Sans, sans-serif'; ctx.textAlign = 'center';
-  drawDimLine(ctx, tLeft, topY-20, tRight, topY-20);
-  ctx.fillText(`${th}"`, cx, topY-28);
-  drawDimLine(ctx, bLeft, botY+22, bRight, botY+22);
-  ctx.fillText(`${bh}"`, bLeft+(bh*scale)/2, botY+36);
-
-  ctx.fillStyle = '#c8912a';
-  const hx = Math.min(tLeft, bLeft) - 36;
-  drawDimLine(ctx, hx, topY, hx, botY);
-  ctx.save(); ctx.translate(hx-12, (topY+botY)/2);
-  ctx.rotate(-Math.PI/2); ctx.fillText(`${len}"`, 0, 4); ctx.restore();
-
-  if (gapFront !== 0 || gapBack !== 0) {
-    ctx.font = '9px DM Sans, sans-serif'; ctx.fillStyle = '#b84a3a';
-    ctx.textAlign = 'right';
-    ctx.fillText(gapAnnotation(gapFront, 'F'), Math.min(tLeft,bLeft)-4, (topY+botY)/2+4);
-    ctx.textAlign = 'left';
-    ctx.fillText(gapAnnotation(gapBack, 'B'), Math.max(tRight,bRight)+4, (topY+botY)/2+4);
-    if (Math.abs(offsetY) > 0.01) {
-      ctx.strokeStyle = '#b84a3a'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
-      ctx.beginPath(); ctx.moveTo(cx, topY+8); ctx.lineTo(cx, botY-8); ctx.stroke();
-      ctx.setLineDash([]);
-    }
+// ─── EVENTS ──────────────────────────────────────────────────
+form.addEventListener('input', e => {
+  // Keep the number and the tick boxes telling the same story
+  const m = /^[od](Left|Right|Front|Back)$/.exec(e.target.name || e.target.id);
+  if (m) {
+    const num = $('o' + m[1]), even = form.querySelector(`input[name="d${m[1]}"][value="even"]`);
+    if (e.target.type === 'radio') { if (even.checked) num.value = '0'; else if (inch(num.value) === 0) num.value = ''; }
+    else if (inch(num.value) > 0) even.checked = false;
   }
-
-  ctx.fillStyle = '#ede8df'; ctx.font = 'bold 12px DM Sans, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('RIGHT SIDE VIEW', cx, y+16);
-  ctx.font = '9px DM Sans, sans-serif'; ctx.fillStyle = '#7d7870';
-  ctx.fillText('CONN 2 (Top)', cx, topY-40);
-  ctx.fillText('CONN 1 (Bottom)', bLeft+(bh*scale)/2, botY+50);
+  build();
+});
+form.addEventListener('submit', e => e.preventDefault());
+function say(t) { $('copied').textContent = t; $('copied').hidden = !t; }
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('out').textContent); say('Copied. Paste it into a text to (518) 223-9822, or into Your Message on the quote form.'); }
+  catch { getSelection().selectAllChildren($('out')); say('Your phone blocked the copy. The details above are selected, so copy them from there.'); }
+});
+$('print').addEventListener('click', () => window.print());
+$('clear').addEventListener('click', () => { $('conf').hidden = false; });
+$('no').addEventListener('click', () => { $('conf').hidden = true; });
+$('yes').addEventListener('click', () => { form.reset(); $('conf').hidden = true; say(''); build(); });
+window.addEventListener('beforeprint', () => { C = LIGHT; draw(read()); });
+window.addEventListener('afterprint', () => { C = DARK; draw(read()); });
+window.addEventListener('resize', () => draw(read()));
+document.fonts?.ready.then(() => draw(read()));
+build();
 }
-
-function drawDimLine(ctx, x1, y1, x2, y2) {
-  const a = 4;
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1+a,y1-a); ctx.lineTo(x1+a,y1+a); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-a,y2-a); ctx.lineTo(x2-a,y2+a); ctx.closePath(); ctx.fill();
-}
-
-function gapAnnotation(gap, side) {
-  if (gap > 0.01)  return `${side}: +${gap.toFixed(2)}"`;
-  if (gap < -0.01) return `${side}: ${gap.toFixed(2)}"`;
-  return `${side}: flush`;
-}
-
-// ─── SUBMIT ──────────────────────────────────────────────────
-function prepareQuoteRequest() {
-  const bw   = document.getElementById('bottom-width').value;
-  const bh   = document.getElementById('bottom-height').value;
-  const tw   = document.getElementById('top-width').value;
-  const th   = document.getElementById('top-height').value;
-  const len  = document.getElementById('length').value;
-
-  document.getElementById('confirmation').style.display = 'none';
-  if (![bw, bh, tw, th, len].every(v => Number.isFinite(Number(v)) && Number(v) > 0)) {
-    alert('Enter a number greater than zero for each opening dimension and the height.');
-    return;
-  }
-  const quantity = Number(document.getElementById('quantity').value);
-  if (!Number.isSafeInteger(quantity) || quantity < 1) {
-    alert('Enter a whole-number quantity of 1 or more.');
-    return;
-  }
-  calculate();
-
-  const qty      = document.getElementById('quantity').value;
-  const gauge    = document.getElementById('gauge').value;
-  const botConn  = document.getElementById('bottom-connection').value;
-  const topConn  = document.getElementById('top-connection').value;
-  const gapLeft  = document.getElementById('gap-left-input').value;
-  const gapRight = document.getElementById('gap-right-input').value;
-  const gapFront = document.getElementById('gap-front-input').value;
-  const gapBack  = document.getElementById('gap-back-input').value;
-  const notes    = document.getElementById('notes').value;
-  const sqft     = document.getElementById('material-sqft').textContent;
-  const weight   = document.getElementById('material-weight').textContent;
-  const slip     = document.getElementById('slip-cleats').textContent;
-  const drive    = document.getElementById('drive-cleats').textContent;
-
-  const body = `TRANSITION REQUEST — K&E Sheet Metal\n\n`
-    + `--- DIMENSIONS ---\n`
-    + `Connection 1 (Bottom): ${bw}" Wide × ${bh}" Deep\n`
-    + `Connection 2 (Top):    ${tw}" Wide × ${th}" Deep\n`
-    + `Height: ${len}"\n\n`
-    + `--- EDGE GAPS ---\n`
-    + `Left: ${gapLeft}"   Right: ${gapRight}"\n`
-    + `Front: ${gapFront}"  Back: ${gapBack}"\n\n`
-    + `--- SPECS ---\n`
-    + `Gauge: ${gauge}\n`
-    + `Conn 1 Type: ${botConn}\n`
-    + `Conn 2 Type: ${topConn}\n`
-    + `Quantity: ${qty}\n\n`
-    + `--- ESTIMATED MATERIAL (NOT A CUT LIST) ---\n`
-    + `Sq Ft: ${sqft}\n`
-    + `Weight: ${weight}\n`
-    + `Slip Cleats: ${slip}\n`
-    + `Drive Cleats: ${drive}\n\n`
-    + `--- NOTES ---\n${notes || 'None'}`;
-
-  document.getElementById('quote-copy').value = body;
-  document.getElementById('quote-copy-status').textContent = '';
-  document.getElementById('confirmation').style.display = 'block';
-  document.getElementById('confirmation').scrollIntoView({ behavior: 'smooth' });
-}
-
-async function copyQuoteDetails() {
-  const details = document.getElementById('quote-copy');
-  const status = document.getElementById('quote-copy-status');
-  try {
-    await navigator.clipboard.writeText(details.value);
-    status.textContent = 'Copied. Paste into Your Message on the protected quote form.';
-  } catch {
-    details.focus();
-    details.select();
-    status.textContent = 'Select and copy the details, then paste into Your Message.';
-  }
-}
-
-function printOrder() { window.print(); }
-
-function resetForm() {
-  document.getElementById('quote-copy').value = '';
-  ['bottom-width','bottom-height',
-   'top-width','top-height','length','notes'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-  ['gap-left-input','gap-right-input','gap-front-input','gap-back-input'].forEach(id => {
-    document.getElementById(id).value = '0';
-  });
-  document.getElementById('quantity').value = '1';
-  document.getElementById('gauge').value = '26 4X8 G90';
-  document.getElementById('bottom-connection').value = 'plenum-bend';
-  document.getElementById('top-connection').value = 's-lock';
-  document.getElementById('material-sqft').textContent   = '—';
-  document.getElementById('material-weight').textContent = '—';
-  document.getElementById('slip-cleats').textContent     = '—';
-  document.getElementById('drive-cleats').textContent    = '—';
-  document.getElementById('drawing-dims').textContent = 'Enter dimensions';
-  document.getElementById('summary-body').innerHTML =
-    '<div class="summary-row"><span class="s-label">Status</span><span class="s-value" style="color:var(--text-muted);">Enter dimensions to populate</span></div>';
-  document.getElementById('confirmation').style.display = 'none';
-  drawPlaceholder();
-}
-
-// ─── HELP TOGGLE ─────────────────────────────────────────────
-function toggleHelp(id) {
-  const panel = document.getElementById(id);
-  const btn   = document.getElementById('btn-' + id);
-  panel.classList.toggle('visible');
-  btn.classList.toggle('open');
-}
-
-window.onload = function() { resizeCanvas(); };
 </script>
