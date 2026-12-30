@@ -10,6 +10,10 @@ author:
   shop: K&E Sheet Metal
   shop_url: https://kesheetmetal.com
 
+# Visitor counting (goatcounter.com). Put the site's code here, the part before
+# .goatcounter.com. Leave it empty to turn counting off.
+goatcounter: "knockingtin"
+
 # Build settings
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title/
