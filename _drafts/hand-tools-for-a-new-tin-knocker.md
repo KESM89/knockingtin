@@ -1,19 +1,19 @@
 ---
 layout: post
 image: /assets/images/posts/shop-hand-tools.jpg
-title: "Hand Tools for a New Tin Knocker"
-description: "Snips, a hammer, a hand seamer, a folding tool, and something sharp to mark with. What each one does and what to look for."
+title: "Hand Tools for a New Tin Knocker: The Starter Bag"
+description: "The hand tools a new sheet metal worker needs in the bag: snips, hammers, seamers, scribes, and what each one is for."
 category: Tools & Gear
 read_time: 4
 featured: false
 tags: [hand tools, snips, hammers, field techs]
 ---
 
-This is about **hand tools**: the ones you carry, not the ones bolted to the floor. We run larger tools in the shop too, but that's a different post.
+This is about **hand tools**: the ones you carry, not the ones bolted to the floor. We run larger tools in the shop too, but a new tin knocker starts with a bag.
 
-You don't need a truck full of hand tools to start in sheet metal. You need a few good ones, and you need to know what each one is for.
+Don't get hung up on which one to buy first. You need all of these. They do different jobs, and one won't fill in for another.
 
-For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwaukee** mixed in. Those are the brands below.
+For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwaukee** mixed in.
 
 *The tool links go to Amazon. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.*
 
@@ -21,9 +21,30 @@ For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwauke
 
 *Some of the hand tools on the bench at the shop.*
 
-## Snips: Learn the Colors First
+## The Starter Bag
 
-Aviation snips are color coded, and the color tells you which way they cut:
+- Long snips for straight cuts
+- Left and right aviation snips
+- A tinner's hammer, with a drive cleat slot if you can get one
+- Hand seamers
+- A scratch awl and a sliding scribe
+- A tape, a combination square, and a steel rule
+
+## Long Snips for Straight Cuts
+
+These are what I grab first. For a straight cut, I want the long Wiss or Malco snips. Long blades mean fewer bites, and fewer bites mean a cleaner edge.
+
+- [Wiss WDF12S](https://www.amazon.com/dp/B08528PPDB?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: 12-inch straight pattern, drop-forged blades.
+- [Malco M14N](https://www.amazon.com/dp/B000F1H3WW?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: 14-inch straight cut, with lightweight aluminum handles.
+
+Both brands make **offset handle** versions, and those are good too. The handles are bent up, so your hand stays above the sheet instead of dragging along the cut edge.
+
+- [Wiss WDF10O](https://www.amazon.com/dp/B08528QDQ9?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: 10-inch offset, for right or left hands.
+- [Malco MC12L](https://www.amazon.com/dp/B0BT54T5PX?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: 12-inch offset with aluminum handles and replaceable blades. Malco rates it to 24 gauge galvanized.
+
+## Aviation Snips for Curves
+
+Aviation snips are the short ones with the extra linkage. They're color coded, and the color tells you which way they cut:
 
 - **Red** cuts straight and to the left.
 - **Green** cuts straight and to the right.
@@ -31,74 +52,43 @@ Aviation snips are color coded, and the color tells you which way they cut:
 
 The color has nothing to do with which hand you use. It's about which way the cut turns.
 
-A three-piece set covers all of it:
+- [Midwest MWT-6510C](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: an offset left and right pair.
+- [Wiss M123R](https://www.amazon.com/dp/B01N0QGAN0?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: red, green, and yellow. Rated up to 18 gauge mild steel, which is heavier than most residential duct.
+- [Milwaukee 48-22-4533](https://www.amazon.com/dp/B07L3279CL?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: left, right, and straight, with forged blades.
 
-- [Wiss M123R set](https://www.amazon.com/dp/B01N0QGAN0?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: red, green, and yellow. Wiss rates them up to 18 gauge mild steel, which is heavier than most residential duct.
-- [Milwaukee 48-22-4533 set](https://www.amazon.com/dp/B07L3279CL?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: left, right, and straight, with forged blades and a lock you can work with one hand.
+Whatever snips you buy, keep them for sheet metal. Cutting wire, nails, or screws nicks the blades, and a nick shows up in every cut after that.
 
-The other choice is **offset** snips. The handles sit up out of line with the blades, so your hand stays above the sheet on a long cut instead of dragging along the edge. [Midwest's MWT-6510C set](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is an offset left and right pair.
+## A Tinner's Hammer
 
-The long pair in the photo are **tinner snips**. They have no compound action, just long blades that make long, straight cuts with fewer bites. [Midwest MWT-127S](https://www.amazon.com/dp/B00OMSVSCA?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a 12-inch pair with forged blades.
+A tinner's hammer has a flat, square face on one end and a beveled pein on the other. The face knocks drives on and flattens edges. The pein gets down into a corner or along a flange where the face won't fit.
 
-Whatever you buy, keep them for sheet metal. Cutting wire, nails, or screws nicks the blades, and a nick shows up in every cut after that.
+There's one with a slot in it for bending [drive cleats](/drawings/#slip-and-drive). You knock the drive on, slip the end into the slot, and bend it over without reaching for another tool. That's the [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}. If you want a plain one, Malco makes an [18 oz setting hammer](https://www.amazon.com/dp/B00SRSQ2P4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} too.
 
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** Which snips do you grab first, and which brand? Regular or offset? Two or three sentences in your words.
-</div>
+The blue-handled hammer in the photo is something else. I'm pretty sure it's a **body hammer**, the kind made for auto body work, with a round face and a long, thin pein. I couldn't tell you the brand. The [Martin 153FG](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a similar style, but it's not the same hammer as mine.
 
-## Hammers
-
-A setting hammer has a flat, square face on one end and a beveled pein on the other. The face knocks drives on and flattens edges. The pein gets down into a corner or along a flange where the face won't fit.
-
-- [Malco setting hammer, 18 oz, vinyl grip](https://www.amazon.com/dp/B00SRSQ2P4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: one-piece forged. It also comes with a [leather grip](https://www.amazon.com/dp/B001QTMZYS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
-- [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: a tinner's hammer with a slot built in for bending over the ends of drive cleats.
-
-The blue-handled one in the photo isn't a tinner's hammer. I'm pretty sure it's a **body hammer**, the kind made for auto body work. It has a round face and a long, thin pein, and I couldn't tell you the brand. The [Martin 153FG](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a similar style, with a round face, a chisel-shaped pein, and a fiberglass handle. It's not the same hammer as mine.
-
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** What do you reach for the body hammer for, and when do you want a tinner's hammer instead?
-</div>
-
-## Hand Seamers and Tongs
+## Hand Seamers
 
 Hand seamers are wide-jaw pliers for bending an edge, straightening a flange, or closing up something that got bent in the truck.
 
-The [Malco S3R](https://www.amazon.com/dp/B005ZDY5FS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} has 3-inch offset jaws, made for overhead work. The jaws are marked every 1/4 inch up to 1-1/4 inches deep, so you can bend the same flange twice. Malco rates it to 24 gauge galvanized.
+The [Malco S3R](https://www.amazon.com/dp/B005ZDY5FS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} has 3-inch offset jaws, marked every 1/4 inch up to 1-1/4 inches deep, so you can bend the same flange twice. Malco rates it to 24 gauge galvanized.
 
-The gray-handled pair in the photo are Malco seamer and tongs. The jaws reach 1-1/2 inches deep, a little deeper than the seamer above. The current offset version is the [Malco S11](https://www.amazon.com/dp/B001CJI8OI?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
+The gray-handled pair in the photo are Malco seamer and tongs. The jaws reach 1-1/2 inches deep. The current offset version is the [Malco S11](https://www.amazon.com/dp/B001CJI8OI?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
 
-## A Folding Tool
+If you do a lot of longer bends in the field, a folding tool like the 12-inch [Malco 12F](https://www.amazon.com/dp/B001AMBETS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} keeps them straight. It makes a 3/8-inch or a 1-inch fold.
 
-When the bend is longer than your seamers are wide, a folding tool keeps it straight. Slide it over the edge and fold.
-
-The [Malco 12F](https://www.amazon.com/dp/B001AMBETS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is 12 inches long with a 3/8-inch slot on one side and a 1-inch slot on the other. It handles the everyday field bends: [drive edges](/drawings/#slip-and-drive), end caps, and plenum flanges. Malco rates it to 24 gauge.
-
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** Seamers and folding tool: do you use both in the field? Anything worth paying more for?
-</div>
-
-## Something Sharp to Mark With
+## Scribes and Layout
 
 Marker lines are wide and they rub off. A scratched line is thin and stays put.
 
-A plain scratch awl does most of it. For a line that runs parallel to an edge, like a flange, use a sliding scribe. The two metal ones in the photo are the [Malco A60](https://www.amazon.com/dp/B003NFOAKU?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} type. Set the depth, lock the knob, and run it down the edge. It goes from 1/4 inch to 12-1/2 inches in 1/8-inch steps, so you aren't measuring at both ends.
+- [Malco A20 scratch awl](https://www.amazon.com/dp/B003YBRUG4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: for marking against a square or a rule.
+- [Malco A60 sliding scribe](https://www.amazon.com/dp/B003NFOAKU?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: for a line that runs parallel to an edge, like a flange. Set the depth, lock the knob, and run it down the edge. It goes from 1/4 inch to 12-1/2 inches. The two sliding metal ones in the photo are this style.
 
-Keep a combination square and a long steel rule next to it for everything else.
+Round it out with a tape, a combination square, and a long steel rule.
 
-One caution: a scratch cuts into the zinc. Use it where you're going to cut or bend, not across a face that will show. [Here's why the coating matters](/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/).
+One caution: a scratch cuts into the zinc. Scribe where you're going to cut or bend, not across a face that will show. [Here's why the coating matters](/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/).
 
-## What I'd Skip
+## Fill the Bag
 
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** The most useful part of the post. What tool or brand would you never buy again, and why? What do new guys waste money on? If you'd rather not name a brand, name the type of tool.
-</div>
+Long snips, aviation snips, a hammer, seamers, scribes, and something to measure with. That's a bag you can go to work with.
 
-## Where to Start
-
-If you're buying one thing at a time, go in this order: snips, hammer, hand seamer. Add the awl right away, because it costs the least. The folding tool, scribe, and tongs can wait until the work calls for them.
-
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** Is that the order you'd tell a new hire? Change it if not.
-</div>
-
-Got your tools and heading out to measure? Take the [printable measuring sheet](/assets/transition-measuring-sheet.pdf) with you.
+Got it packed and heading out to measure? Take the [printable measuring sheet](/assets/transition-measuring-sheet.pdf) with you.
