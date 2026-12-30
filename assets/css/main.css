@@ -273,7 +273,7 @@ section + section { border-top: 1px solid var(--border); }
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 90px 24px 80px;
+  padding: 56px 24px 64px;
 }
  
 .hero::before {
@@ -297,7 +297,7 @@ section + section { border-top: 1px solid var(--border); }
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 64px;
-  align-items: center;
+  align-items: start;
 }
  
 .hero-label {
@@ -349,7 +349,7 @@ section + section { border-top: 1px solid var(--border); }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 36px 32px;
+  padding: 28px 28px 20px;
 }
 .hero-subscribe h3 {
   font-family: 'Lora', serif;
@@ -361,8 +361,12 @@ section + section { border-top: 1px solid var(--border); }
   font-size: 14px;
   color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
+/* The box has its own title, so skip the signup form's title and side padding */
+.hero-subscribe .formkit-header, .hero-subscribe .formkit-subheader { display: none !important; }
+.hero-subscribe .formkit-form [data-style] { padding: 0 !important; }
+.hero-subscribe .formkit-fields { margin: 0 !important; }
  
 .subscribe-form { display: flex; flex-direction: column; gap: 10px; }
 .subscribe-form input {
