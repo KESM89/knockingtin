@@ -1,0 +1,419 @@
+# Listings for /directory/
+# To add one, copy an entry, paste it anywhere and change it. The page sorts by name and
+# builds the filters by itself. Keep the spacing at the start of each line the same.
+#   name     = business name (keep it in quotes)
+#   type     = distributor, supplier or fabricator
+#   trades   = any of: HVAC, Sheet Metal, Refrigeration, Plumbing, Metals
+#   city     = main location
+#   state    = main location's state
+#   states   = every state where they have a location (the State filter looks here)
+#   website  = their own site
+#   carries  = one plain sentence on what they sell or make
+#   checked  = the day the listing was checked on their own site
+#   featured = true puts it at the top with a brass edge. Leave out for a free listing.
+
+# ── Distributors ──────────────────────────────────────────────
+
+- name: "ABR Wholesalers"
+  type: distributor
+  trades: [HVAC, Sheet Metal]
+  city: "Rochester"
+  state: NY
+  states: [NY]
+  website: "https://abrwholesalers.com/"
+  carries: "HVAC and hydronics wholesaler stocking equipment, ductwork and sheet metal, registers, venting, pipe and fittings."
+  checked: 2026-12-30
+
+- name: "Arrow Central"
+  type: distributor
+  trades: [HVAC, Plumbing]
+  city: "Littleton"
+  state: NH
+  states: [NH]
+  website: "https://www.arrowcentral.com/"
+  carries: "HVAC, plumbing, water, septic and drainage supplies for contractors, delivering across New Hampshire and Vermont."
+  checked: 2026-12-30
+
+- name: "Blodgett Supply"
+  type: distributor
+  trades: [HVAC, Refrigeration, Plumbing]
+  city: "Williston"
+  state: VT
+  states: [VT, NH]
+  website: "https://www.blodgettsupply.com/"
+  carries: "Plumbing, heating and residential and commercial HVAC/R equipment and tools, plus a kitchen and bath showroom."
+  checked: 2026-12-30
+
+- name: "F.W. Webb Company"
+  type: distributor
+  trades: [HVAC, Refrigeration, Plumbing, Sheet Metal]
+  city: "Bedford"
+  state: MA
+  states: [CT, MA, ME, NH, NJ, NY, PA, RI, VT]
+  website: "https://www.fwwebb.com/"
+  carries: "Plumbing, heating and HVAC/R supply across the Northeast, with a Haverhill, MA shop making custom duct and fittings."
+  checked: 2026-12-30
+
+- name: "HVAC Distributors, Inc."
+  type: distributor
+  trades: [HVAC, Refrigeration, Sheet Metal]
+  city: "Mount Joy"
+  state: PA
+  states: [PA, NY, MD, DE, VA]
+  website: "https://www.hvacdist.com/"
+  carries: "Residential and light commercial heating and cooling equipment, mini splits, ductwork, fittings, grilles, controls and tools."
+  checked: 2026-12-30
+
+- name: "Irr Supply Centers"
+  type: distributor
+  trades: [HVAC, Refrigeration, Plumbing]
+  city: "North Tonawanda"
+  state: NY
+  states: [NY, PA]
+  website: "https://irrsupply.com/"
+  carries: "Plumbing, heating, cooling and refrigeration supply house with branches across western, central and southern NY."
+  checked: 2026-12-30
+
+- name: "Luce, Schwab & Kase (LSKair)"
+  type: distributor
+  trades: [HVAC, Refrigeration]
+  city: "Fairfield"
+  state: NJ
+  states: [NJ, NY]
+  website: "https://www.lskair.com/"
+  carries: "Heating, air conditioning and refrigeration wholesaler with mini splits, boilers, parts and supplies."
+  checked: 2026-12-30
+
+- name: "Meier Supply Co."
+  type: distributor
+  trades: [HVAC, Refrigeration, Sheet Metal]
+  city: "Conklin"
+  state: NY
+  states: [NY, PA, MA, CT]
+  website: "https://www.meiersupply.com/"
+  carries: "Employee-owned HVAC/R wholesaler: equipment, refrigeration parts, controls, refrigerants, sheet metal, venting and grilles."
+  checked: 2026-12-30
+
+- name: "Peirce-Phelps"
+  type: distributor
+  trades: [HVAC, Refrigeration]
+  city: "Blue Bell"
+  state: PA
+  states: [PA, NJ, DE]
+  website: "https://www.peirce.com/"
+  carries: "HVAC/R equipment, parts, supplies and tools for contractors and service companies across 20-plus branches."
+  checked: 2026-12-30
+
+- name: "The Granite Group"
+  type: distributor
+  trades: [HVAC, Plumbing]
+  city: "Concord"
+  state: NH
+  states: [NH, VT, MA, CT, ME, RI]
+  website: "https://www.thegranitegroup.com/"
+  carries: "Plumbing, heating and cooling equipment, piping, well and water systems, and propane supplies for contractors."
+  checked: 2026-12-30
+
+# ── Metal suppliers ───────────────────────────────────────────
+
+- name: "Camden Yards Steel Company"
+  type: supplier
+  trades: [Metals]
+  city: "Camden"
+  state: NJ
+  states: [NJ, SC]
+  website: "https://www.camdenyardssteel.com/"
+  carries: "Galvanized, galvannealed, pre-painted, cold-rolled and hot-rolled steel as sheet, coil, slit coil and blanks."
+  checked: 2026-12-30
+
+- name: "Capitol Steel & Supply Co."
+  type: supplier
+  trades: [Metals]
+  city: "Berlin"
+  state: VT
+  states: [VT]
+  website: "https://capitolsteelvt.com/"
+  carries: "Family-run metals service center stocking steel sheet, plate and shapes, plus stainless and aluminum, with cutting and delivery."
+  checked: 2026-12-30
+
+- name: "Central Steel Supply Company"
+  type: supplier
+  trades: [Metals]
+  city: "Marlborough"
+  state: MA
+  states: [MA]
+  website: "https://www.centralsteelsupply.com/"
+  carries: "Family-owned service center selling plate, sheet, shapes, tube and expanded metal, with cutting and New England delivery."
+  checked: 2026-12-30
+
+- name: "Chapin & Bangs"
+  type: supplier
+  trades: [Metals]
+  city: "Bridgeport"
+  state: CT
+  states: [CT]
+  website: "https://www.cbsteel.com/"
+  carries: "Steel service center stocking galvanized and galvannealed sheet, plate and bar, stainless, structural and tubing."
+  checked: 2026-12-30
+
+- name: "Eastern Steel Corporation"
+  type: supplier
+  trades: [Metals]
+  city: "Brooklyn"
+  state: NY
+  states: [NY]
+  website: "https://www.easternsteel.com/"
+  carries: "Steel yard selling galvanized, stainless and aluminum sheet and coil, with processing for duct and mechanical contractors."
+  checked: 2026-12-30
+
+- name: "Erlin Steel"
+  type: supplier
+  trades: [Metals]
+  city: "Lindenhurst"
+  state: NY
+  states: [NY]
+  website: "https://erlinsteel.com/"
+  carries: "Long Island supplier of galvanized and galvannealed coil and sheet, stainless and aluminum, with slitting and shearing."
+  checked: 2026-12-30
+
+- name: "Harry Brainum Jr. Inc. (HB Steel)"
+  type: supplier
+  trades: [Metals]
+  city: "Bronx"
+  state: NY
+  states: [NY]
+  website: "https://www.hbsteel.com/"
+  carries: "Long-running NYC steel supplier of galvanized sheet and coil, hot and cold rolled steel and diamond plate."
+  checked: 2026-12-30
+
+- name: "High Steel Service Center"
+  type: supplier
+  trades: [Metals]
+  city: "Lancaster"
+  state: PA
+  states: [PA]
+  website: "https://high.net/our-company/our-businesses/high-steel-service-center"
+  carries: "Galvanized, galvannealed, pre-painted and cold-rolled sheet and coil, plus stainless and aluminum sheet, plate and coil."
+  checked: 2026-12-30
+
+- name: "Metal Supermarkets Albany"
+  type: supplier
+  trades: [Metals]
+  city: "Albany"
+  state: NY
+  states: [NY]
+  website: "https://metalsupermarkets.com/albany"
+  carries: "Small-quantity metal store selling G90 galvanized, stainless and aluminum sheet cut to size, with shearing and bending."
+  checked: 2026-12-30
+
+- name: "Pacemaker Steel & Piping"
+  type: supplier
+  trades: [Metals, Plumbing]
+  city: "Binghamton"
+  state: NY
+  states: [NY]
+  website: "https://www.pacemakersteel.com/"
+  carries: "Central NY metals and pipe distributor: galvanized coil, stainless, aluminum, sheet and plate, with cutting and shearing."
+  checked: 2026-12-30
+
+- name: "Penn Stainless Products"
+  type: supplier
+  trades: [Metals]
+  city: "Quakertown"
+  state: PA
+  states: [PA]
+  website: "https://www.pennstainless.com/"
+  carries: "Stainless steel sheet, plate, bar, tube and structural shapes, including specialty and high-temperature grades."
+  checked: 2026-12-30
+
+- name: "Pennsylvania Steel Company"
+  type: supplier
+  trades: [Metals]
+  city: "Bensalem"
+  state: PA
+  states: [PA]
+  website: "https://www.pasteel.com/"
+  carries: "Steel sheet and plate, stainless, aluminum, bar, tube, expanded metal and grating from several Pennsylvania warehouses."
+  checked: 2026-12-30
+
+- name: "Queen City Steel Co."
+  type: supplier
+  trades: [Metals]
+  city: "Burlington"
+  state: VT
+  states: [VT]
+  website: "https://www.qcsteel.com/"
+  carries: "Full-line service center selling steel, aluminum and stainless sheet, plate, bar and tube, with cutting and bending."
+  checked: 2026-12-30
+
+- name: "Alliant Metals"
+  type: supplier
+  trades: [Metals]
+  city: "Hampstead"
+  state: NH
+  states: [NH]
+  website: "https://alliantmetals.com/"
+  carries: "Stainless steel distributor selling sheet, plate, bar, pipe and tube, cut to size by shear, saw, plasma or waterjet."
+  checked: 2026-12-30
+
+# ── Fabricators ───────────────────────────────────────────────
+
+- name: "Airside Sheet Metal"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Andover"
+  state: NJ
+  states: [NJ]
+  website: "https://www.airsidesheetmetal.com/"
+  carries: "Rectangular, spiral and flat oval duct, welded grease duct, phenolic duct and custom specialty metal work."
+  checked: 2026-12-30
+
+- name: "All Seasons Heating, Cooling, and Plumbing"
+  type: fabricator
+  trades: [HVAC, Sheet Metal, Plumbing]
+  city: "Hatfield"
+  state: MA
+  states: [MA]
+  website: "https://allseasonshvacp.com/"
+  carries: "Western Mass HVAC and plumbing contractor that designs and fabricates custom sheet metal ductwork."
+  checked: 2026-12-30
+
+- name: "Benoure Plumbing, Heating & Air Conditioning"
+  type: fabricator
+  trades: [HVAC, Sheet Metal, Plumbing]
+  city: "South Burlington"
+  state: VT
+  states: [VT]
+  website: "https://www.benoure.com/"
+  carries: "Mechanical contractor with an in-house shop building custom sheet metal for ducted systems and rooftop replacements."
+  checked: 2026-12-30
+
+- name: "Forge Sheet Metal"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Kennett Square"
+  state: PA
+  states: [PA]
+  website: "http://forgesheetmetal.com/"
+  carries: "Stock snaplock pipe, elbows, trunk duct and boots, plus custom transitions, offsets, return air packages and drain pans."
+  checked: 2026-12-30
+
+- name: "Gray Metal Products"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Avon"
+  state: NY
+  states: [NY]
+  website: "http://www.graymetal.com/"
+  carries: "Manufactures prefab round duct and fittings, stovepipe and flex duct, sold through HVAC wholesalers."
+  checked: 2026-12-30
+
+- name: "Hranec Corp."
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Uniontown"
+  state: PA
+  states: [PA]
+  website: "https://hranec.com/"
+  carries: "Spiral and oval duct, pre-insulated outdoor duct, dust-collection duct, roof curbs and equipment rails for supply houses."
+  checked: 2026-12-30
+
+- name: "HVAC Metal Home"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Linden"
+  state: NJ
+  states: [NJ]
+  website: "https://hvacmetalhome.com/"
+  carries: "Custom rectangular and round duct and fittings, plus galvanized sheet, insulation, sealants and HVAC supplies."
+  checked: 2026-12-30
+
+- name: "HVAC Metals LLC"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Kearny"
+  state: NJ
+  states: [NJ]
+  website: "https://www.hvacmetalsllc.com/"
+  carries: "Rectangular, round, spiral and oval duct, roof curbs, curb adapters and equipment rails, sold wholesale to contractors."
+  checked: 2026-12-30
+
+- name: "John W. Danforth Company"
+  type: fabricator
+  trades: [HVAC, Sheet Metal, Plumbing]
+  city: "Tonawanda"
+  state: NY
+  states: [NY, OH]
+  website: "https://www.jwdanforth.com/"
+  carries: "Mechanical contractor with its own sheet metal shops building spiral, rectangular and heavy-gauge duct."
+  checked: 2026-12-30
+
+- name: "MKT Metal Manufacturing"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "York"
+  state: PA
+  states: [PA, NC]
+  website: "https://www.mktduct.com/"
+  carries: "Commercial and industrial ductwork, spiral duct, rooftop products and specialty fabricated HVAC accessories."
+  checked: 2026-12-30
+
+- name: "R & J Sheet Metal"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Albany"
+  state: NY
+  states: [NY]
+  website: "https://randjsheetmetal.com/"
+  carries: "Makes and stocks custom galvanized duct, snaplock pipe, spiral, boots, takeoffs and fittings for HVAC work."
+  checked: 2026-12-30
+
+- name: "Southerntier Custom Fabricators (STCF)"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Elmira"
+  state: NY
+  states: [NY]
+  website: "https://www.stcf.com/"
+  carries: "Large duct shop building spiral, rectangular, stainless, PVC and specialty alloy ductwork for commercial and industrial jobs."
+  checked: 2026-12-30
+
+- name: "Superior Sheet Metal"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Hudson"
+  state: NH
+  states: [NH]
+  website: "https://www.superiorsm.com/"
+  carries: "Duct shop building rectangular and spiral duct and fittings, single and double wall, plus roof curbs."
+  checked: 2026-12-30
+
+- name: "The Sheet Metal Shop"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Bay Shore"
+  state: NY
+  states: [NY]
+  website: "https://smsmetalworks.com/"
+  carries: "Long Island custom shop doing HVAC duct, kitchen hoods, flues and chases in galvanized, stainless, copper and aluminum."
+  checked: 2026-12-30
+
+- name: "Vermont Mechanical"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Williston"
+  state: VT
+  states: [VT]
+  website: "https://www.vtmechanical.com/"
+  carries: "Commercial HVAC contractor that designs, fabricates and installs sheet metal ductwork in its own shop."
+  checked: 2026-12-30
+
+- name: "Worcester Air Conditioning"
+  type: fabricator
+  trades: [HVAC, Sheet Metal]
+  city: "Ashland"
+  state: MA
+  states: [MA]
+  website: "https://www.worcester-air.com/"
+  carries: "Commercial HVAC contractor fabricating rectangular, spiral and specialty duct in galvanized, stainless and aluminum."
+  checked: 2026-12-30

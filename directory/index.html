@@ -1,0 +1,199 @@
+---
+layout: default
+title: HVAC & Sheet Metal Supplier Directory
+description: Northeast HVAC distributors, metal suppliers and sheet metal fabricators, searchable by trade, state and type. Every listing checked on the business's own site.
+permalink: /directory/
+---
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Libre+Baskerville:ital@0;1&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+.dr-wrap {
+  --dr-brass:      #b8922a;
+  --dr-brass-dim:  #b3914a;
+  --dr-surface:    #1c1e21;
+  --dr-surface-2:  #232629;
+  --dr-border:     #2e3135;
+  --dr-text:       #ede8df;
+  --dr-text-muted: #a8a298;
+  --dr-radius:     4px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+.dr-hero { padding: 0 0 2rem; border-bottom: 1px solid var(--dr-border); margin-bottom: 1.5rem; }
+.dr-hero__eyebrow { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dr-brass); margin-bottom: 0.75rem; }
+.dr-hero__title { font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--dr-text); line-height: 1.15; margin: 0 0 1.25rem; }
+.dr-hero__lead { font-family: 'Libre Baskerville', serif; font-size: 1.05rem; line-height: 1.8; color: var(--dr-text-muted); max-width: 640px; }
+.dr-hero__lead em { color: var(--dr-text); font-style: italic; }
+
+.dr-bar { position: sticky; top: 64px; z-index: 50; background: var(--bg); padding: 12px 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--dr-border); }
+.dr-bar[hidden] { display: none; }
+.dr-search { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.dr-search input { flex: 1; min-width: 0; background: var(--dr-surface); color: var(--dr-text); border: 1px solid #6b6660; border-radius: var(--dr-radius); font-family: 'DM Sans', sans-serif; font-size: 16px; padding: 10px 12px; }
+.dr-search input::placeholder { color: var(--dr-text-muted); opacity: 1; }
+.dr-count { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--dr-text-muted); white-space: nowrap; }
+.dr-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dr-filters label { display: block; font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dr-text-muted); margin-bottom: 3px; }
+.dr-filters select { width: 100%; background: var(--dr-surface); color: var(--dr-text); border: 1px solid #6b6660; border-radius: var(--dr-radius); font-family: 'DM Sans', sans-serif; font-size: 16px; padding: 8px 10px; }
+.dr-search input:focus-visible, .dr-filters select:focus-visible, .dr-card a:focus-visible, .dr-clear:focus-visible { outline: 2px solid var(--dr-brass); outline-offset: 2px; }
+.dr-clear { background: none; border: 0; color: var(--dr-brass); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 6px 0 0; cursor: pointer; text-decoration: underline; }
+.dr-clear[hidden] { display: none; }
+
+.dr-list { display: flex; flex-direction: column; gap: 12px; }
+.dr-card { background: var(--dr-surface); border: 1px solid var(--dr-border); border-radius: var(--dr-radius); padding: 16px 18px; }
+.dr-card[hidden] { display: none; }
+.dr-card--featured { border-left: 3px solid var(--dr-brass); }
+.dr-card__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+.dr-card__name { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 1.15rem; letter-spacing: 0.03em; color: var(--dr-text); margin: 0; }
+.dr-card__name a { color: inherit; text-decoration: none; }
+.dr-card__name a:hover { color: var(--dr-brass); }
+.dr-type { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dr-brass); }
+.dr-card__where { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--dr-text); margin-bottom: 6px; }
+.dr-card__where span { color: var(--dr-text-muted); }
+.dr-card__carries { font-family: 'Libre Baskerville', serif; font-size: 0.88rem; line-height: 1.7; color: var(--dr-text-muted); margin: 0 0 10px; }
+.dr-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.dr-tag { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--dr-text-muted); border: 1px solid var(--dr-border); background: var(--dr-surface-2); border-radius: 999px; padding: 2px 9px; }
+.dr-site { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--dr-brass); margin-left: auto; }
+.dr-checked { flex-basis: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: #7d7870; }
+
+.dr-none { font-family: 'Libre Baskerville', serif; color: var(--dr-text-muted); line-height: 1.8; padding: 1rem 0 3rem; }
+.dr-footer-note { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--dr-border); font-family: 'Libre Baskerville', serif; font-size: 0.9rem; line-height: 1.8; color: var(--dr-text-muted); }
+.dr-footer-note em { color: var(--dr-text); font-style: italic; }
+
+@media (max-width: 639px) {
+  .dr-bar { top: 56px; }
+  .dr-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .dr-filters select { font-size: 15px; padding: 8px 6px; }
+  .dr-site { margin-left: 0; flex-basis: 100%; }
+}
+</style>
+
+{% comment %} The listings live in _data/directory.yml. Add new ones there, not here. {% endcomment %}
+{% assign all = site.data.directory | sort_natural: "name" %}
+{% assign featured = all | where: "featured", true %}
+{% assign regular = all | where_exp: "b", "b.featured != true" %}
+{% assign listings = featured | concat: regular %}
+{% assign state_list = "" %}{% assign trade_list = "" %}
+{% for b in all %}{% for s in b.states %}{% assign state_list = state_list | append: s | append: "," %}{% endfor %}{% for t in b.trades %}{% assign trade_list = trade_list | append: t | append: "," %}{% endfor %}{% endfor %}
+{% assign states = state_list | split: "," | uniq | sort %}
+{% assign trades = trade_list | split: "," | uniq | sort %}
+
+<div class="dr-wrap">
+
+<div class="dr-hero">
+  <p class="dr-hero__eyebrow">&#9656; Reference</p>
+  <h1 class="dr-hero__title">Supplier Directory</h1>
+  <p class="dr-hero__lead">Supply houses, metal suppliers and duct shops around the Northeast. <em>Every listing was checked on the business's own website</em>, and each one shows the day it was checked. Call ahead before you drive over.</p>
+</div>
+
+<div class="dr-bar" id="dr-bar" hidden>
+  <div class="dr-search">
+    <input type="search" id="dr-q" placeholder="Search name, town or what they carry" aria-label="Search the directory" autocomplete="off">
+    <span class="dr-count" id="dr-count" role="status">{{ listings.size }} listings</span>
+  </div>
+  <div class="dr-filters">
+    <div>
+      <label for="dr-type">Type</label>
+      <select id="dr-type">
+        <option value="">All</option>
+        <option value="distributor">Distributor</option>
+        <option value="supplier">Metal supplier</option>
+        <option value="fabricator">Fabricator</option>
+      </select>
+    </div>
+    <div>
+      <label for="dr-state">State</label>
+      <select id="dr-state">
+        <option value="">All</option>
+        {% for s in states %}{% if s != "" %}<option value="{{ s }}">{{ s }}</option>{% endif %}{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="dr-trade">Trade</label>
+      <select id="dr-trade">
+        <option value="">All</option>
+        {% for t in trades %}{% if t != "" %}<option value="{{ t }}">{{ t }}</option>{% endif %}{% endfor %}
+      </select>
+    </div>
+  </div>
+  <button type="button" class="dr-clear" id="dr-clear" hidden>Clear search and filters</button>
+</div>
+
+<div class="dr-list" id="dr-list">
+{% for b in listings %}
+  {% case b.type %}{% when "distributor" %}{% assign label = "Distributor" %}{% when "supplier" %}{% assign label = "Metal supplier" %}{% when "fabricator" %}{% assign label = "Fabricator" %}{% else %}{% assign label = b.type | capitalize %}{% endcase %}
+  {% assign others = "" %}{% for s in b.states %}{% if s != b.state %}{% if others == "" %}{% assign others = s %}{% else %}{% assign others = others | append: ", " | append: s %}{% endif %}{% endif %}{% endfor %}
+  <article class="dr-card{% if b.featured %} dr-card--featured{% endif %}" data-type="{{ b.type }}" data-states="{{ b.states | join: ' ' }}" data-trades="{{ b.trades | join: '|' }}">
+    <div class="dr-card__top">
+      <h2 class="dr-card__name"><a href="{{ b.website }}" target="_blank" rel="noopener nofollow">{{ b.name | escape }}</a></h2>
+      <span class="dr-type">{% if b.featured %}Featured &middot; {% endif %}{{ label }}</span>
+    </div>
+    <div class="dr-card__where">{{ b.city | escape }}, {{ b.state }}{% if others != "" %} <span>&middot; also in {{ others }}</span>{% endif %}</div>
+    <p class="dr-card__carries">{{ b.carries | escape }}</p>
+    <div class="dr-card__foot">
+      {% for t in b.trades %}<span class="dr-tag">{{ t }}</span>{% endfor %}
+      <a class="dr-site" href="{{ b.website }}" target="_blank" rel="noopener nofollow">Website &rarr;</a>
+      <span class="dr-checked">Checked {{ b.checked | date: "%b %-d, %Y" }}</span>
+    </div>
+  </article>
+{% endfor %}
+</div>
+<p class="dr-none" id="dr-none" hidden>Nothing matches that yet. Try fewer words, or clear the filters to see everything.</p>
+
+<div class="dr-footer-note">
+  <p>Listings are free. This directory is just getting started, so if your supply house or shop belongs here, or a listing is out of date, <em>a way to send it in is coming soon.</em> Being listed here isn't an endorsement, just a place to start looking.</p>
+</div>
+
+</div>
+
+<script>
+(function () {
+  var bar = document.getElementById('dr-bar'), q = document.getElementById('dr-q'),
+      type = document.getElementById('dr-type'), state = document.getElementById('dr-state'),
+      trade = document.getElementById('dr-trade'), count = document.getElementById('dr-count'),
+      none = document.getElementById('dr-none'), clear = document.getElementById('dr-clear'),
+      total = count.textContent;
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  var cards = [].slice.call(document.querySelectorAll('.dr-card')).map(function (el) {
+    return { el: el, text: norm(el.textContent), type: el.dataset.type,
+             states: el.dataset.states.split(' '), trades: el.dataset.trades.split('|') };
+  });
+  bar.hidden = false;
+
+  // Filters live in the address (?type=fabricator&state=NY), so a filtered list can be shared.
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  [[type, 'type'], [state, 'state'], [trade, 'trade']].forEach(function (p) {
+    var v = params.get(p[1]);
+    if (v && [].some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v;
+  });
+
+  function run() {
+    var v = norm(q.value), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!v || c.text.indexOf(v) > -1) &&
+               (!type.value || c.type === type.value) &&
+               (!state.value || c.states.indexOf(state.value) > -1) &&
+               (!trade.value || c.trades.indexOf(trade.value) > -1);
+      c.el.hidden = !ok;
+      if (ok) shown++;
+    });
+    var any = v || type.value || state.value || trade.value;
+    none.hidden = shown > 0;
+    clear.hidden = !any;
+    count.textContent = any ? shown + (shown === 1 ? ' match' : ' matches') : total;
+    var p = new URLSearchParams();
+    if (q.value) p.set('q', q.value);
+    if (type.value) p.set('type', type.value);
+    if (state.value) p.set('state', state.value);
+    if (trade.value) p.set('trade', trade.value);
+    var s = p.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
+  }
+  q.addEventListener('input', run);
+  [type, state, trade].forEach(function (s) { s.addEventListener('change', run); });
+  clear.addEventListener('click', function () { q.value = ''; type.value = ''; state.value = ''; trade.value = ''; run(); q.focus(); });
+  run();
+})();
+</script>
