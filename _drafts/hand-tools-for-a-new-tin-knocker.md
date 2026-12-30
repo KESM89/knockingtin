@@ -1,5 +1,6 @@
 ---
 layout: post
+image: /assets/images/posts/shop-hand-tools.jpg
 title: "Hand Tools for a New Tin Knocker"
 description: "Snips, a hammer, a hand seamer, a folding tool, and something sharp to mark with. What each one does and what to look for."
 category: Tools & Gear
@@ -8,15 +9,17 @@ featured: false
 tags: [hand tools, snips, hammers, field techs]
 ---
 
-You don't need a truck full of tools to start in sheet metal. You need a few good ones, and you need to know what each one is for.
+This is about **hand tools**: the ones you carry, not the ones bolted to the floor. We run larger tools in the shop too, but that's a different post.
 
-In our shop it's mostly **Wiss, Malco, and Midwest**, with some **Milwaukee** mixed in. Those are the brands below.
+You don't need a truck full of hand tools to start in sheet metal. You need a few good ones, and you need to know what each one is for.
+
+For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwaukee** mixed in. Those are the brands below.
 
 *The tool links go to Amazon. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.*
 
-<div class="tip" markdown="1">
-**KEVIN TO FILL IN:** Photo of your own tools on the bench goes here. A worn set beats a new one.
-</div>
+![Sheet metal hand tools on a shop bench: tinner's hammer, long tinner snips, offset aviation snips, hand seamers, scribes, a combination square and a steel rule](/assets/images/posts/shop-hand-tools.jpg){: style="display:block;width:100%;height:auto"}
+
+*Some of the hand tools on the bench at the shop.*
 
 ## Snips: Learn the Colors First
 
@@ -35,6 +38,8 @@ A three-piece set covers all of it:
 
 The other choice is **offset** snips. The handles sit up out of line with the blades, so your hand stays above the sheet on a long cut instead of dragging along the edge. [Midwest's MWT-6510C set](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is an offset left and right pair.
 
+The long pair in the photo are **tinner snips**. They have no compound action, just long blades that make long, straight cuts with fewer bites. [Midwest MWT-127S](https://www.amazon.com/dp/B00OMSVSCA?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a 12-inch pair with forged blades.
+
 Whatever you buy, keep them for sheet metal. Cutting wire, nails, or screws nicks the blades, and a nick shows up in every cut after that.
 
 <div class="tip" markdown="1">
@@ -48,17 +53,19 @@ A setting hammer has a flat, square face on one end and a beveled pein on the ot
 - [Malco setting hammer, 18 oz, vinyl grip](https://www.amazon.com/dp/B00SRSQ2P4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: one-piece forged. It also comes with a [leather grip](https://www.amazon.com/dp/B001QTMZYS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
 - [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: a tinner's hammer with a slot built in for bending over the ends of drive cleats.
 
-A framing hammer is the wrong tool here. The round face leaves half-moon dents in light metal.
+The one in the photo has a round face and a long cross pein. Same idea: one end for flattening, the other for getting into a corner.
 
 <div class="tip" markdown="1">
 **KEVIN TO FILL IN:** What hammer do you use, and how long have you had it?
 </div>
 
-## A Hand Seamer
+## Hand Seamers and Tongs
 
 Hand seamers are wide-jaw pliers for bending an edge, straightening a flange, or closing up something that got bent in the truck.
 
 The [Malco S3R](https://www.amazon.com/dp/B005ZDY5FS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} has 3-inch offset jaws, made for overhead work. The jaws are marked every 1/4 inch up to 1-1/4 inches deep, so you can bend the same flange twice. Malco rates it to 24 gauge galvanized.
+
+The gray-handled pair in the photo are Malco seamer and tongs. The jaws reach 1-1/2 inches deep, a little deeper than the seamer above. The current offset version is the [Malco S11](https://www.amazon.com/dp/B001CJI8OI?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}.
 
 ## A Folding Tool
 
@@ -74,13 +81,11 @@ The [Malco 12F](https://www.amazon.com/dp/B001AMBETS?tag=kraymo-20){:target="_bl
 
 Marker lines are wide and they rub off. A scratched line is thin and stays put.
 
-A plain scratch awl does most of it. For a line that runs parallel to an edge, like a flange, the [Malco A40 scriber](https://www.amazon.com/dp/B003NFAMGQ?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} hooks over the edge and scribes at set depths from 1/8 inch to 1 inch. No measuring at both ends.
+A plain scratch awl does most of it. For a line that runs parallel to an edge, like a flange, use a sliding scribe. The two metal ones in the photo are the [Malco A60](https://www.amazon.com/dp/B003NFOAKU?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} type. Set the depth, lock the knob, and run it down the edge. It goes from 1/4 inch to 12-1/2 inches in 1/8-inch steps, so you aren't measuring at both ends.
+
+Keep a combination square and a long steel rule next to it for everything else.
 
 One caution: a scratch cuts into the zinc. Use it where you're going to cut or bend, not across a face that will show. [Here's why the coating matters](/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/).
-
-## If You Work With Round Pipe
-
-Add a crimper. It shrinks the end of a pipe so it slides inside the next one. The [Malco C5R](https://www.amazon.com/dp/B0002895EW?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is the five-blade version.
 
 ## What I'd Skip
 
@@ -90,7 +95,7 @@ Add a crimper. It shrinks the end of a pipe so it slides inside the next one. Th
 
 ## Where to Start
 
-If you're buying one thing at a time, go in this order: snips, hammer, hand seamer. Add the awl right away, because it costs the least. The folding tool and crimper can wait until the work calls for them.
+If you're buying one thing at a time, go in this order: snips, hammer, hand seamer. Add the awl right away, because it costs the least. The folding tool, scribe, and tongs can wait until the work calls for them.
 
 <div class="tip" markdown="1">
 **KEVIN TO FILL IN:** Is that the order you'd tell a new hire? Change it if not.
