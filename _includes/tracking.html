@@ -1,0 +1,62 @@
+{% comment %}
+  Visitor and click counting with GoatCounter (no cookies).
+  Off until `goatcounter` in _config.yml holds the site's GoatCounter code.
+  Amazon and K&E links are picked up by address, so new posts need no extra markup.
+{% endcomment %}
+{% if site.goatcounter and site.goatcounter != "" %}
+<script>
+  (function() {
+    var waiting = [];
+
+    function clean(text) {
+      return (text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    }
+
+    // Same product, same name, whichever of its buttons on the page was clicked.
+    function amazonEvent(link, url) {
+      var item = url.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+      var id = item ? item[1] : (url.searchParams.get('k') || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      var first = Array.prototype.find.call(document.links, function(a) { return a.href === link.href; }) || link;
+      var book = first.closest('.rl-book');
+      var bookTitle = book && book.querySelector('.rl-book__title');
+      var label = clean(first.getAttribute('aria-label') || first.textContent);
+      return {
+        name: 'amazon-' + id,
+        title: 'Amazon: ' + (bookTitle ? clean(bookTitle.textContent) + ' (' + label + ')' : label)
+      };
+    }
+
+    function shopEvent(url) {
+      return url.pathname.indexOf('/knocking-tin-quote') === 0
+        ? { name: 'shop-quote-form', title: 'K&E: quote form' }
+        : { name: 'shop-website', title: 'K&E: shop website' };
+    }
+
+    function send(hit) {
+      window.goatcounter.count({
+        path: function(page) { return hit.name + ' ' + page; },
+        title: hit.title,
+        event: true
+      });
+    }
+
+    function onClick(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var link = e.target.closest && e.target.closest('a[href]');
+      if (!link) return;
+      var host = link.hostname.replace(/^www\./, '');
+      var hit;
+      if (host === 'amazon.com' || host === 'amzn.to') hit = amazonEvent(link, new URL(link.href));
+      else if (host === 'kesheetmetal.com') hit = shopEvent(new URL(link.href));
+      else return;
+      if (window.goatcounter && window.goatcounter.count) send(hit);
+      else waiting.push(hit);
+    }
+
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+    window.ktTrackingReady = function() { waiting.splice(0).forEach(send); };
+  })();
+</script>
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="ktTrackingReady()"></script>
+{% endif %}
