@@ -41,6 +41,8 @@ description: "Order a duct transition from your phone. Asks for the same measure
 .tr .opts input{width:18px;height:18px;accent-color:#c8912a;flex:none;margin:0}
 .tr .off .opts{flex-wrap:nowrap;gap:6px}
 .tr .off .opts label{padding:8px;gap:6px;font-size:14px;flex:1;justify-content:center}
+.tr .off.auto input[type=text]{border-style:dashed;border-color:#4e8fb5}
+.tr .off.auto .opts label:has(input:checked){border-style:dashed;border-color:#4e8fb5}
 .tr fieldset.pick{border:0;padding:0;margin:0 0 18px}
 .tr fieldset.pick legend{font-weight:500;padding:0;margin-bottom:7px}
 .tr .msg{border-left:3px solid var(--border);background:var(--bg);border-radius:4px;padding:10px 12px;font-size:14.5px;margin-top:12px;color:var(--mute)}
@@ -117,7 +119,7 @@ description: "Order a duct transition from your phone. Asks for the same measure
   <div class="blk">
     <h2>Offsets, looking down</h2>
     <svg class="fig" viewBox="0 -14 347 268" role="img" aria-label="Looking down at both openings, with the front at the bottom where you stand. The solid outline is the existing duct and the dashed outline is the new unit. Each offset is the distance between their edges on that side."><defs><marker id="arr2" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 1L10 5L0 9z" fill="#ede8df"/></marker></defs><rect x="94" y="52" width="147.0" height="118.0" fill="#2e3135" stroke="#ede8df" stroke-width="2.4"/><rect x="112" y="42" width="120.0" height="108.0" fill="none" stroke="#ede8df" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="78" y1="96.0" x2="94" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="128" y1="96.0" x2="112" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="216.0" y1="96.0" x2="232.0" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="257.0" y1="96.0" x2="241.0" y2="96.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="26" x2="172.0" y2="42" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="68" x2="172.0" y2="52" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="134.0" x2="172.0" y2="150.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><line x1="172.0" y1="186.0" x2="172.0" y2="170.0" stroke="#ede8df" stroke-width="1.3" marker-end="url(#arr2)"/><text x="72.0" y="100.0" text-anchor="end" font-size="12" fill="#ede8df" font-weight="700" >LEFT</text><text x="263.0" y="100.0" text-anchor="start" font-size="12" fill="#ede8df" font-weight="700" >RIGHT</text><text x="172.0" y="21.0" text-anchor="middle" font-size="12" fill="#ede8df" font-weight="700" >BACK</text><text x="172.0" y="201.0" text-anchor="middle" font-size="12" fill="#ede8df" font-weight="700" >FRONT: STAND HERE</text><line x1="261.0" y1="164.0" x2="281.0" y2="164.0" stroke="#ede8df" stroke-width="2.4"/><text x="286.0" y="168.0" text-anchor="start" font-size="9.5" fill="#ede8df" font-weight="500" >Existing duct</text><line x1="261.0" y1="180.0" x2="281.0" y2="180.0" stroke="#ede8df" stroke-width="1.5" stroke-dasharray="6 4"/><text x="286.0" y="184.0" text-anchor="start" font-size="9.5" fill="#ede8df" font-weight="500" >New unit</text></svg>
-    <p style="margin:0 0 12px;font-weight:500">On each side, the existing duct is this far outside or inside the new unit:</p>
+    <p style="margin:0 0 12px;font-weight:500">On each side, the existing duct is this far outside or inside the new unit. Only got one side? Fill in the sizes and that side, and the opposite side gets worked out for you.</p>
     <div class="off" role="group" aria-label="Left offset"><label class="side" for="oLeft">Left</label><input type="text" class="num" id="oLeft"><em>in.</em><div class="opts"><label><input type="radio" name="dLeft" value="outside">outside</label><label><input type="radio" name="dLeft" value="inside">inside</label><label><input type="radio" name="dLeft" value="even">even</label></div></div>
     <div class="off" role="group" aria-label="Right offset"><label class="side" for="oRight">Right</label><input type="text" class="num" id="oRight"><em>in.</em><div class="opts"><label><input type="radio" name="dRight" value="outside">outside</label><label><input type="radio" name="dRight" value="inside">inside</label><label><input type="radio" name="dRight" value="even">even</label></div></div>
     <div class="off" role="group" aria-label="Front offset"><label class="side" for="oFront">Front</label><input type="text" class="num" id="oFront"><em>in.</em><div class="opts"><label><input type="radio" name="dFront" value="outside">outside</label><label><input type="radio" name="dFront" value="inside">inside</label><label><input type="radio" name="dFront" value="even">even</label></div></div>
@@ -213,6 +215,27 @@ function offset(side) {
   return dir ? { v: dir === 'outside' ? x : -x } : { v: null, why: 'outside or inside?', amount: x };
 }
 
+// Sides the form worked out from the sizes and the opposite side, not measured by the tech
+const auto = new Set();
+const radio = (s, v) => form.querySelector(`input[name="d${s}"][value="${v}"]`);
+function setSide(s, x) {
+  $('o' + s).value = x == null ? '' : Math.abs(x) < .005 ? '0' : tape(Math.abs(x)).replace('"', '');
+  const dir = x == null ? '' : Math.abs(x) < .005 ? 'even' : x > 0 ? 'outside' : 'inside';
+  for (const v of ['outside', 'inside', 'even']) radio(s, v).checked = v === dir;
+}
+// Left + Right = line 3 minus line 1, Front + Back = line 4 minus line 2. `typing` is the side being edited, left alone.
+function workOut(typing) {
+  for (const [a, b, big, small] of [['Left', 'Right', 'm3', 'm1'], ['Front', 'Back', 'm4', 'm2']]) {
+    const diff = inch(val(big)) > 0 && inch(val(small)) > 0 ? inch(val(big)) - inch(val(small)) : null;
+    for (const [from, to] of [[a, b], [b, a]]) {
+      if (to === typing || auto.has(from) || !(auto.has(to) || (!val('o' + to) && !pick('d' + to)))) continue;
+      const x = diff == null ? null : offset(from).v;
+      if (x != null) { setSide(to, diff - x); auto.add(to); }
+      else if (auto.delete(to)) setSide(to, null);
+    }
+  }
+}
+
 function read() {
   const d = { size: {}, off: {} };
   for (const k of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) d.size[k] = inch(val(k));
@@ -245,6 +268,7 @@ function build() {
 
   for (const el of form.querySelectorAll('.num')) {
     const bad = Number.isNaN(inch(el.value));
+    if (el.id[0] === 'o') el.closest('.off').classList.toggle('auto', auto.has(el.id.slice(1)));
     el.classList.toggle('bad', bad);
     el.setAttribute('aria-invalid', bad);
   }
@@ -259,13 +283,16 @@ function build() {
   for (const p of d.pairs) {
     if (p.want == null) continue;
     const name = `${p.a} + ${p.b}`, rule = `line ${p.L} minus line ${p.l}`;
-    if (p.ok) chk.push(`${name} = ${plus(p.va + p.vb)}, same as ${rule}. Good.`);
+    if (p.ok && (auto.has(p.a) || auto.has(p.b))) {
+      const s = auto.has(p.a) ? p.a : p.b;
+      chk.push(`${s} worked out to ${signed0(d.off[s].v)} from the sizes. If you can reach it, measure it to be sure.`);
+    } else if (p.ok) chk.push(`${name} = ${plus(p.va + p.vb)}, same as ${rule}. Good.`);
     else if (p.ok === false) bad.push(`${name} = ${plus(p.va + p.vb)}, but ${rule} = ${plus(p.want)}. Measure again before you leave.`);
     else if (p.va != null) chk.push(`${p.b} should come out ${signed(p.want - p.va)}. Measure it to be sure.`);
     else if (p.vb != null) chk.push(`${p.a} should come out ${signed(p.want - p.vb)}. Measure it to be sure.`);
   }
-  const both = d.pairs.every(p => p.ok);
-  lines($('off-msg'), bad.length ? 'warn' : both ? 'ok' : '', bad.concat(chk).length ? bad.concat(chk)
+  const both = d.pairs.every(p => p.ok), measured = both && !auto.size;
+  lines($('off-msg'), bad.length ? 'warn' : measured ? 'ok' : '', bad.concat(chk).length ? bad.concat(chk)
     : ['Check before you leave. Count outside as plus and inside as minus. Left + Right should equal line 3 minus line 1. Front + Back should equal line 4 minus line 2.']);
 
   const need = Object.keys(SIZE).filter(k => !d.has(k)).map(k => SIZE[k]);
@@ -300,8 +327,8 @@ function build() {
     '5 Clear gap: ' + size('m5'),
     '6 Height with top overlap: ' + (size('m6') || 'left blank'), '',
     'OFFSETS (existing duct compared to new unit, facing the front)',
-    ...SIDES.map(s => `${s}: ${offText(s)}`),
-    ...(bad.length ? ['CHECK: ' + bad.map(b => b.replace(' Measure again before you leave.', '')).join(' ')] : both ? ['Offsets add up to the sizes.'] : []), '',
+    ...SIDES.map(s => `${s}: ${offText(s)}${auto.has(s) ? ' (worked out, not measured)' : ''}`),
+    ...(bad.length ? ['CHECK: ' + bad.map(b => b.replace(' Measure again before you leave.', '')).join(' ')] : measured ? ['Offsets add up to the sizes.'] : []), '',
     'CONNECTIONS AND METAL',
     'Bottom, at the unit: ' + d.bottom, 'Top, at the duct: ' + d.top, 'Metal: ' + d.metal,
     'Quantity: ' + (d.qty || (val('qty') ? val('qty') + ' (check)' : '')),
@@ -409,7 +436,10 @@ form.addEventListener('input', e => {
     const num = $('o' + m[1]), even = form.querySelector(`input[name="d${m[1]}"][value="even"]`);
     if (e.target.type === 'radio') { if (even.checked) num.value = '0'; else if (inch(num.value) === 0) num.value = ''; }
     else if (inch(num.value) > 0) even.checked = false;
+    // Changing a worked-out side makes it the tech's own number
+    if (auto.delete(m[1]) && !num.value.trim() && e.target.type !== 'radio') setSide(m[1], null);
   }
+  workOut(m && m[1]);
   build();
 });
 form.addEventListener('submit', e => e.preventDefault());
@@ -421,7 +451,7 @@ $('copy').addEventListener('click', async () => {
 $('print').addEventListener('click', () => window.print());
 $('clear').addEventListener('click', () => { $('conf').hidden = false; });
 $('no').addEventListener('click', () => { $('conf').hidden = true; });
-$('yes').addEventListener('click', () => { form.reset(); $('conf').hidden = true; say(''); build(); });
+$('yes').addEventListener('click', () => { form.reset(); auto.clear(); $('conf').hidden = true; say(''); build(); });
 window.addEventListener('beforeprint', () => { C = LIGHT; draw(read()); });
 window.addEventListener('afterprint', () => { C = DARK; draw(read()); });
 window.addEventListener('resize', () => draw(read()));
