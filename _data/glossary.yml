@@ -1,0 +1,783 @@
+# Words for /glossary/
+# To add one, copy an entry, paste it anywhere and change it. The page puts the words in
+# alphabetical order and turns on the letter by itself. Keep the spacing at the start of each
+# line the same as the entries around it.
+#   term = the word itself (keep it in quotes)
+#   also = other names for it. The search box looks here too. Leave out if none.
+#   def  = the definition. <strong> makes the key point stand out.
+#   note = the small shop note under it. Leave out if none.
+#   more = links to a post, tool or drawing. Leave out if none.
+# To link to another word: <a href="#drive-cleat">drive cleat</a>
+
+- term: "A-Coil"
+  also: "cased coil, evaporator coil"
+  def: >-
+    The indoor cooling coil, shaped like an A, that sits on top of the furnace or inside an air
+    handler. <strong>It takes up height the plenum would have used.</strong>
+  note: >-
+    If a coil is going on now or later, tell the shop before the plenum gets built.
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Access Door"
+  def: >-
+    A removable or hinged panel in the duct that lets you reach a damper, coil or smoke detector.
+    <strong>Plan it before the duct goes up</strong>, while the flat side is still easy to cut.
+
+- term: "Air Handler"
+  also: "AHU"
+  def: >-
+    A cabinet with a blower, and usually a coil, that moves air through the duct system. Unlike a
+    furnace, it has no burner.
+
+- term: "Aluminum"
+  def: >-
+    Used for damp, corrosive or lightweight jobs. <strong>It is called out by decimal thickness, not
+    steel gauge</strong>: .040" and .050" are the two on our request form.
+  note: >-
+    The same gauge number is a different thickness in aluminum than in steel. Use the decimal.
+
+- term: "Aspect Ratio"
+  def: >-
+    The ratio of a rectangular duct's width to its height — a 24"×12" duct has a 2:1 aspect ratio.
+    <strong>Keep it at 4:1 or below</strong> whenever you can. High aspect ratios increase surface
+    area relative to the cross-section, driving up friction loss and material cost. A lot of
+    coordination problems on job sites get solved by someone agreeing to flip the duct.
+
+- term: "Aviation Snips"
+  also: "tin snips"
+  def: >-
+    Short snips with compound linkage for curves and tight spots. <strong>Red cuts straight and
+    left, green cuts straight and right, yellow cuts straight.</strong> The color is about which way
+    the cut turns, not which hand you use.
+  more: >-
+    <a href="/blog/2026/12/29/sheet-metal-hand-tools-starter-bag/">What goes in a starter bag</a>
+
+- term: "Bend to Bend"
+  def: >-
+    The length of a slip-and-drive section, measured between the bend lines on the drive sides.
+    <strong>This is the number to give the shop.</strong> Leave out the metal folded back for the
+    drive tabs, because the shop adds it.
+  more: >-
+    <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a>
+
+- term: "Blank"
+  also: "flat"
+  def: >-
+    A flat piece cut to size, before any bending or seaming.
+  more: >-
+    <a href="/drawings/#flat-to-finished">From flat sheet to finished piece</a>
+
+- term: "Body Hammer"
+  def: >-
+    An auto body hammer with a wide round face. The hit spreads over more area than a tinner's
+    hammer, so it is <strong>less likely to leave a mark</strong>.
+  more: >-
+    <a href="/blog/2026/12/29/sheet-metal-hand-tools-starter-bag/">What goes in a starter bag</a>
+
+- term: "Boot"
+  also: "register boot, return air boot, shoe"
+  def: >-
+    A fitting at the end of a run. A register boot changes from the duct to the floor, wall or
+    ceiling opening. A return air boot turns the <a href="#return-drop">return drop</a> into the
+    side of the furnace, often with the filter rack built in.
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Brake"
+  also: "box & pan brake, finger brake, press brake"
+  def: >-
+    A machine used to make straight bends in sheet metal. The cornice brake bends the full length of
+    the sheet in one operation. A box-and-pan brake uses removable fingers so you can bend the sides
+    of a box without hitting already-bent material. <strong>Most custom HVAC work still gets shaped
+    on a cornice brake</strong> — fast and requiring little setup for standard ductwork.
+
+- term: "Branch"
+  also: "run, runout"
+  def: >-
+    A smaller duct that comes off the <a href="#trunk">trunk</a> to feed one room or area.
+
+- term: "Bullhead Tee"
+  def: >-
+    A tee where the air comes in the stem and hits a flat wall before splitting left and right.
+    <strong>Noisy and hard on static pressure.</strong> Use a <a href="#radius-tee">radius tee</a>
+    or turning vanes when you have the room.
+
+- term: "Button Punch Snap Lock"
+  def: >-
+    A longitudinal seam for rectangular duct. One edge is formed into a pocket and the other gets a
+    row of raised dimples, the button punches. Push the edge in and the dimples catch and hold it.
+    <strong>Faster to close than a Pittsburgh because there is nothing to hammer over</strong>, but
+    it is meant for smaller, lower-pressure duct.
+  note: >-
+    Round pipe has its own <a href="#snap-lock">snap lock</a> seam. Same idea, different profile.
+
+- term: "Cabinet Size"
+  also: "A, B, C, D cabinet"
+  def: >-
+    Furnace makers often use a letter for cabinet width. <strong>Typical widths are A 14" to 14½", B
+    17½", C 21" and D 24½".</strong> The supply opening is smaller than the cabinet, so order from
+    the spec sheet and not the letter.
+  more: >-
+    <a href="/tools/plenum-spec-finder/">Plenum spec finder</a>
+
+- term: "CFM"
+  also: "cubic feet per minute"
+  def: >-
+    The standard unit of airflow volume in HVAC. Every duct, fitting, and piece of equipment is
+    ultimately sized to move a certain number of CFM. <strong>Velocity (FPM) × duct area (sq ft) =
+    CFM.</strong>
+
+- term: "Cheek"
+  def: >-
+    The flat side panels of a rectangular elbow — the two faces that show the shape of the turn when
+    you look at the fitting from the side. Typically the largest panels on the fitting and
+    <strong>carry the reinforcement</strong> on larger elbows.
+  note: >-
+    Throat, heel, and two cheeks — that's your elbow.
+
+- term: "Coil Stock"
+  also: "coil"
+  def: >-
+    Sheet metal that comes on a roll and gets fed into the machines. Sheet stock is the flat
+    version, usually 4x8 or 4x10. Same metal, different form.
+  more: >-
+    <a href="/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/">Coil vs. sheet</a>
+
+- term: "Collar"
+  also: "takeoff collar, spin-in collar"
+  def: >-
+    A short fitting connecting a round branch duct to a main trunk. Can be a simple flanged hole, a
+    stamped spin-in, or a fully fabricated saddle collar. <strong>Spin-ins are faster to install;
+    fabricated collars are more structurally sound</strong> in high-velocity systems. On a furnace,
+    the collar is the raised flange around the opening that the plenum or transition sits on.
+
+- term: "Crimp"
+  def: >-
+    Small ridges squeezed into the end of round pipe so it fits inside the next piece. <strong>On
+    air duct, the crimped end points the way the air is going.</strong>
+
+- term: "Cross-Break"
+  also: "X-break"
+  def: >-
+    A shallow X bent corner to corner across a flat panel to stiffen it. <strong>It keeps wide duct
+    from popping</strong> when the blower starts and stops. Beading does the same job with ridges
+    rolled into the sheet.
+  note: >-
+    That popping is called <a href="#oil-canning">oil canning</a>.
+
+- term: "Damper"
+  also: "volume damper, balancing damper"
+  def: >-
+    A blade inside the duct that controls airflow. A volume damper is set by hand to balance the
+    system. Fire dampers close to stop fire from spreading, and zone dampers open and close with a
+    thermostat.
+
+- term: "Diffuser"
+  def: >-
+    An outlet with shaped vanes that spreads supply air in several directions, usually in a ceiling.
+    Compare <a href="#register">register</a> and <a href="#grille">grille</a>.
+
+- term: "Dovetail"
+  also: "dovetail seam"
+  def: >-
+    A way to attach a round collar to flat metal. Cut slits around the end, bend every other tab
+    out, drop it in the hole, then bend the rest over from inside. <strong>No machine
+    needed.</strong>
+
+- term: "Drive Cleat"
+  also: "drive, plain drive, hemmed drive"
+  def: >-
+    A flat strip of sheet metal with both long edges folded over, used to lock two duct sections
+    together. It slides over the <a href="#drive-tab">drive tabs</a> on both sections, gets hammered
+    on, and the ends are bent over at the corners. <strong>Drives go on the two shorter sides of the
+    joint; S-cleats go on the two longer sides.</strong>
+  note: >-
+    Half of every slip-and-drive connection. The other half is the S-cleat.
+  more: >-
+    <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a>
+
+- term: "Drive Tab"
+  def: >-
+    The edge on each drive side of a duct section, folded back 180° so the <a
+    href="#drive-cleat">drive cleat</a> has something to grab. <strong>Ours are ½".</strong> Your
+    tape stops at the bend, not at the edge of the metal.
+  more: >-
+    <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a>
+
+- term: "Duct Board"
+  also: "fiberglass duct board"
+  def: >-
+    Rigid fiberglass board with a foil face, cut and folded into duct. It is the duct and the
+    insulation in one. Not the same as <a href="#duct-liner">duct liner</a>, which goes inside metal
+    duct.
+
+- term: "Duct Liner"
+  also: "internal insulation, black board"
+  def: >-
+    Fiberglass insulation, in blanket or board, glued or mechanically fastened to the inside of
+    metal duct. Provides thermal insulation and acoustic absorption. <strong>A 12"×12" duct lined
+    with 1" liner has an effective airway of 10"×10"</strong> — liner must be accounted for in
+    sizing.
+  note: >-
+    Plans usually show the clear inside size, so the metal gets made bigger to fit the liner. When
+    you order lined duct, say which one you are giving: metal size or clear inside.
+
+- term: "Duct Wrap"
+  also: "external insulation"
+  def: >-
+    Fiberglass blanket with a foil or vinyl face, wrapped around the outside of the duct. It
+    insulates and helps keep cold duct from sweating. It does not quiet the air the way liner does.
+
+- term: "Edge Gap"
+  also: "offset per side"
+  def: >-
+    How far one edge of the top opening sits outside or inside the same edge of the bottom opening.
+    <strong>Our transition form takes one for each side: plus if the top duct sticks out, minus if
+    the bottom does.</strong>
+  more: >-
+    <a href="/tools/transition-request/">Transition request form</a>
+
+- term: "Elbow"
+  also: "90, ell"
+  def: >-
+    A fitting that turns the duct. A radius elbow curves. A square elbow has sharp corners and
+    should have <a href="#turning-vanes">turning vanes</a>. The parts are the <a
+    href="#throat">throat</a>, the <a href="#heel">heel</a> and two <a href="#cheek">cheeks</a>.
+
+- term: "End Cap"
+  also: "cap, snap cap"
+  def: >-
+    A flat piece that closes the end of a duct or an opening you no longer need. A snap cap pushes
+    into the end of a plenum and locks.
+  more: >-
+    <a href="/drawings/#what-we-make">See the shop drawings</a>
+
+- term: "Equal Friction Method"
+  def: >-
+    A duct sizing approach where every section is designed to the same friction rate — typically
+    0.1" WG per 100 feet. By holding friction rate constant, the system tends toward natural
+    balance. <strong>The most commonly used method for commercial HVAC</strong> and the basis for
+    most duct sizing calculators.
+  more: >-
+    <a href="/tools/duct-sizing/">Duct sizing calculator</a>
+
+- term: "Equivalent Length"
+  def: >-
+    Expressing the pressure drop through a fitting as a length of straight duct that would produce
+    the same loss. A 90° elbow might have an equivalent length of 30 feet. <strong>Used in duct
+    design to account for fitting losses without calculating each one separately.</strong> ACCA
+    Manual D lists equivalent lengths for common residential fittings. ASHRAE and SMACNA publish
+    loss coefficients, which do the same job a different way.
+
+- term: "External Static Pressure"
+  also: "ESP"
+  def: >-
+    The static pressure a fan or air handler must overcome — everything outside the unit: ductwork,
+    fittings, dampers, diffusers, filters, and coils. <strong>Equipment is rated for a specific ESP;
+    exceeding it reduces airflow.</strong>
+
+- term: "Filter Rack"
+  also: "filter frame"
+  def: >-
+    A frame that holds the filter where return air enters the furnace. <strong>Give the shop the
+    filter size and thickness</strong>: 1", 2" or 4".
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Flange"
+  def: >-
+    An edge bent out or in, usually at 90°, so a piece can sit on, screw to or seal against
+    something. See <a href="#inside-flange">inside flange</a> and <a href="#outside-flange">outside
+    flange</a>.
+  note: >-
+    "Flanged" alone is not enough on an order. Say which way it bends and how wide.
+
+- term: "Flat Oval Duct"
+  def: >-
+    A duct profile with two flat parallel sides connected by semicircular ends — a round duct
+    compressed in one dimension. Fits under a ceiling where round will not, and gives you a cleaner
+    look than rectangular on exposed work. <strong>More efficient than rectangular, less so than
+    round.</strong>
+
+- term: "Flat Pattern"
+  also: "stretch-out, layout"
+  def: >-
+    The shape of a fitting laid out flat, including the extra metal for seams and flanges.
+  more: >-
+    <a href="/drawings/#flat-to-finished">See a transition laid out flat</a>
+
+- term: "Flex Duct"
+  also: "flex"
+  def: >-
+    Round duct made of plastic film over a wire coil, with insulation and an outer jacket.
+    <strong>Pull it tight and support it.</strong> Slack, sagging or kinked flex chokes the airflow.
+
+- term: "Flexible Connector"
+  also: "canvas connector, canvas"
+  def: >-
+    A short strip of fabric between two metal edges, installed between the equipment and the duct so
+    blower vibration does not travel down the metal.
+
+- term: "Friction Rate"
+  also: "friction loss per 100 feet"
+  def: >-
+    Pressure drop per 100 linear feet of straight duct, in inches of water gauge. The standard
+    design friction rate for most commercial supply duct is <strong>0.1" WG per 100 feet.</strong>
+    Higher friction rates mean smaller duct and faster air; lower rates mean larger duct and quieter
+    delivery.
+  more: >-
+    <a href="/tools/duct-sizing/">Duct sizing calculator</a>
+
+- term: "Galvanized Steel"
+  also: "G60, G90"
+  def: >-
+    The standard material for HVAC ductwork — steel sheet with a zinc coating applied by
+    hot-dipping. The G designation indicates coating weight: <strong>G90 has more zinc and better
+    corrosion resistance than G60.</strong> We use G90 as our default. Welding or torch-cutting
+    galvanized burns off the zinc and makes toxic fumes, so grind it back and ventilate.
+  more: >-
+    <a href="/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/">Why we use G90</a>
+
+- term: "Gauge"
+  also: "sheet gauge, ga."
+  def: >-
+    A number indicating sheet metal thickness — counterintuitively, <strong>higher gauge numbers
+    mean thinner material.</strong> Measured on the base steel, 26 gauge (0.0179") is standard for
+    most low-pressure residential duct. 24 gauge (0.0239") is used for larger or higher-pressure
+    applications. SMACNA tables specify minimum gauges by duct width and pressure class.
+  note: >-
+    When someone says "go heavier," they mean a lower gauge number.
+  more: >-
+    <a href="/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/">What the numbers on your sheet
+    metal mean</a>
+
+- term: "Grille"
+  def: >-
+    A cover over an opening with no damper behind it. Used mostly on returns. Add a damper and it is
+    a <a href="#register">register</a>.
+
+- term: "Hand Seamer"
+  also: "hand tongs, seamers"
+  def: >-
+    Wide-jaw pliers for bending an edge or straightening a flange by hand.
+  more: >-
+    <a href="/blog/2026/12/29/sheet-metal-hand-tools-starter-bag/">What goes in a starter bag</a>
+
+- term: "Hanger"
+  also: "strap, trapeze"
+  def: >-
+    What holds the duct up: metal strap, or threaded rod with angle or strut under the duct. Bigger
+    and heavier duct needs closer spacing.
+
+- term: "Heel"
+  def: >-
+    The outer radius of a rectangular elbow — the long way around the turn, opposite the throat. On
+    a radius elbow <strong>the heel radius is the throat radius plus the width of the duct</strong>:
+    an 8" duct with a 4" throat has a 12" heel. On a square elbow, the heel is a straight corner
+    with no radius.
+  more: >-
+    <a href="/drawings/#what-we-make">See a 4" throat and 12" heel on the radius tee</a>
+
+- term: "Hem"
+  def: >-
+    A fold made by bending the edge of sheet metal back on itself, creating a doubled-over edge.
+    Used to eliminate raw sharp edges, add stiffness, or create a receiver for a seam. <strong>A
+    single hem folds once; a double hem folds twice.</strong> Hem widths are typically 3/16" to 3/8"
+    depending on gauge and application.
+
+- term: "Highboy"
+  def: >-
+    A tall, narrow furnace with the supply on top and the return in the side or bottom. Compare <a
+    href="#lowboy">lowboy</a>.
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Inside Flange"
+  def: >-
+    A flange that folds inward. On our transition form it is 1" and the piece slides inside the
+    existing duct.
+  more: >-
+    <a href="/blog/2026/02/28/how-to-order-a-transition/">How to order a transition</a>
+
+- term: "Liner"
+  def: >-
+    See <a href="#duct-liner">duct liner</a>. In shop conversation "liner" almost always means the
+    insulation on the inside. Insulation on the outside is <a href="#duct-wrap">duct wrap</a>.
+
+- term: "Lock Former"
+  also: "lockformer, Pittsburgh machine"
+  def: >-
+    The roll-forming machine that shapes edges for seams, such as the pocket for a <a
+    href="#pittsburgh-seam">Pittsburgh</a>.
+
+- term: "Longitudinal Seam"
+  def: >-
+    The seam that runs the length of a duct section, closing the sheet into a tube or box. On
+    rectangular duct this is typically a <strong>Pittsburgh seam</strong> or a <a
+    href="#button-punch-snap-lock">button punch snap lock</a>. On round duct it is a snap lock or a
+    spiral seam. The joint between two sections is a different thing, the <a
+    href="#transverse-joint">transverse joint</a>.
+
+- term: "Lowboy"
+  def: >-
+    A short, wide furnace, often oil, with <strong>the supply and return both on top</strong>.
+    Swapping one for a <a href="#highboy">highboy</a> means new metal on both sides, because the
+    return has to come down to the side or bottom of the new furnace.
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Manual D"
+  def: >-
+    The ACCA standard for sizing residential duct. Manual J figures how much heating and cooling the
+    house needs, Manual S picks the equipment, and Manual D sizes the duct.
+  more: >-
+    <a href="/tools/duct-sizing/">Duct sizing calculator</a>
+
+- term: "Mastic"
+  def: >-
+    A thick, paste-like sealant used to air-seal duct joints and seams. Applied by brush or glove
+    over the connection and embedded in mesh tape on larger gaps. <strong>The way we recommend
+    sealing duct.</strong> Ordinary cloth duct tape dries out and lets go with heat. Look for mastic
+    listed to UL 181.
+  note: >-
+    If a building inspector is watching, use mastic. If the customer is watching, use mastic. Use
+    mastic.
+
+- term: "Notch"
+  def: >-
+    A cut taken out of a corner or edge so the metal can fold without bunching up. Miss one and the
+    corner will not close.
+
+- term: "Offset"
+  def: >-
+    A fitting that shifts the centerline of the duct in one or two planes without changing size or
+    direction of travel. Used to route around structural members, pipes, or other obstructions.
+    <strong>Offsets are one of the most commonly custom-fabricated fittings</strong> because the
+    specific dimensions rarely match a catalog item.
+  more: >-
+    <a href="/blog/2026/12/09/how-to-measure-an-offset-furnace-transition/">How to measure an offset
+    furnace transition</a>
+
+- term: "Offset Transition"
+  def: >-
+    A <a href="#transition">transition</a> where the two openings do not line up on center.
+    <strong>The shop needs to know how far each edge is off and which way</strong>, not just "offset
+    two inches."
+  more: >-
+    <a href="/blog/2026/12/09/how-to-measure-an-offset-furnace-transition/">How to measure an offset
+    furnace transition</a>
+
+- term: "Oil Canning"
+  also: "popping"
+  def: >-
+    The pop or boom a flat panel makes when pressure pushes it in and out. Heavier gauge, a <a
+    href="#cross-break">cross-break</a> or beading takes care of it.
+
+- term: "Outside Flange"
+  def: >-
+    A flange that folds outward. On our transition form it is 1", for when the piece has to sit
+    outside the existing opening.
+  more: >-
+    <a href="/blog/2026/02/28/how-to-order-a-transition/">How to order a transition</a>
+
+- term: "Panned Return"
+  also: "joist pan, panned joist"
+  def: >-
+    A return made by nailing sheet metal across the bottom of floor joists and using the space
+    between them as duct. <strong>Common in older houses, and hard to seal.</strong> A real metal
+    return is the better job.
+
+- term: "Pein"
+  also: "peen"
+  def: >-
+    The end of a hammer head opposite the face. On a tinner's hammer it is a wedge for tucking down
+    edges the face cannot reach.
+
+- term: "Pittsburgh Seam"
+  also: "Pittsburgh lock, Pitts"
+  def: >-
+    The standard longitudinal seam for rectangular sheet metal duct. One edge forms a pocket; the
+    adjacent edge is driven in and hammered flat. <strong>Produces a mechanically interlocked,
+    air-resistant seam</strong> without fasteners.
+  note: >-
+    The machine that forms the pocket is called a Pittsburgh machine, or just "the Pitts."
+  more: >-
+    <a href="/blog/2026/03/12/pittsburgh-seam/">Why the Pittsburgh seam is still king</a>
+
+- term: "Plenum"
+  def: >-
+    A chamber or box that collects or distributes air before it enters or exits the duct system. A
+    supply plenum sits on top of the furnace; a return plenum collects air from multiple return
+    grilles. <strong>Plenums operate at lower velocity than branch ducts</strong> and are typically
+    fabricated from heavier gauge.
+  more: >-
+    <a href="/drawings/#what-we-make">Plenum shop drawings</a>
+
+- term: "Plenum Bend"
+  def: >-
+    A folded flange that sits over the furnace collar. <strong>The most common bottom connection on
+    a furnace transition.</strong>
+  more: >-
+    <a href="/blog/2026/02/28/how-to-order-a-transition/">How to order a transition</a>
+
+- term: "Pressure Class"
+  def: >-
+    A SMACNA classification determining minimum construction requirements based on operating static
+    pressure. Common classes are ½", 1", 2", 3", 4", and 6" WG. <strong>Most residential and light
+    commercial duct is ½" or 1" pressure class.</strong>
+
+- term: "Radius Tee"
+  def: >-
+    One duct that splits into two curved runs going opposite ways, so the air follows a curve
+    instead of hitting a flat wall.
+  more: >-
+    <a href="/drawings/#what-we-make">See the shop drawings</a>
+
+- term: "Raw Edge"
+  also: "raw end"
+  def: >-
+    An end with no flange, hem or cleat formed on it. Just cut metal.
+  note: >-
+    If you order an end raw, plan how it is going to attach.
+
+- term: "Register"
+  def: >-
+    A grille with a damper behind it, so you can adjust the air or shut it off.
+
+- term: "Reinforcement"
+  also: "cross-breaking, tie rod, standing seam"
+  def: >-
+    Methods used to stiffen duct panels against pressure-induced deflection. Cross-breaking
+    (diagonal creases) adds rigidity by triangulating the surface. Hat channels, angle iron, and tie
+    rods are used on larger duct. <strong>SMACNA tables specify reinforcement type and spacing by
+    duct width and pressure class.</strong>
+
+- term: "Return"
+  also: "return air, RA"
+  def: >-
+    The side of the system that pulls air from the house back to the equipment. It runs under
+    negative pressure, so <strong>leaks pull in air from the basement or attic</strong>.
+
+- term: "Return Drop"
+  def: >-
+    The vertical duct that brings return air down from the return trunk to the furnace.
+  more: >-
+    <a href="/tools/lowboy-highboy/">Lowboy to highboy order sheet</a>
+
+- term: "Riser"
+  also: "stack, wall stack"
+  def: >-
+    A duct that runs straight up through a wall or between floors. The thin rectangular kind that
+    fits in a stud wall is called wall stack.
+
+- term: "S-Cleat"
+  also: "S-lock, S-slip, slip, slip cleat"
+  def: >-
+    A strip formed into a flat S shape, with a pocket facing each way. It slides onto the end of one
+    duct section, and the edge of the next section slides into the other pocket. <strong>S-cleats go
+    on the two longer sides of the joint, drive cleats on the two shorter sides.</strong> Together
+    they make a slip-and-drive connection.
+  more: >-
+    <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a>
+
+- term: "Scribe"
+  also: "scratch awl"
+  def: >-
+    A sharp tool for scratching a layout line. A scratch awl works against a square. A sliding
+    scribe runs down the edge and keeps the line parallel.
+  note: >-
+    Scribe where you are going to cut or bend. A scratch goes into the zinc.
+  more: >-
+    <a href="/blog/2026/12/29/sheet-metal-hand-tools-starter-bag/">What goes in a starter bag</a>
+
+- term: "Shear"
+  def: >-
+    A machine that cuts sheet in a straight line with one long blade. A foot shear, or stomp shear,
+    is powered by your leg.
+
+- term: "Slip Roll"
+  also: "rolls"
+  def: >-
+    Three rollers that curve flat sheet into a cylinder or a radius, such as the heel of an elbow.
+
+- term: "Slip-and-Drive"
+  also: "S&D, slip joint"
+  def: >-
+    The dominant joint method for rectangular duct. S-cleats on the two longer sides; drive cleats
+    hammered onto the two shorter sides. Fast to assemble in the field. <strong>Not suitable for
+    high-pressure duct without supplementary sealing and mechanical fasteners.</strong>
+  note: >-
+    On a bad day on a big job, you'll hammer a thousand of these. Your forearm knows when it's done
+    right.
+  more: >-
+    <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a>
+
+- term: "SMACNA"
+  also: "\"smack-na\""
+  def: >-
+    Sheet Metal and Air Conditioning Contractors' National Association. It publishes the duct
+    construction standards most specs point to: gauge, seams, joints, reinforcement and hangers.
+
+- term: "Snap Lock"
+  def: >-
+    A seam that locks when you push the edges together. On round pipe, it is the lengthwise seam on
+    the pipe you buy open and close on the job. On rectangular duct, see <a
+    href="#button-punch-snap-lock">button punch snap lock</a>.
+
+- term: "Spiral Duct"
+  also: "spiral pipe"
+  def: >-
+    Round duct wound from a narrow strip with one continuous locked seam running around it.
+    <strong>Stiff, tight and good looking</strong>, so you see it on exposed work.
+
+- term: "Square-to-Round"
+  def: >-
+    A transition with a rectangular opening on one end and a round one on the other.
+
+- term: "Standing S"
+  also: "standing S slip"
+  def: >-
+    An <a href="#s-cleat">S-cleat</a> with a rib that stands up off the duct. The rib stiffens the
+    joint, so it goes on wider duct than a flat S.
+
+- term: "Static Pressure"
+  also: "SP, in. WG"
+  def: >-
+    The pressure exerted uniformly in all directions by air inside a duct — the "push" against the
+    duct walls, measured in inches of water gauge. Positive = supply side (pushing out); negative =
+    return side (pulling in). <strong>All duct sizing, construction standards, and equipment ratings
+    are based on static pressure.</strong>
+
+- term: "Supply"
+  also: "supply air, SA"
+  def: >-
+    The side of the system that pushes heated or cooled air out to the rooms. It runs under positive
+    pressure, so leaks blow out.
+
+- term: "Takeoff"
+  also: "tap"
+  def: >-
+    The fitting where a branch leaves the trunk or plenum. In the office, a takeoff is something
+    else: the count of duct and fittings used to price a job.
+
+- term: "TDC / TDF"
+  also: "four-bolt, transverse duct connection, transverse duct flange"
+  def: >-
+    A flange rolled into the end of the duct itself, with corner pieces, gasket, bolts and clips
+    holding the joint together. <strong>Common on larger commercial duct.</strong> TDC and TDF are
+    two makers' versions of the same idea.
+
+- term: "Tee"
+  def: >-
+    A fitting where a branch leaves at 90°. A <a href="#wye">wye</a> leaves at an angle and loses
+    less pressure.
+
+- term: "Throat"
+  def: >-
+    The inside radius of a rectangular elbow — the short way around the turn. On a square-throat
+    elbow the radius is zero. On a full radius elbow it equals the duct width, but shops often go
+    tighter to save space. <strong>Sharp-throat elbows generate significantly more turbulence and
+    pressure drop than radius elbows</strong> of the same size.
+
+- term: "Tinner"
+  also: "tin knocker, tin bender"
+  def: >-
+    A person who works with sheet metal. The name goes back to tinsmiths.
+
+- term: "Tinner's Hammer"
+  also: "setting hammer"
+  def: >-
+    A hammer with a flat square face and a wedge-shaped <a href="#pein">pein</a>, made for closing
+    seams and working edges. It is the T in our logo. Some have a slot for bending drive cleats.
+  more: >-
+    <a href="/blog/2026/12/29/sheet-metal-hand-tools-starter-bag/">What goes in a starter bag</a>
+
+- term: "Total Pressure"
+  also: "TP"
+  def: >-
+    Static pressure plus velocity pressure. It is all the energy in the moving air, and it drops
+    along the run as friction and fittings use it up.
+
+- term: "Transition"
+  def: >-
+    A fitting that changes the cross-sectional shape or size of the duct. <strong>One of the most
+    commonly custom-fabricated fittings in the shop</strong> because specific dimensions almost
+    never match a catalog item. It can be centered or offset. Gradual transitions (under 15°) lose
+    less pressure than abrupt ones.
+  more: >-
+    <a href="/blog/2026/02/28/how-to-order-a-transition/">How to order a transition</a> · <a
+    href="/tools/transition-request/">Draw one and request a quote</a>
+
+- term: "Transverse Joint"
+  def: >-
+    The connection between two duct sections, running around the duct. <a
+    href="#slip-and-drive">Slip and drive</a> and <a href="#tdc-tdf">TDC</a> are both transverse
+    joints. The seam along the length is the <a href="#longitudinal-seam">longitudinal seam</a>.
+
+- term: "Trunk"
+  also: "main, trunk line"
+  def: >-
+    The main duct that carries air from the plenum. Branches come off it. A reducing trunk steps
+    down in size as branches take air away.
+
+- term: "Turning Vanes"
+  also: "vanes"
+  def: >-
+    Curved metal blades mounted between the cheeks of a square elbow, usually on rails, to turn the
+    air smoothly instead of letting it slam into the heel. <strong>They cut the pressure drop of a
+    square elbow by a lot.</strong> Leaving out every other vane can more than double the loss.
+    Splitter vanes are different: long curved dividers inside a radius elbow.
+  note: >-
+    Installing vanes correctly takes longer than making the fitting. That time is worth it on large
+    duct.
+
+- term: "Upflow / Downflow"
+  also: "counterflow (downflow)"
+  def: >-
+    Which way the air moves through a furnace. Upflow blows out the top, downflow out the bottom,
+    and horizontal lies on its side. <strong>It decides where the plenum goes</strong>, so put it on
+    the order.
+
+- term: "Velocity"
+  also: "FPM — feet per minute"
+  def: >-
+    How fast air is moving through the duct. <strong>CFM ÷ duct area (sq ft) = velocity
+    (FPM).</strong> Manual D sets the residential maximums at 900 FPM supply and 700 FPM return.
+    Commercial mains can run faster, and branches near quiet rooms should run slower. Higher
+    velocity means more noise, more friction loss, and more system pressure required.
+  more: >-
+    <a href="/tools/duct-sizing/">Duct sizing calculator</a>
+
+- term: "Velocity Pressure"
+  also: "VP, dynamic pressure"
+  def: >-
+    The pressure component associated with the kinetic energy of moving air — the "push" in the
+    direction of travel. <strong>Total pressure = static pressure + velocity pressure.</strong>
+    Velocity pressure is typically small in HVAC duct systems but matters significantly in fan
+    selection and high-velocity applications.
+
+- term: "Water Gauge"
+  also: "in. WG, inches water column, in. W.C."
+  def: >-
+    The unit of pressure measurement used throughout HVAC — the height of a column of water (in
+    inches) that a given pressure would support. One inch WG equals approximately 0.036 PSI.
+    <strong>Used because HVAC pressures are very low relative to other mechanical systems</strong>
+    and PSI would produce inconveniently small decimal numbers.
+
+- term: "Wrap"
+  also: "L-wrap"
+  def: >-
+    In the shop, one blank bent to make two or more sides of a box. Two L-shaped wraps and two
+    Pittsburgh seams make a plenum. In the field, "wrap" usually means <a href="#duct-wrap">duct
+    wrap</a>.
+  more: >-
+    <a href="/drawings/#what-we-make">See the shop drawings</a>
+
+- term: "Wye"
+  also: "Y-fitting, lateral"
+  def: >-
+    A fitting where the branch leaves at an angle, as opposed to a <a href="#tee">tee</a>, which
+    branches at 90°. <strong>Wyes produce less turbulence and lower pressure drop than tees</strong>
+    because airflow doesn't make an abrupt turn. In high-performance duct design, wyes are preferred
+    at main branch takeoffs wherever geometry allows.
