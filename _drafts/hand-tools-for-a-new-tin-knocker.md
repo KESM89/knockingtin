@@ -13,22 +13,35 @@ This is about **hand tools**: the ones you carry, not the ones bolted to the flo
 
 Don't get hung up on which one to buy first. You need all of these. They do different jobs, and one won't fill in for another.
 
-For hand tools, we use mostly **Wiss, Malco, and Midwest**, with some **Milwaukee** mixed in.
+For hand tools, we use mostly **Wiss, Malco, and Midwest**.
 
 *The tool links go to Amazon. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.*
+
+## The Starter Bag
+
+<style>
+.pick-table{width:100%;border-collapse:collapse;margin:0 0 28px;font-family:"DM Sans",sans-serif;font-size:16px}
+.pick-table th,.pick-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+.pick-table th{color:var(--text-muted);font-weight:500}
+</style>
+
+| Tool | Pick |
+|:--|:--|
+| Long snips, straight cuts | [Wiss WDF12S](https://www.amazon.com/dp/B08528PPDB?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Long snips, offset handle | [Malco MC12L](https://www.amazon.com/dp/B0BT54T5PX?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Aviation snips, left and right | [Midwest MWT-6510C](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Hammer I like best | [Martin 153FG body hammer](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Hammer for drive cleats | [Malco Tin Master](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Hand seamers | [Malco S3R](https://www.amazon.com/dp/B005ZDY5FS?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Scratch awl | [Malco A20](https://www.amazon.com/dp/B003YBRUG4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+| Sliding scribe | [Malco A60](https://www.amazon.com/dp/B003NFOAKU?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} |
+{: .pick-table}
+
+Add a tape, a combination square, and a steel rule. More on each one below, with a second choice where there is one.
 
 ![Sheet metal hand tools on a shop bench: body hammer, long tinner snips, offset aviation snips, hand seamers, scribes, a combination square and a steel rule](/assets/images/posts/shop-hand-tools.jpg){: style="display:block;width:100%;height:auto"}
 
 *Some of the hand tools on the bench at the shop.*
-
-## The Starter Bag
-
-- Long snips for straight cuts
-- Left and right aviation snips
-- A tinner's hammer, with a drive cleat slot if you can get one
-- Hand seamers
-- A scratch awl and a sliding scribe
-- A tape, a combination square, and a steel rule
 
 ## Long Snips for Straight Cuts
 
@@ -52,19 +65,20 @@ Aviation snips are the short ones with the extra linkage. They're color coded, a
 
 The color has nothing to do with which hand you use. It's about which way the cut turns.
 
-- [Midwest MWT-6510C](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: an offset left and right pair.
-- [Wiss M123R](https://www.amazon.com/dp/B01N0QGAN0?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: red, green, and yellow. Rated up to 18 gauge mild steel, which is heavier than most residential duct.
-- [Milwaukee 48-22-4533](https://www.amazon.com/dp/B07L3279CL?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: left, right, and straight, with forged blades.
+I go with **Midwest first, then Wiss**. We have some Milwaukee snips too, but they aren't as good.
+
+- [Midwest MWT-6510C](https://www.amazon.com/dp/B00OCGQG3S?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: my first choice brand. This is an offset left and right pair.
+- [Wiss M123R](https://www.amazon.com/dp/B01N0QGAN0?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}: second choice. You get red, green, and yellow, rated up to 18 gauge mild steel, which is heavier than most residential duct.
 
 Whatever snips you buy, keep them for sheet metal. Cutting wire, nails, or screws nicks the blades, and a nick shows up in every cut after that.
 
-## A Tinner's Hammer
+## Hammers
 
-A tinner's hammer has a flat, square face on one end and a beveled pein on the other. The face knocks drives on and flattens edges. The pein gets down into a corner or along a flange where the face won't fit.
+The one I like best isn't a tinner's hammer at all. It's a **body hammer**, the [Martin 153FG](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}, the kind made for auto body work. It has a round face on one end, a chisel-shaped pein on the other, and a fiberglass handle.
 
-There's one with a slot in it for bending [drive cleats](/drawings/#slip-and-drive). You knock the drive on, slip the end into the slot, and bend it over without reaching for another tool. That's the [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}. If you want a plain one, Malco makes an [18 oz setting hammer](https://www.amazon.com/dp/B00SRSQ2P4?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} too.
+You still want a tinner's hammer in the bag. It has a flat, square face for knocking drives on and flattening edges, and a beveled pein that gets down into a corner or along a flange.
 
-The blue-handled hammer in the photo is something else. I'm pretty sure it's a **body hammer**, the kind made for auto body work, with a round face and a long, thin pein. I couldn't tell you the brand. The [Martin 153FG](https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"} is a similar style, but it's not the same hammer as mine.
+Get the one with a slot in it for bending [drive cleats](/drawings/#slip-and-drive), the [Malco Tin Master, 18 oz](https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20){:target="_blank" rel="sponsored nofollow noopener"}. You knock the drive on, slip the end into the slot, and bend it over without reaching for another tool.
 
 ## Hand Seamers
 
