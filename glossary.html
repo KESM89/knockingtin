@@ -10,11 +10,11 @@ permalink: /glossary/
 <style>
 .gl-wrap {
   --gl-brass:       #b8922a;
-  --gl-brass-dim:   #8a6c1e;
+  --gl-brass-dim:   #b3914a;
   --gl-surface:     #1c1e21;
   --gl-border:      #2e3135;
   --gl-text:        #ede8df;
-  --gl-text-muted:  #7d7870;
+  --gl-text-muted:  #a8a298;
   --gl-text-faint:  #4a4540;
   --gl-radius:      4px;
   max-width: 900px;
@@ -29,20 +29,23 @@ permalink: /glossary/
 .gl-hero__lead { font-family: 'Libre Baskerville', serif; font-size: 1.05rem; line-height: 1.8; color: var(--gl-text-muted); max-width: 640px; }
 .gl-hero__lead em { color: var(--gl-text); font-style: italic; }
 
-.gl-alpha-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--gl-border); }
+.gl-alpha-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .gl-alpha-nav a, .gl-alpha-nav span.inactive { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--gl-text-muted); text-decoration: none; padding: 0.3rem 0.55rem; border: 1px solid var(--gl-border); border-radius: var(--gl-radius); transition: color 0.15s, border-color 0.15s, background 0.15s; line-height: 1; }
 .gl-alpha-nav a:hover { color: var(--gl-brass); border-color: var(--gl-brass-dim); background: rgba(184,146,42,0.06); text-decoration: none; }
 .gl-alpha-nav span.inactive { color: var(--gl-text-faint); border-color: var(--gl-text-faint); pointer-events: none; opacity: 0.4; }
 
-.gl-letter-section { margin-bottom: 3rem; scroll-margin-top: 1.5rem; }
+.gl-letter-section { padding: 0; margin-bottom: 3rem; scroll-margin-top: 215px; }
+.gl-letter-section + .gl-letter-section { border-top: 0; }
 .gl-letter-section__heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gl-border); }
+h2.gl-letter { margin: 0; }
 .gl-letter { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: var(--gl-brass); line-height: 1; min-width: 1.5rem; }
 .gl-letter-rule { flex: 1; height: 1px; background: var(--gl-border); }
 
 .gl-terms { display: flex; flex-direction: column; gap: 0; }
-.gl-term { display: grid; grid-template-columns: 1fr; padding: 1.1rem 0; border-bottom: 1px solid var(--gl-border); }
+.gl-term { display: grid; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 215px; padding: 1.1rem 0; border-bottom: 1px solid var(--gl-border); }
 .gl-term:last-child { border-bottom: none; }
-@media (min-width: 640px) { .gl-term { grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: baseline; } }
+.gl-term:target { background: var(--gl-surface); box-shadow: 0 0 0 12px var(--gl-surface); }
+@media (min-width: 640px) { .gl-term { grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; align-items: baseline; } }
 
 .gl-term__name { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gl-text); margin-bottom: 0.4rem; }
 @media (min-width: 640px) { .gl-term__name { margin-bottom: 0; } }
@@ -54,6 +57,23 @@ permalink: /glossary/
 
 .gl-footer-note { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--gl-border); font-family: 'Libre Baskerville', serif; font-size: 0.9rem; line-height: 1.8; color: var(--gl-text-muted); }
 .gl-footer-note em { color: var(--gl-text); font-style: italic; }
+
+.gl-term__def a { color: var(--gl-brass); }
+.gl-term[hidden], .gl-letter-section[hidden] { display: none; }
+
+.gl-bar { position: sticky; top: 64px; z-index: 50; background: var(--bg); padding: 12px 0; margin-bottom: 2rem; border-bottom: 1px solid var(--gl-border); }
+.gl-search { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.gl-search[hidden] { display: none; }
+.gl-search input { flex: 1; min-width: 0; max-width: 420px; background: var(--gl-surface); color: var(--gl-text); border: 1px solid #6b6660; border-radius: var(--gl-radius); font-family: 'DM Sans', sans-serif; font-size: 16px; padding: 10px 12px; }
+.gl-search input::placeholder { color: var(--gl-text-muted); opacity: 1; }
+.gl-search input:focus-visible, .gl-alpha-nav a:focus-visible { outline: 2px solid var(--gl-brass); outline-offset: 2px; }
+.gl-count { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--gl-text-muted); white-space: nowrap; }
+.gl-none { font-family: 'Libre Baskerville', serif; color: var(--gl-text-muted); line-height: 1.8; padding: 1rem 0 3rem; }
+@media (max-width: 639px) {
+  .gl-alpha-nav { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 6px; }
+  .gl-alpha-nav a { padding: 0.7rem 0.85rem; flex-shrink: 0; }
+  .gl-alpha-nav span.inactive { display: none; }
+}
 </style>
 
 <div class="gl-wrap">
@@ -64,261 +84,81 @@ permalink: /glossary/
   <p class="gl-hero__lead">The terminology in this trade can vary by region, by shop, and sometimes by who trained you. These definitions are written from a <em>custom fabrication</em> perspective — focused on how terms are actually used when you're standing at a machine making something, not reading a spec sheet.</p>
 </div>
 
-<nav class="gl-alpha-nav" aria-label="Jump to letter">
-  <a href="#A">A</a><a href="#B">B</a><a href="#C">C</a><a href="#D">D</a>
-  <a href="#E">E</a><a href="#F">F</a><a href="#G">G</a><a href="#H">H</a>
-  <span class="inactive" aria-disabled="true">I</span><span class="inactive" aria-disabled="true">J</span><span class="inactive" aria-disabled="true">K</span>
-  <a href="#L">L</a><a href="#M">M</a><span class="inactive" aria-disabled="true">N</span>
-  <a href="#O">O</a><a href="#P">P</a><span class="inactive" aria-disabled="true">Q</span>
-  <a href="#R">R</a><a href="#S">S</a><a href="#T">T</a>
-  <span class="inactive" aria-disabled="true">U</span><a href="#V">V</a><a href="#W">W</a>
-  <span class="inactive" aria-disabled="true">X</span><span class="inactive" aria-disabled="true">Y</span><span class="inactive" aria-disabled="true">Z</span>
-</nav>
+{% comment %} The words live in _data/glossary.yml. Add new ones there, not here. {% endcomment %}
+{% assign words = site.data.glossary | sort_natural: "term" %}
+{% assign letters = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z" | split: " " %}
+{% assign used = "" %}
+{% for w in words %}{% assign first = w.term | slice: 0 | upcase %}{% assign used = used | append: first %}{% endfor %}
 
-<section class="gl-letter-section" id="A">
-  <div class="gl-letter-section__heading"><span class="gl-letter">A</span><div class="gl-letter-rule"></div></div>
+<div class="gl-bar" id="gl-bar">
+  <div class="gl-search" id="gl-search" hidden>
+    <input type="search" id="gl-q" placeholder="Find a word" aria-label="Find a word in the glossary" autocomplete="off">
+    <span class="gl-count" id="gl-count" role="status">{{ words.size }} words</span>
+  </div>
+  <nav class="gl-alpha-nav" aria-label="Jump to letter">
+    {% for l in letters %}{% if used contains l %}<a href="#{{ l }}">{{ l }}</a>{% else %}<span class="inactive" aria-hidden="true">{{ l }}</span>{% endif %}
+    {% endfor %}
+  </nav>
+</div>
+
+<div id="gl-list">
+{% for l in letters %}{% if used contains l %}
+<section class="gl-letter-section" id="{{ l }}">
+  <div class="gl-letter-section__heading"><h2 class="gl-letter">{{ l }}</h2><div class="gl-letter-rule"></div></div>
   <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Aspect Ratio</div>
-      <div class="gl-term__def">The ratio of a rectangular duct's width to its height — a 24"×12" duct has a 2:1 aspect ratio. <strong>SMACNA recommends keeping this at 4:1 or below</strong> whenever possible. High aspect ratios increase surface area relative to the cross-section, driving up friction loss and material cost. A lot of coordination problems on job sites get solved by someone agreeing to flip the duct.</div>
+    {% for w in words %}{% assign first = w.term | slice: 0 | upcase %}{% if first == l %}
+    <div class="gl-term" id="{{ w.term | slugify }}">
+      <div class="gl-term__name">{{ w.term | escape }}{% if w.also %} <span class="gl-term__also">also: {{ w.also | escape }}</span>{% endif %}</div>
+      <div class="gl-term__def">{{ w.def }}{% if w.note %} <span class="shop-note">{{ w.note }}</span>{% endif %}{% if w.more %} <span class="gl-more">More: {{ w.more }}</span>{% endif %}</div>
     </div>
+    {% endif %}{% endfor %}
   </div>
 </section>
-
-<section class="gl-letter-section" id="B">
-  <div class="gl-letter-section__heading"><span class="gl-letter">B</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Brake <span class="gl-term__also">also: box &amp; pan brake, finger brake, press brake</span></div>
-      <div class="gl-term__def">A machine used to make straight bends in sheet metal. The cornice brake bends the full length of the sheet in one operation. A box-and-pan brake uses removable fingers so you can bend the sides of a box without hitting already-bent material. <strong>Most custom HVAC work still gets shaped on a cornice brake</strong> — fast and requiring little setup for standard ductwork.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Button Punch Snap Lock</div>
-      <div class="gl-term__def">A longitudinal seam on round and flat oval duct where a folded lock is mechanically staked at intervals by a dimple pressed through both layers. <strong>Common on spiral duct and machine-formed round pipe.</strong> <span class="shop-note">Not the same as a Pittsburgh. Button punch is for round; Pittsburgh is for rectangular.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="C">
-  <div class="gl-letter-section__heading"><span class="gl-letter">C</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">CFM <span class="gl-term__also">cubic feet per minute</span></div>
-      <div class="gl-term__def">The standard unit of airflow volume in HVAC. Every duct, fitting, and piece of equipment is ultimately sized to move a certain number of CFM. <strong>Velocity (FPM) × duct area (sq ft) = CFM.</strong></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Cheek</div>
-      <div class="gl-term__def">The flat side panels of a rectangular elbow — the two faces parallel to the airflow direction and perpendicular to the turn. Typically the largest panels on the fitting and <strong>carry the reinforcement</strong> on larger elbows. <span class="shop-note">Throat, heel, and two cheeks — that's your elbow.</span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Collar <span class="gl-term__also">also: takeoff collar, spin-in collar</span></div>
-      <div class="gl-term__def">A short cylindrical fitting connecting a round branch duct to a main trunk. Can be a simple flanged hole, a stamped spin-in, or a fully fabricated saddle collar. <strong>Spin-ins are faster to install; fabricated collars are more structurally sound</strong> in high-velocity systems.</div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="D">
-  <div class="gl-letter-section__heading"><span class="gl-letter">D</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Drive Cleat <span class="gl-term__also">also: plain drive, hemmed drive</span></div>
-      <div class="gl-term__def">A flat strip of sheet metal, formed with two flanges, connecting adjoining duct sections at the top and bottom of a rectangular joint. The drive slides into S-cleat receivers on each duct end and is hammered tight. <strong>Standard drives are 3" wide; hemmed drives add rigidity on larger duct.</strong> <span class="shop-note">Half of every slip-and-drive connection. The other half is the S-cleat.</span> <span class="gl-more">More: <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Duct Liner <span class="gl-term__also">also: internal insulation, black board</span></div>
-      <div class="gl-term__def">Fibrous glass insulation board adhered or mechanically fastened to the inside of metal duct. Provides thermal insulation and acoustic absorption. <strong>A 12"×12" duct lined with 1" liner has an effective airway of 10"×10"</strong> — liner must be accounted for in sizing. <span class="shop-note">Always size the metal to the outside dimension unless the engineer specifies otherwise.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="E">
-  <div class="gl-letter-section__heading"><span class="gl-letter">E</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Equal Friction Method</div>
-      <div class="gl-term__def">A duct sizing approach where every section is designed to the same friction rate — typically 0.1" WG per 100 feet. By holding friction rate constant, the system tends toward natural balance. <strong>The most commonly used method for commercial HVAC</strong> and the basis for most duct sizing calculators. <span class="gl-more">More: <a href="/tools/duct-sizing/">Duct sizing calculator</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Equivalent Length</div>
-      <div class="gl-term__def">Expressing the pressure drop through a fitting as a length of straight duct that would produce the same loss. A 90° elbow might have an equivalent length of 30 feet. <strong>Used in duct design to account for fitting losses without calculating each one separately.</strong> SMACNA and ASHRAE publish equivalent length tables for common fittings.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">External Static Pressure <span class="gl-term__also">also: ESP</span></div>
-      <div class="gl-term__def">The static pressure a fan or air handler must overcome — everything outside the unit: ductwork, fittings, dampers, diffusers, filters, and coils. <strong>Equipment is rated for a specific ESP; exceeding it reduces airflow.</strong></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="F">
-  <div class="gl-letter-section__heading"><span class="gl-letter">F</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Flat Oval Duct</div>
-      <div class="gl-term__def">A duct profile with two flat parallel sides connected by semicircular ends — a round duct compressed in one dimension. Carries more air than a rectangle of the same height and fits tighter vertical spaces than round. <strong>More efficient than rectangular, less so than round.</strong></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Friction Rate <span class="gl-term__also">also: friction loss per 100 feet</span></div>
-      <div class="gl-term__def">Pressure drop per 100 linear feet of straight duct, in inches of water gauge. The standard design friction rate for most commercial supply duct is <strong>0.1" WG per 100 feet.</strong> Higher friction rates mean smaller duct and faster air; lower rates mean larger duct and quieter delivery. <span class="gl-more">More: <a href="/tools/duct-sizing/">Duct sizing calculator</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="G">
-  <div class="gl-letter-section__heading"><span class="gl-letter">G</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Gauge <span class="gl-term__also">also: sheet gauge, ga.</span></div>
-      <div class="gl-term__def">A number indicating sheet metal thickness — counterintuitively, <strong>higher gauge numbers mean thinner material.</strong> 26 gauge (0.0179") is standard for most low-pressure residential duct. 24 gauge (0.0239") is used for larger or higher-pressure applications. SMACNA tables specify minimum gauges by duct width and pressure class. <span class="shop-note">When someone says "go heavier," they mean a lower gauge number.</span> <span class="gl-more">More: <a href="/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/">What the numbers on your sheet metal mean</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Galvanized Steel <span class="gl-term__also">also: G60, G90</span></div>
-      <div class="gl-term__def">The standard material for HVAC ductwork — cold-rolled steel with a zinc coating applied by hot-dipping. The G designation indicates coating weight: <strong>G90 has more zinc and better corrosion resistance than G60.</strong> Most commercial duct is G90. The zinc coating can outgas when welded and should not be cut with a torch in enclosed spaces. <span class="gl-more">More: <a href="/blog/2026/03/31/what-the-numbers-on-sheet-metal-mean/">Why we use G90</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="H">
-  <div class="gl-letter-section__heading"><span class="gl-letter">H</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Heel</div>
-      <div class="gl-term__def">The outer radius of a rectangular elbow — the long way around the turn, opposite the throat. The heel carries the most material in a radius elbow and is where <strong>turning vanes anchor</strong> on long-radius fittings. On a flat 90° elbow, the heel is a straight corner with no radius.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Hem</div>
-      <div class="gl-term__def">A fold made by bending the edge of sheet metal back on itself, creating a doubled-over edge. Used to eliminate raw sharp edges, add stiffness, or create a receiver for a seam. <strong>A single hem folds once; a double hem folds twice.</strong> Hem widths are typically 3/16" to 3/8" depending on gauge and application.</div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="L">
-  <div class="gl-letter-section__heading"><span class="gl-letter">L</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Liner <span class="gl-term__also">see: Duct Liner</span></div>
-      <div class="gl-term__def">See <strong>Duct Liner</strong> above. In shop conversation "liner" almost always means internal acoustic/thermal board. External wrap insulation is usually just called "wrap" or "duct wrap."</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Longitudinal Seam</div>
-      <div class="gl-term__def">The seam that runs the length of a duct section, closing the sheet into a tube or box. On rectangular duct this is typically a <strong>Pittsburgh seam</strong>. On round duct it may be a button punch snap lock or a spiral seam. SMACNA classifies longitudinal seam types by pressure class.</div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="M">
-  <div class="gl-letter-section__heading"><span class="gl-letter">M</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Mastic</div>
-      <div class="gl-term__def">A thick, paste-like sealant used to air-seal duct joints and seams. Applied by brush or glove over the connection and embedded in mesh tape on larger gaps. <strong>The correct way to seal duct.</strong> Silver cloth duct tape fails over time with heat cycling. UL 181-listed mastic holds indefinitely. <span class="shop-note">If a building inspector is watching, use mastic. If the customer is watching, use mastic. Use mastic.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="O">
-  <div class="gl-letter-section__heading"><span class="gl-letter">O</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Offset</div>
-      <div class="gl-term__def">A fitting that shifts the centerline of the duct in one or two planes without changing size or direction of travel. Used to route around structural members, pipes, or other obstructions. <strong>Offsets are one of the most commonly custom-fabricated fittings</strong> because the specific dimensions rarely match a catalog item. <span class="gl-more">More: <a href="/blog/2026/12/09/how-to-measure-an-offset-furnace-transition/">How to measure an offset furnace transition</a></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="P">
-  <div class="gl-letter-section__heading"><span class="gl-letter">P</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Pittsburgh Seam <span class="gl-term__also">also: Pittsburgh lock, Pitts</span></div>
-      <div class="gl-term__def">The standard longitudinal seam for rectangular sheet metal duct. One edge forms a pocket; the adjacent edge is driven in and hammered flat. <strong>Produces a mechanically interlocked, air-resistant seam</strong> without fasteners. Named for its development in Pittsburgh-area shops in the early 20th century. <span class="shop-note">The machine that forms the pocket is called a Pittsburgh machine, or just "the Pitts."</span> <span class="gl-more">More: <a href="/blog/2026/03/12/pittsburgh-seam/">Why the Pittsburgh seam is still king</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Plenum</div>
-      <div class="gl-term__def">A chamber or box that collects or distributes air before it enters or exits the duct system. A supply plenum sits on top of the furnace; a return plenum collects air from multiple return grilles. <strong>Plenums operate at lower velocity than branch ducts</strong> and are typically fabricated from heavier gauge. <span class="gl-more">More: <a href="/drawings/#what-we-make">Plenum shop drawings</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Pressure Class</div>
-      <div class="gl-term__def">A SMACNA classification determining minimum construction requirements based on operating static pressure. Common classes are ½", 1", 2", 3", 4", and 6" WG. <strong>Most residential and light commercial duct is ½" or 1" pressure class.</strong></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="R">
-  <div class="gl-letter-section__heading"><span class="gl-letter">R</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Reinforcement <span class="gl-term__also">also: cross-breaking, tie rod, standing seam</span></div>
-      <div class="gl-term__def">Methods used to stiffen duct panels against pressure-induced deflection. Cross-breaking (diagonal creases) adds rigidity by triangulating the surface. Hat channels, angle iron, and tie rods are used on larger duct. <strong>SMACNA tables specify reinforcement type and spacing by duct width and pressure class.</strong> Ignoring reinforcement schedules is one of the most common code violations in duct installation.</div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="S">
-  <div class="gl-letter-section__heading"><span class="gl-letter">S</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">S-Cleat <span class="gl-term__also">also: S-slip, standing S</span></div>
-      <div class="gl-term__def">A formed strip with an S-shaped cross-section applied to the top and bottom edges of a rectangular duct section to receive the drive cleat. <strong>S-cleats and drive cleats together make up the slip-and-drive connection</strong> used on the majority of rectangular duct joints. <span class="gl-more">More: <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Slip-and-Drive <span class="gl-term__also">also: S&amp;D, slip joint</span></div>
-      <div class="gl-term__def">The dominant joint method for rectangular duct. S-cleats on the top and bottom of each section; a drive cleat slid through both and hammered tight on the sides. Fast to assemble in the field with no fasteners. <strong>Not suitable for high-pressure duct without supplementary sealing and mechanical fasteners.</strong> <span class="shop-note">On a bad day on a big job, you'll hammer a thousand of these. Your forearm knows when it's done right.</span> <span class="gl-more">More: <a href="/drawings/#slip-and-drive">Where to measure slip and drive</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Static Pressure <span class="gl-term__also">also: SP, in. WG</span></div>
-      <div class="gl-term__def">The pressure exerted uniformly in all directions by air inside a duct — the "push" against the duct walls, measured in inches of water gauge. Positive = supply side (pushing out); negative = return side (pulling in). <strong>All duct sizing, construction standards, and equipment ratings are based on static pressure.</strong></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="T">
-  <div class="gl-letter-section__heading"><span class="gl-letter">T</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Throat</div>
-      <div class="gl-term__def">The inside radius of a rectangular elbow — the short way around the turn. On a flat 90° elbow the throat radius is zero; on a radius elbow it's typically equal to the duct width. <strong>Sharp-throat elbows generate significantly more turbulence and pressure drop than radius elbows</strong> of the same size.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Transition</div>
-      <div class="gl-term__def">A fitting that changes the cross-sectional shape or size of the duct. <strong>One of the most commonly custom-fabricated fittings in the shop</strong> because specific dimensions almost never match a catalog item. Gradual transitions (under 15°) lose less pressure than abrupt ones. <span class="gl-more">More: <a href="/blog/2026/02/28/how-to-order-a-transition/">How to order a transition</a> · <a href="/tools/transition-request/">Draw one and request a quote</a></span></div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Turning Vanes <span class="gl-term__also">also: vanes, splitter vanes</span></div>
-      <div class="gl-term__def">Curved metal blades installed inside a sharp-throat elbow to redirect airflow smoothly, reducing turbulence and pressure drop. <strong>A vaned 90° elbow can have an equivalent length 5–10× shorter than an unvaned one</strong> of the same size. <span class="shop-note">Installing vanes correctly takes longer than making the fitting. That time is worth it on large duct.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="V">
-  <div class="gl-letter-section__heading"><span class="gl-letter">V</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Velocity <span class="gl-term__also">FPM — feet per minute</span></div>
-      <div class="gl-term__def">How fast air is moving through the duct. <strong>CFM ÷ duct area (sq ft) = velocity (FPM).</strong> Recommended velocities: main trunks 700–1,000 FPM; branch ducts 600–900 FPM; final runouts 400–600 FPM. Higher velocity means more noise, more friction loss, and more system pressure required.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Velocity Pressure <span class="gl-term__also">also: VP, dynamic pressure</span></div>
-      <div class="gl-term__def">The pressure component associated with the kinetic energy of moving air — the "push" in the direction of travel. <strong>Total pressure = static pressure + velocity pressure.</strong> Velocity pressure is typically small in HVAC duct systems but matters significantly in fan selection and high-velocity applications.</div>
-    </div>
-  </div>
-</section>
-
-<section class="gl-letter-section" id="W">
-  <div class="gl-letter-section__heading"><span class="gl-letter">W</span><div class="gl-letter-rule"></div></div>
-  <div class="gl-terms">
-    <div class="gl-term">
-      <div class="gl-term__name">Water Gauge <span class="gl-term__also">also: in. WG, inches water column, in. W.C.</span></div>
-      <div class="gl-term__def">The unit of pressure measurement used throughout HVAC — the height of a column of water (in inches) that a given pressure would support. One inch WG equals approximately 0.036 PSI. <strong>Used because HVAC pressures are very low relative to other mechanical systems</strong> and PSI would produce inconveniently small decimal numbers.</div>
-    </div>
-    <div class="gl-term">
-      <div class="gl-term__name">Wye <span class="gl-term__also">also: Y-fitting, lateral</span></div>
-      <div class="gl-term__def">A fitting that splits a duct trunk into two branches at an angle — as opposed to a tee, which branches at 90°. <strong>Wyes produce less turbulence and lower pressure drop than tees</strong> because airflow doesn't make an abrupt turn. In high-performance duct design, wyes are preferred at main branch takeoffs wherever geometry allows.</div>
-    </div>
-  </div>
-</section>
+{% endif %}{% endfor %}
+</div>
+<p class="gl-none" id="gl-none" hidden>Nothing here by that name yet. Try a shorter word, or clear the box to see everything.</p>
 
 <div class="gl-footer-note">
   <p>This glossary is a working document — terms get added as they come up. If you're looking for something that isn't here yet, or if a definition doesn't match how the term is used in your region or trade, <em>I'd genuinely like to hear about it.</em> The vocabulary in this trade is more regional than most people realize.</p>
 </div>
 
 </div>
+
+<script>
+(function () {
+  var box = document.getElementById('gl-search'), q = document.getElementById('gl-q'),
+      count = document.getElementById('gl-count'), none = document.getElementById('gl-none'),
+      bar = document.getElementById('gl-bar'), total = count.textContent,
+      sections = [].slice.call(document.querySelectorAll('.gl-letter-section'));
+  // Ignore dashes, spaces and quotes, so "s lock", "S-Lock" and "slock" all match.
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  var terms = [].slice.call(document.querySelectorAll('.gl-term')).map(function (el) {
+    return { el: el, name: norm(el.querySelector('.gl-term__name').textContent.replace('also:', ' ')), all: norm(el.textContent) };
+  });
+  box.hidden = false;
+
+  function run() {
+    var v = norm(q.value);
+    // Look at the names first. If no name matches, look inside the definitions.
+    var hits = terms.filter(function (t) { return t.name.indexOf(v) > -1; });
+    if (!hits.length) hits = terms.filter(function (t) { return t.all.indexOf(v) > -1; });
+    terms.forEach(function (t) { t.el.hidden = hits.indexOf(t) < 0; });
+    sections.forEach(function (s) { s.hidden = !s.querySelector('.gl-term:not([hidden])'); });
+    none.hidden = hits.length > 0;
+    count.textContent = v ? hits.length + (hits.length === 1 ? ' match' : ' matches') : total;
+  }
+  q.addEventListener('input', function () {
+    run();
+    // If the reader was far down the page, bring the results up under the search box.
+    var list = document.getElementById('gl-list');
+    if (list.getBoundingClientRect().top < bar.offsetHeight) {
+      window.scrollTo({ top: list.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 80, behavior: 'instant' });
+    }
+  });
+  // A link to a word or letter has to work even while the list is filtered.
+  document.querySelector('.gl-wrap').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && q.value) { q.value = ''; run(); }
+  });
+})();
+</script>
