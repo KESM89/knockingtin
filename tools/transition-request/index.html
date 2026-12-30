@@ -129,7 +129,7 @@ description: "Order a duct transition from your phone. Asks for the same measure
   <div class="blk">
     <h2>Connections and metal</h2>
     <fieldset class="pick"><legend>Bottom, at the unit</legend><div class="opts"><label><input type="radio" name="bottom" value="Plenum bend">Plenum bend</label><label><input type="radio" name="bottom" value="1&quot; outside flange">1″ outside flange</label><label><input type="radio" name="bottom" value="1&quot; inside flange">1″ inside flange</label><label><input type="radio" name="bottom" value="S-lock">S-lock</label><label><input type="radio" name="bottom" value="Not sure">Not sure</label></div></fieldset>
-    <fieldset class="pick"><legend>Top, at the duct</legend><div class="opts"><label><input type="radio" name="top" value="Plenum bend">Plenum bend</label><label><input type="radio" name="top" value="1&quot; outside flange">1″ outside flange</label><label><input type="radio" name="top" value="1&quot; inside flange">1″ inside flange</label><label><input type="radio" name="top" value="S-lock">S-lock</label><label><input type="radio" name="top" value="Capped">Capped</label><label><input type="radio" name="top" value="Not sure">Not sure</label></div></fieldset>
+    <fieldset class="pick"><legend>Top, at the duct</legend><div class="opts"><label><input type="radio" name="top" value="Plenum bend">Plenum bend</label><label><input type="radio" name="top" value="1&quot; outside flange">1″ outside flange</label><label><input type="radio" name="top" value="1&quot; inside flange">1″ inside flange</label><label><input type="radio" name="top" value="S-lock">S-lock</label><label><input type="radio" name="top" value="Not sure">Not sure</label></div></fieldset>
     <fieldset class="pick"><legend>Metal</legend><div class="opts"><label><input type="radio" name="metal" value="26 ga">26 ga</label><label><input type="radio" name="metal" value="24 ga">24 ga</label><label><input type="radio" name="metal" value="22 ga">22 ga</label><label><input type="radio" name="metal" value="20 ga">20 ga</label><label><input type="radio" name="metal" value="Aluminum .040">Aluminum .040</label><label><input type="radio" name="metal" value="Aluminum .050">Aluminum .050</label><label><input type="radio" name="metal" value="Not sure">Not sure</label></div></fieldset>
     <details style="margin-bottom:18px"><summary>Connection types explained</summary>
       <ul>
@@ -137,7 +137,6 @@ description: "Order a duct transition from your phone. Asks for the same measure
         <li><b>1″ outside flange:</b> folds outward 1″. For when the transition has to sit outside the existing duct opening.</li>
         <li><b>1″ inside flange:</b> folds inward 1″ and slides inside the existing duct opening.</li>
         <li><b>S-lock:</b> a formed S-shaped strip on the two longer sides that the next duct slides into. Drive cleats lock the two shorter sides. Most common on the top.</li>
-        <li><b>Capped:</b> solid top, no opening.</li>
       </ul>
     </details>
     <label class="f" for="qty" style="max-width:130px;margin-bottom:16px">Quantity<input type="text" id="qty" inputmode="numeric" value="1"></label>
@@ -321,7 +320,6 @@ function estimate(d) {
   if (!['m1', 'm2', 'm3', 'm4'].every(d.has) || !d.height || !d.qty) return '';
   const { m1: bw, m2: bd, m3: tw, m4: td } = d.size, q = d.qty, lb = LBS[d.metal];
   let sq = (bw + bd + tw + td) * d.height / 144 * q * 1.1 * 1.25;
-  if (d.top === 'Capped') sq += tw * td / 144 * q * 1.25;
   let slip = 0, drive = 0;
   for (const [c, w, dp] of [[d.bottom, bw, bd], [d.top, tw, td]]) if (c === 'S-lock') {
     slip += Math.max(w, dp) * 2 / 12 * q; drive += Math.min(w, dp) * 2 / 12 * q;
