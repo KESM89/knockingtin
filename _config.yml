@@ -12,7 +12,7 @@ author:
 
 # Visitor counting (goatcounter.com). Put the site's code here, the part before
 # .goatcounter.com. Leave it empty to turn counting off.
-goatcounter: ""
+goatcounter: "knockingtin"
 
 # Build settings
 markdown: kramdown
