@@ -1,0 +1,283 @@
+---
+layout: default
+title: Lowboy to Highboy Order Sheet
+description: "Order sheet for swapping an oil lowboy furnace for a gas highboy: where to measure the old supply and return, what to take off the new furnace, and a text-ready order for K&E Sheet Metal."
+image: /tools/lowboy-highboy/lh01-1600.jpg
+---
+
+<style>
+.lhs{--gold:#FFB81C;--line:var(--border);--panel:var(--surface);--mute:#a39d93;max-width:1000px;margin:0 auto;padding:28px 20px 64px;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text)}
+.lhs *{box-sizing:border-box;min-width:0}
+.lhs .ke{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:22px}
+.lhs .ke b{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.03em;font-weight:400}
+.lhs .ke span{color:var(--mute);font-size:14px}
+.lhs a{color:var(--text)}
+.lhs h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(38px,6vw,58px);letter-spacing:.02em;line-height:1;margin:10px 0 12px}
+.lhs h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1.1;margin:0 0 6px}
+.lhs .intro p{margin:0;color:var(--mute);max-width:66ch;font-family:'Lora',serif}
+.lhs figure{margin:16px 0 4px;background:#3e7ac0;border-radius:4px;overflow:hidden}
+.lhs figure img{display:block;width:100%;height:auto}
+.lhs figcaption{font-size:14px;color:var(--mute);padding:6px 0 0;background:var(--bg)}
+.lhs .blk{border-top:1px solid var(--line);padding:24px 0}
+.lhs p.lead{margin:0 0 14px;color:var(--mute);font-size:15px}
+.lhs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px 18px}
+.lhs label{display:block;font-weight:500;font-size:15px}
+.lhs label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lhs .tag{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;font:400 18px 'Bebas Neue',sans-serif;margin-right:6px;vertical-align:-2px}
+.lhs input[type=text],.lhs input[type=tel],.lhs input[type=date],.lhs select,.lhs textarea{width:100%;font:16px 'DM Sans',system-ui,sans-serif;padding:10px 12px;min-height:44px;margin-top:5px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface2);color:var(--text)}
+.lhs textarea{min-height:88px;resize:vertical}
+.lhs input:focus,.lhs select:focus,.lhs textarea:focus,.lhs button:focus-visible,.lhs a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.lhs .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lhs .opts label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+.lhs .opts input,.lhs .part input[type=checkbox]{width:22px;height:22px;accent-color:#FFB81C;flex:none}
+.lhs .parts{display:grid;gap:10px}
+.lhs .part{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.lhs .part input[type=checkbox]{margin-top:2px}
+.lhs .part b{display:block}
+.lhs .part span{color:var(--mute);font-size:14px}
+.lhs .part .grid{margin-top:10px}
+.lhs .calc{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-top:16px}
+.lhs .calc b{color:var(--gold);font:400 30px/1.1 'Bebas Neue',sans-serif;letter-spacing:.02em;display:block}
+.lhs .calc span{color:var(--mute);font-size:14px}
+.lhs .need{margin:0 0 12px;padding:10px 14px;border-radius:4px;background:#2a2210;font-size:15px}
+.lhs .need.ok{background:#132417}
+.lhs pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 12px;color:var(--text)}
+.lhs .btns{display:flex;flex-wrap:wrap;gap:10px}
+.lhs button,.lhs a.btn{display:inline-flex;align-items:center;font:400 20px 'Bebas Neue',sans-serif;letter-spacing:.04em;min-height:46px;padding:0 20px;border-radius:4px;border:2px solid var(--gold);cursor:pointer;background:var(--gold);color:#111;text-decoration:none}
+.lhs button.plain{background:transparent;color:var(--text);border-color:var(--line)}
+.lhs #copied{align-self:center;font-size:15px;color:var(--mute)}
+.lhs .confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.lhs .confirm.on{display:flex}
+@media print{header,footer,.newsletter-band,.lhs .btns,.lhs .confirm,#out-wrap{display:none}.lhs{color:#000}}
+</style>
+<div class="lhs">
+<div class="ke"><b>K &amp; E Sheet Metal, LLC</b><span>15 Boulevard, Queensbury, NY 12804 · <a href="tel:+15182239822">(518) 223-9822</a> · <a href="tel:+15187460182">(518) 746-0182</a></span></div>
+<div class="intro">
+  <div class="section-label">K&amp;E Sheet Metal order sheet</div>
+  <h1>Lowboy to highboy order sheet</h1>
+  <p>For pulling an oil lowboy and setting a gas upflow highboy. Cut the old metal free, take the lettered measurements in the sketch, and fill in the new furnace's sizes from its spec sheet. We build the supply plenum, the return drop and the return air boot with the filter rack installed.</p>
+  <figure>
+    <img id="sk" src="/tools/lowboy-highboy/lh01-1600.jpg" width="1600" height="1067" alt="Blueprint sketch: new highboy furnace with the supply plenum above it, the return drop and radius heel return air boot with filter rack on its left, measurements F and G from the floor, and a close-up of the existing supply and return openings with measurements A to E.">
+  </figure>
+  <figcaption>Yellow letters are what you measure. Measure inside the old metal's edges, to the nearest 1/8". <a id="skfull" href="/tools/lowboy-highboy/lh01-2400.jpg">Full size sketch</a></figcaption>
+</div>
+
+<form id="f" autocomplete="off">
+<div class="blk">
+  <h2>Job</h2>
+  <div class="grid">
+    <label for="co">Company<input type="text" id="co" name="co"></label>
+    <label for="who">Your name<input type="text" id="who" name="who" autocomplete="name"></label>
+    <label for="ph">Your phone<input type="tel" id="ph" name="ph" autocomplete="tel"></label>
+    <label for="job">Job name or address<input type="text" id="job" name="job"></label>
+    <label for="po">PO or job #<input type="text" id="po" name="po"></label>
+    <label for="due">Needed by<input type="date" id="due" name="due"></label>
+  </div>
+  <div class="opts" style="margin-top:12px">
+    <label><input type="checkbox" id="rush" name="rush"> Rush / same day</label>
+  </div>
+</div>
+
+<div class="blk">
+  <h2>Existing metal</h2>
+  <p class="lead">As you stand facing the front of the furnace.</p>
+  <label for="sside">Supply is on the
+    <select id="sside" name="sside"><option value="right">Right, return on the left</option><option value="left">Left, return on the right</option></select>
+    <small>The sketch at the top switches to match.</small>
+  </label>
+  <div class="grid" style="margin-top:14px">
+    <label for="mA"><span class="tag">A</span>Supply, left to right<input type="text" id="mA" name="mA" inputmode="decimal" placeholder="18 1/4"></label>
+    <label for="mB"><span class="tag">B</span>Supply, front to back<input type="text" id="mB" name="mB" inputmode="decimal"></label>
+    <label for="mC"><span class="tag">C</span>Return, left to right<input type="text" id="mC" name="mC" inputmode="decimal"></label>
+    <label for="mD"><span class="tag">D</span>Return, front to back<input type="text" id="mD" name="mD" inputmode="decimal"></label>
+    <label for="mE"><span class="tag">E</span>Space between them<input type="text" id="mE" name="mE" inputmode="decimal"></label>
+    <label for="mF"><span class="tag">F</span>Floor to bottom of the supply metal<small>Where it's cut, or where you want to cut it</small><input type="text" id="mF" name="mF" inputmode="decimal"></label>
+    <label for="mG"><span class="tag">G</span>Floor to bottom of the return metal<input type="text" id="mG" name="mG" inputmode="decimal"></label>
+    <label for="front">Do the fronts of the supply and return line up?
+      <select id="front" name="front"><option value="yes">Yes, flush</option><option value="no">No (say how far in notes)</option></select>
+    </label>
+  </div>
+</div>
+
+<div class="blk">
+  <h2>New furnace</h2>
+  <p class="lead">From the spec sheet or the unit itself. The <a href="/tools/plenum-spec-finder/">Plenum Spec Finder</a> has the opening sizes for most models. A photo of the spec sheet page works too.</p>
+  <div class="grid">
+    <label for="make">Make<input type="text" id="make" name="make"></label>
+    <label for="model">Model #<input type="text" id="model" name="model"></label>
+    <label for="cab">Cabinet
+      <select id="cab" name="cab"><option value="">Pick one</option><option>A cabinet</option><option>B cabinet</option><option>C cabinet</option><option>D cabinet</option><option>Other</option></select>
+    </label>
+    <label for="fw">Cabinet width (left to right)<input type="text" id="fw" name="fw" inputmode="decimal"></label>
+    <label for="fd">Cabinet depth (front to back)<input type="text" id="fd" name="fd" inputmode="decimal"></label>
+    <label for="fh">Cabinet height<input type="text" id="fh" name="fh" inputmode="decimal"></label>
+    <label for="sw">Supply opening on top, left to right<input type="text" id="sw" name="sw" inputmode="decimal"></label>
+    <label for="sd">Supply opening on top, front to back<input type="text" id="sd" name="sd" inputmode="decimal"></label>
+    <label for="pad">Sits on a pad or blocks? Height<small>Leave blank if it sits on the floor</small><input type="text" id="pad" name="pad" inputmode="decimal"></label>
+    <label for="rside">Return goes into the
+      <select id="rside" name="rside"><option value="auto">Same side as the old return</option><option value="left">Left side</option><option value="right">Right side</option><option value="bottom">Bottom</option></select>
+    </label>
+    <label for="coil">AC coil on top
+      <select id="coil" name="coil"><option value="none">No coil</option><option value="now">Coil going in now</option><option value="later">Coil later (leave room)</option></select>
+    </label>
+    <label for="coilh">Coil height<small>Only with a coil</small><input type="text" id="coilh" name="coilh" inputmode="decimal"></label>
+  </div>
+</div>
+
+<div class="blk">
+  <h2>What we build</h2>
+  <p class="lead">Untick anything you don't need from us.</p>
+  <div class="parts">
+    <div class="part"><input type="checkbox" id="pS" name="pS" checked><label for="pS"><b>Supply plenum</b><span>From the furnace top to the old supply at F, flat on the back side. S &amp; D on the old supply end.</span></label></div>
+    <div class="part"><input type="checkbox" id="pR" name="pR" checked><label for="pR"><b>Return drop</b><span>From the old return at G down to the return air boot. S &amp; D on the old return end.</span></label></div>
+    <div class="part"><input type="checkbox" id="pB" name="pB" checked><div><label for="pB"><b>Return air boot with filter rack installed</b><span>Radius heel, into the side of the furnace. Filter slides in from the front.</span></label>
+      <div class="grid"><label for="fr">Filter rack size<input type="text" id="fr" name="fr" value="14 x 24"></label>
+      <label for="ft">Filter thickness<select id="ft" name="ft"><option>1"</option><option>2"</option><option>4"</option></select></label></div></div></div>
+    <div class="part"><input type="checkbox" id="pC" name="pC"><div><label for="pC"><b>End caps for old openings</b><span>Openings left in the old metal or trunk.</span></label>
+      <div class="grid"><label for="caps">How many, and sizes<input type="text" id="caps" name="caps" placeholder="1 at 18 x 8"></label></div></div></div>
+  </div>
+  <div class="calc" id="calc"><b id="ph1">Supply plenum: fill in F and the cabinet height</b><span id="ph2">F minus the cabinet height, pad and coil.</span></div>
+</div>
+
+<div class="blk">
+  <h2>Notes</h2>
+  <label for="notes">Anything in the way (pipes, beams, flue), offsets, or what's different on this job<textarea id="notes" name="notes"></textarea></label>
+  <p class="lead" style="margin-top:12px">Photos help: the old plenums with a tape on them, the new furnace's spec sheet, and the space around it.</p>
+</div>
+
+<div class="blk" id="out-wrap">
+  <h2>Send it to K &amp; E</h2>
+  <div class="need" id="need"></div>
+  <pre id="out"></pre>
+  <div class="btns">
+    <a class="btn" id="sms" href="sms:+15187460182">Text it to K &amp; E</a>
+    <button type="button" class="plain" id="copy">Copy the order</button>
+    <button type="button" class="plain" id="clear">Clear the sheet</button>
+    <span id="copied" aria-live="polite"></span>
+  </div>
+  <div class="confirm" id="conf"><span>Clear everything on this sheet?</span><button type="button" id="yes">Clear it</button><button type="button" class="plain" id="no">Keep it</button></div>
+  <p class="lead" style="margin-top:14px">Text it to us at (518) 746-0182: the button opens a text with the order filled in, and you press send. If it doesn't open, copy the order and paste it into a text to that number. Add your photos to the same text. Your entries stay on this phone until you clear them.</p>
+</div>
+</form>
+</div>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const f = $('f');
+const KEY = 'ke-lowboy-highboy-v1';
+
+// "18 1/4", "18-1/4", "18.25", "18 1/4\"" -> inches
+function inch(s) {
+  s = String(s || '').replace(/["”]|in\b/gi, '').trim();
+  if (!s) return null;
+  let m = s.match(/^(\d+(?:\.\d+)?)(?:[\s-]+(\d+)\s*\/\s*(\d+))?$/);
+  if (m) return +m[1] + (m[2] ? m[2] / m[3] : 0);
+  m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+  return m ? m[1] / m[2] : NaN;
+}
+function fr(x) {
+  const s = Math.round(x * 16), w = Math.floor(s / 16);
+  let n = s % 16, d = 16;
+  while (n && n % 2 === 0) { n /= 2; d /= 2; }
+  return (w || !n ? w : '') + (n ? (w ? ' ' : '') + n + '/' + d : '') + '"';
+}
+function v(id) { return $(id).value.trim(); }
+function m(id) { const x = inch(v(id)); return x == null ? '' : isNaN(x) ? v(id) + ' (check)' : fr(x); }
+
+const LBL = {mA:'A supply L to R', mB:'B supply F to B', mC:'C return L to R', mD:'D return F to B', mE:'E space between',
+  mF:'F floor to supply metal', mG:'G floor to return metal', fw:'cabinet width', fd:'cabinet depth', fh:'cabinet height',
+  sw:'supply opening L to R', sd:'supply opening F to B'};
+
+function build() {
+  const sup = v('sside'), ret = sup === 'right' ? 'left' : 'right';
+  const sk = sup === 'left' ? 'lh02' : 'lh01';
+  if (!$('sk').src.endsWith(sk + '-1600.jpg')) {
+    $('sk').src = '/tools/lowboy-highboy/' + sk + '-1600.jpg';
+    $('skfull').href = '/tools/lowboy-highboy/' + sk + '-2400.jpg';
+    $('sk').alt = $('sk').alt.replace(/on its (left|right)/, 'on its ' + ret);
+  }
+  const rs = v('rside') === 'auto' ? ret : v('rside');
+  const need = Object.keys(LBL).filter(k => inch(v(k)) == null || isNaN(inch(v(k))));
+  if (!v('make') && !v('model')) need.push('make or model');
+  if (v('coil') !== 'none' && !v('coilh')) need.push('coil height');
+
+  const F = inch(v('mF')), H = inch(v('fh')), P = inch(v('pad')) || 0, CH = v('coil') !== 'none' ? inch(v('coilh')) : 0;
+  let ph = null;
+  if (F > 0 && H > 0 && !isNaN(CH ?? 0)) ph = F - H - P - (CH || 0);
+  $('ph1').textContent = ph == null ? 'Supply plenum: fill in F and the cabinet height'
+    : ph > 0 ? 'Supply plenum about ' + fr(ph) + ' tall' : 'No room: the furnace is taller than F';
+  $('ph2').textContent = ph == null ? 'F minus the cabinet height, pad and coil.'
+    : 'F ' + fr(F) + ' minus cabinet ' + fr(H) + (P ? ', pad ' + fr(P) : '') + (CH ? ', coil ' + fr(CH) : '') + '. The shop checks it before cutting.';
+
+  const L = [];
+  L.push('K & E SHEET METAL - LOWBOY TO HIGHBOY ORDER');
+  L.push('Company: ' + v('co') + '   From: ' + v('who') + '   Phone: ' + v('ph'));
+  L.push('Job: ' + v('job') + '   PO/job #: ' + v('po') + '   Needed by: ' + v('due') + ($('rush').checked ? '   RUSH / SAME DAY' : ''));
+  L.push('');
+  L.push('EXISTING (facing the furnace front): supply on the ' + sup + ', return on the ' + ret);
+  L.push('A supply L to R: ' + m('mA') + '   B supply F to B: ' + m('mB'));
+  L.push('C return L to R: ' + m('mC') + '   D return F to B: ' + m('mD'));
+  L.push('E space between: ' + m('mE'));
+  L.push('F floor to bottom of supply metal: ' + m('mF'));
+  L.push('G floor to bottom of return metal: ' + m('mG'));
+  L.push('Fronts line up: ' + (v('front') === 'yes' ? 'yes' : 'no, see notes'));
+  L.push('');
+  L.push('NEW FURNACE: ' + [v('make'), v('model'), v('cab')].filter(Boolean).join(', '));
+  L.push('Cabinet W x D x H: ' + m('fw') + ' x ' + m('fd') + ' x ' + m('fh') + (v('pad') ? '   on a ' + m('pad') + ' pad' : '   on the floor'));
+  L.push('Supply opening on top: ' + m('sw') + ' x ' + m('sd'));
+  L.push('Return into the: ' + rs + (rs === 'bottom' ? '' : ' side'));
+  L.push('Coil: ' + ({none:'none', now:'going in now', later:'later, leave room'})[v('coil')] + (v('coil') !== 'none' ? ', ' + m('coilh') + ' tall' : ''));
+  L.push('');
+  L.push('BUILD:');
+  if ($('pS').checked) L.push('- Supply plenum, back side flat, S & D on the existing end' + (ph > 0 ? ' (about ' + fr(ph) + ' tall)' : ''));
+  if ($('pR').checked) L.push('- Return drop, S & D on the existing end');
+  if ($('pB').checked) L.push('- Return air boot, radius heel, w/ ' + (v('fr') || '14 x 24') + ' x ' + v('ft') + ' filter rack installed, into the ' + rs + (rs === 'bottom' ? '' : ' side'));
+  if ($('pC').checked) L.push('- End caps: ' + (v('caps') || 'see notes'));
+  if (v('notes')) { L.push(''); L.push('NOTES: ' + v('notes')); }
+  $('out').textContent = L.join('\n');
+  $('sms').href = 'sms:+15187460182?&body=' + encodeURIComponent(L.join('\n'));
+
+  const n = $('need');
+  n.className = need.length ? 'need' : 'need ok';
+  n.textContent = need.length ? 'Still needed: ' + need.map(k => LBL[k] || k).join(', ') + '.' : 'Everything the shop needs is filled in.';
+}
+
+function save() {
+  try {
+    const d = {};
+    for (const e of f.elements) if (e.id) d[e.id] = e.type === 'checkbox' ? e.checked : e.value;
+    localStorage.setItem(KEY, JSON.stringify(d));
+  } catch (e) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!d) return;
+    for (const e of f.elements) if (e.id && e.id in d) e.type === 'checkbox' ? (e.checked = !!d[e.id]) : (e.value = d[e.id]);
+  } catch (e) {}
+}
+
+f.addEventListener('input', () => { build(); save(); });
+f.addEventListener('change', () => { build(); save(); });
+f.addEventListener('submit', e => e.preventDefault());
+$('copy').addEventListener('click', () => {
+  const t = $('out').textContent;
+  const done = ok => { $('copied').textContent = ok ? 'Copied. Paste it into a text to (518) 746-0182.' : 'Press and hold the order text above to copy it.'; };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(() => done(true), () => done(false));
+  else done(false);
+});
+$('clear').addEventListener('click', () => $('conf').classList.add('on'));
+$('no').addEventListener('click', () => $('conf').classList.remove('on'));
+$('yes').addEventListener('click', () => {
+  f.reset();
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  $('conf').classList.remove('on');
+  $('copied').textContent = '';
+  build();
+});
+
+load();
+build();
+}
+</script>
