@@ -86,7 +86,7 @@ The one I like best is a **body hammer**, the kind made for auto body work. The 
 
 <p class="buy"><a class="buy-btn" href="https://www.amazon.com/dp/B0015DOM3C?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">Check the Martin body hammer on Amazon</a></p>
 
-You still want a tinner's hammer in the bag, and there's one with a slot in it for bending [drive cleats](/drawings/#slip-and-drive). Knock the drive on, slip the end into the slot, and bend it over. No setting the hammer down to dig for another tool.
+You still want a [tinner's hammer](/blog/2026/12/30/tinners-hammers-explained/) in the bag, and there's one with a slot in it for bending [drive cleats](/drawings/#slip-and-drive). Knock the drive on, slip the end into the slot, and bend it over. No setting the hammer down to dig for another tool.
 
 <p class="buy"><a class="buy-btn" href="https://www.amazon.com/dp/B0FZNMLV9G?tag=kraymo-20" target="_blank" rel="sponsored nofollow noopener">Check the Malco hammer with the slot on Amazon</a></p>
 
